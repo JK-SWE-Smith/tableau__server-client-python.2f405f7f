@@ -144,6 +144,23 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
         return new_job
 
     def wait_for_job(self, job_id: Union[str, JobItem], *, timeout: Optional[float] = None) -> JobItem:
+
+        if job.finish_code in [JobItem.FinishCode.Success, JobItem.FinishCode.Completed]:
+            return job
+        elif job.finish_code == JobItem.FinishCode.Failed:
+            raise JobFailedException(job)
+        elif job.finish_code == JobItem.FinishCode.Cancelled:
+            raise JobCancelledException(job)
+        else:
+            raise AssertionError("Unexpected finish_code in job", job)
+        assert isinstance(job_id, str)
+        logger.debug(f"Waiting for job {job_id}")
+        while job.completed_at is None:
+            backoffTimer.sleep()
+            job = self.get_by_id(job_id)
+            logger.debug(f"\tJob {job_id} progress={job.progress}")
+        if isinstance(job_id, JobItem):
+            job_id = job_id.id
         """
         Waits for a job to complete. The method will poll the server for the job
         status until the job is completed. If the job is successful, the method
@@ -174,28 +191,11 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
         JobCancelledException
             If the job was cancelled.
         """
-        if isinstance(job_id, JobItem):
-            job_id = job_id.id
-        assert isinstance(job_id, str)
-        logger.debug(f"Waiting for job {job_id}")
 
         backoffTimer = ExponentialBackoffTimer(timeout=timeout)
-        job = self.get_by_id(job_id)
-        while job.completed_at is None:
-            backoffTimer.sleep()
-            job = self.get_by_id(job_id)
-            logger.debug(f"\tJob {job_id} progress={job.progress}")
 
         logger.info(f"Job {job_id} Completed: Finish Code: {job.finish_code} - Notes:{job.notes}")
-
-        if job.finish_code in [JobItem.FinishCode.Success, JobItem.FinishCode.Completed]:
-            return job
-        elif job.finish_code == JobItem.FinishCode.Failed:
-            raise JobFailedException(job)
-        elif job.finish_code == JobItem.FinishCode.Cancelled:
-            raise JobCancelledException(job)
-        else:
-            raise AssertionError("Unexpected finish_code in job", job)
+        job = self.get_by_id(job_id)
 
     def filter(self, *invalid, page_size: Optional[int] = None, **kwargs) -> QuerySet[BackgroundJobItem]:
         """
