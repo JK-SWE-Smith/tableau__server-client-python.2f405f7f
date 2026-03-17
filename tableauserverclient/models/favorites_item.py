@@ -56,11 +56,6 @@ class FavoriteItem:
                 len(collections_xml),
             )
         )
-        for datasource in datasources_xml:
-            fav_datasource = DatasourceItem.from_xml(datasource, namespace)
-            if fav_datasource:
-                logger.debug(fav_datasource)
-                favorites["datasources"].append(fav_datasource)
 
         for flow in flows_xml:
             fav_flow = FlowItem.from_xml(flow, namespace)
@@ -91,12 +86,6 @@ class FavoriteItem:
             if fav_workbook:
                 logger.debug(fav_workbook)
                 favorites["workbooks"].append(fav_workbook)
-
-        for collection in collections_xml:
-            fav_collection = CollectionItem.from_xml(collection, namespace)
-            if fav_collection:
-                logger.debug(fav_collection)
-                favorites["collections"].append(fav_collection)
 
         logger.debug(favorites)
         return favorites
