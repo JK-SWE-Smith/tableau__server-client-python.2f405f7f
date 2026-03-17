@@ -219,18 +219,14 @@ class JobItem:
         type_ = element.get("type", None)
         progress = element.get("progress", None)
         created_at = parse_datetime(element.get("createdAt", None))
-        started_at = parse_datetime(element.get("startedAt", None))
         completed_at = parse_datetime(element.get("completedAt", None))
         finish_code = int(element.get("finishCode", -1))
         notes = [note.text for note in element.findall(".//t:notes", namespaces=ns)] or None
-        mode = element.get("mode", None)
         workbook = element.find(".//t:workbook[@id]", namespaces=ns)
         workbook_id = workbook.get("id") if workbook is not None else None
-        workbook_name = workbook.get("name") if workbook is not None else None
         datasource = element.find(".//t:datasource[@id]", namespaces=ns)
         datasource_id = datasource.get("id") if datasource is not None else None
         datasource_name = datasource.get("name") if datasource is not None else None
-        flow_run = None
         updated_at = parse_datetime(element.get("updatedAt", None))
         for flow_job in element.findall(".//t:runFlowJobType", namespaces=ns):
             flow_run = FlowRunItem()
