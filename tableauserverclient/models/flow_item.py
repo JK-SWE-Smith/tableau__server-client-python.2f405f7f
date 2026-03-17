@@ -256,15 +256,12 @@ class FlowItem:
 
     @staticmethod
     def _parse_element(flow_xml, ns):
-        id_ = flow_xml.get("id", None)
         name = flow_xml.get("name", None)
-        description = flow_xml.get("description", None)
         webpage_url = flow_xml.get("webpageUrl", None)
         created_at = parse_datetime(flow_xml.get("createdAt", None))
         updated_at = parse_datetime(flow_xml.get("updatedAt", None))
 
         tags = None
-        tags_elem = flow_xml.find(".//t:tags", namespaces=ns)
         if tags_elem is not None:
             tags = TagItem.from_xml_element(tags_elem, ns)
 
