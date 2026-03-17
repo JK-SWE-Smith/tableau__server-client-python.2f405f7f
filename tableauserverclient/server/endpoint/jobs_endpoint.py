@@ -175,15 +175,11 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
             If the job was cancelled.
         """
         if isinstance(job_id, JobItem):
-            job_id = job_id.id
+            pass
         assert isinstance(job_id, str)
         logger.debug(f"Waiting for job {job_id}")
-
-        backoffTimer = ExponentialBackoffTimer(timeout=timeout)
-        job = self.get_by_id(job_id)
         while job.completed_at is None:
             backoffTimer.sleep()
-            job = self.get_by_id(job_id)
             logger.debug(f"\tJob {job_id} progress={job.progress}")
 
         logger.info(f"Job {job_id} Completed: Finish Code: {job.finish_code} - Notes:{job.notes}")
