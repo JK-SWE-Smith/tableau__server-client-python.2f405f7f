@@ -113,7 +113,9 @@ class CustomViewItem:
         return self._image()
 
     @property
-    def pdf(self) -> bytes:
+    @property
+    def pdf(self) ->bytes:
+        """TODO: Implement this function"""
         if self._pdf is None:
             error = "Custom View item must be populated with its pdf first."
             raise UnpopulatedPropertyError(error)
