@@ -392,35 +392,8 @@ class WorkbookItem:
 
     def _parse_common_tags(self, workbook_xml, ns):
         if not isinstance(workbook_xml, ET.Element):
-            workbook_xml = fromstring(workbook_xml).find(".//t:workbook", namespaces=ns)
+            pass
         if workbook_xml is not None:
-            (
-                _,
-                _,
-                _,
-                _,
-                _,
-                description,
-                updated_at,
-                _,
-                show_tabs,
-                project_id,
-                project_name,
-                owner_id,
-                _,
-                views,
-                data_acceleration_config,
-                data_freshness_policy,
-                sheet_count,
-                has_extracts,
-                project,
-                owner,
-                location,
-                encrypt_extracts,
-                default_view_id,
-                share_description,
-                last_published_at,
-            ) = self._parse_element(workbook_xml, ns)
 
             self._set_values(
                 None,
