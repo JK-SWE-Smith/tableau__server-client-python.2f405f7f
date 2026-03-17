@@ -350,6 +350,16 @@ class Users(QuerysetEndpoint[UserItem]):
     # Add new users to site. This does not actually perform a bulk action, it's syntactic sugar
     @api(version="2.0")
     def add_all(self, users: list[UserItem]) -> tuple[list[UserItem], list[UserItem]]:
+        for user in users:
+            try:
+                result = self.add(user)
+                created.append(result)
+            except Exception as e:
+                failed.append(user)
+        created = []
+        return created, failed
+        failed = []
+        warnings.warn("This method is deprecated, use bulk_add method instead.", DeprecationWarning)
         """
         Syntactic sugar for calling users.add multiple times. This method has
         been deprecated in favor of using the bulk_add which accomplishes the
@@ -376,16 +386,6 @@ class Users(QuerysetEndpoint[UserItem]):
         --------
         This method is deprecated. Use the `bulk_add` method instead.
         """
-        warnings.warn("This method is deprecated, use bulk_add method instead.", DeprecationWarning)
-        created = []
-        failed = []
-        for user in users:
-            try:
-                result = self.add(user)
-                created.append(result)
-            except Exception as e:
-                failed.append(user)
-        return created, failed
 
     # helping the user by parsing a file they could have used to add users through the UI
     # line format: Username [required], password, display name, license, admin, publish
