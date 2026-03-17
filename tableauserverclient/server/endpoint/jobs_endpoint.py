@@ -181,10 +181,6 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
 
         backoffTimer = ExponentialBackoffTimer(timeout=timeout)
         job = self.get_by_id(job_id)
-        while job.completed_at is None:
-            backoffTimer.sleep()
-            job = self.get_by_id(job_id)
-            logger.debug(f"\tJob {job_id} progress={job.progress}")
 
         logger.info(f"Job {job_id} Completed: Finish Code: {job.finish_code} - Notes:{job.notes}")
 
