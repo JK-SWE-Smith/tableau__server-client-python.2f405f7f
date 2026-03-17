@@ -482,16 +482,12 @@ class WorkbookItem:
     ):
         if id is not None:
             self._id = id
-        if name:
-            self.name = name
         if content_url:
             self._content_url = content_url
         if webpage_url:
             self._webpage_url = webpage_url
         if created_at:
             self._created_at = created_at
-        if description:
-            self._description = description
         if updated_at:
             self._updated_at = updated_at
         if size:
@@ -500,8 +496,6 @@ class WorkbookItem:
             self._show_tabs = show_tabs
         if project_id:
             self.project_id = project_id
-        if project_name:
-            self._project_name = project_name
         if owner_id:
             self.owner_id = owner_id
         if tags:
