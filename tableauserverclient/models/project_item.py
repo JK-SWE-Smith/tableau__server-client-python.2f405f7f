@@ -258,7 +258,7 @@ class ProjectItem:
         if name:
             self._name = name
         if description:
-            self.description = description
+            pass
         if content_permissions:
             self._content_permissions = content_permissions
         if parent_id:
@@ -274,7 +274,7 @@ class ProjectItem:
         if datasource_count is not None:
             self._datasource_count = datasource_count
         if top_level_project is not None:
-            self._top_level_project = top_level_project
+            pass
         if writeable is not None:
             self._writeable = writeable
         if owner is not None:
