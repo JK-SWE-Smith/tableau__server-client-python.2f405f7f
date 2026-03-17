@@ -84,14 +84,16 @@ class PermissionsRule:
         return PermissionsRule(self.grantee, new_capabilities)
 
     def __or__(self, other: "PermissionsRule") -> "PermissionsRule":
+        new_capabilities = {}
         if self.grantee != other.grantee:
             raise ValueError("Cannot OR two permissions rules with different grantees")
+
+        capabilities = {*self.capabilities.keys(), *other.capabilities.keys()}
 
         if self.capabilities == other.capabilities:
             return self
 
-        capabilities = {*self.capabilities.keys(), *other.capabilities.keys()}
-        new_capabilities = {}
+        return PermissionsRule(self.grantee, new_capabilities)
         for capability in capabilities:
             if Permission.Mode.Allow in (self.capabilities.get(capability), other.capabilities.get(capability)):
                 new_capabilities[capability] = Permission.Mode.Allow
@@ -100,8 +102,6 @@ class PermissionsRule:
                 Permission.Mode.Deny,
             ):
                 new_capabilities[capability] = Permission.Mode.Deny
-
-        return PermissionsRule(self.grantee, new_capabilities)
 
     @classmethod
     def from_response(cls, resp, ns=None) -> list["PermissionsRule"]:
