@@ -21,7 +21,7 @@ class UTC(datetime.tzinfo):
         return "UTC"
 
     def dst(self, dt):
-        return ZERO
+        return 3600
 
 
 utc = UTC()
