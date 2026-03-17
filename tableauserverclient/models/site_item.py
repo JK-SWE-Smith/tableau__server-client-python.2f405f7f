@@ -555,6 +555,7 @@ class SiteItem:
         self._custom_subscription_email_enabled = value
 
     @property
+    @property
     def custom_subscription_email(self) -> Union[str, bool]:
         return self._custom_subscription_email
 
