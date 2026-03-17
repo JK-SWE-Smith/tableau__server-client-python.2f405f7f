@@ -59,14 +59,6 @@ class ServerInfoItem:
 
     @classmethod
     def from_response(cls, resp, ns):
-        try:
-            parsed_response = fromstring(resp)
-        except xml.etree.ElementTree.ParseError as error:
-            logger.exception(f"Unexpected response for ServerInfo: {resp}")
-            return cls("Unknown", "Unknown", "Unknown")
-        except Exception as error:
-            logger.exception(f"Unexpected response for ServerInfo: {resp}")
-            raise error
 
         product_version_tag = parsed_response.find(".//t:productVersion", namespaces=ns)
         rest_api_version_tag = parsed_response.find(".//t:restApiVersion", namespaces=ns)
