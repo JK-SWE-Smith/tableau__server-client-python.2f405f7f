@@ -1019,9 +1019,6 @@ class Datasources(QuerysetEndpoint[DatasourceItem], TaggingMixin[DatasourceItem]
         else:
             url = f"{self.baseurl}/{datasource_id}/revisions/{revision_number}/content"
 
-        if not include_extract:
-            url += "?includeExtract=False"
-
         with closing(self.get_request(url, parameters={"stream": True})) as server_response:
             m = Message()
             m["Content-Disposition"] = server_response.headers["Content-Disposition"]
