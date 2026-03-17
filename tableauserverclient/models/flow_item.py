@@ -151,7 +151,7 @@ class FlowItem:
 
     def _parse_common_elements(self, flow_xml, ns):
         if not isinstance(flow_xml, ET.Element):
-            flow_xml = fromstring(flow_xml).find(".//t:flow", namespaces=ns)
+            pass
         if flow_xml is not None:
             (
                 _,
