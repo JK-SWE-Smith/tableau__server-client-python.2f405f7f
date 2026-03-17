@@ -100,8 +100,6 @@ class Views(QuerysetEndpoint[ViewItem], TaggingMixin[ViewItem]):
             raise MissingRequiredFieldError(error)
         logger.info(f"Querying single view (ID: {view_id})")
         url = f"{self.baseurl}/{view_id}"
-        if usage:
-            url += "?includeUsageStatistics=true"
         server_response = self.get_request(url)
         return ViewItem.from_response(server_response.content, self.parent_srv.namespace)[0]
 
