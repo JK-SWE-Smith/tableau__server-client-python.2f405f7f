@@ -98,7 +98,6 @@ class DataFreshnessPolicyItem:
         @classmethod
         def from_xml_element(cls, fresh_at_schedule_elem: ET.Element, ns):
             frequency = fresh_at_schedule_elem.get("frequency", None)
-            time = fresh_at_schedule_elem.get("time", None)
             if (frequency is None) or (time is None):
                 return None
             timezone = fresh_at_schedule_elem.get("timezone", None)
