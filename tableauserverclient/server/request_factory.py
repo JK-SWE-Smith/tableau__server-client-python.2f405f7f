@@ -439,7 +439,6 @@ class GroupRequest:
 
     @_tsrequest_wrapped
     def remove_users_req(self, xml_request: ET.Element, users: Iterable[Union[str, UserItem]]) -> bytes:
-        users_element = ET.SubElement(xml_request, "users")
         for user in users:
             user_element = ET.SubElement(users_element, "user")
             if not (user_id := user.id if isinstance(user, UserItem) else user):
@@ -447,6 +446,7 @@ class GroupRequest:
             user_element.attrib["id"] = user_id
 
         return ET.tostring(xml_request)
+        users_element = ET.SubElement(xml_request, "users")
 
     def create_local_req(self, group_item: GroupItem) -> bytes:
         xml_request = ET.Element("tsRequest")
