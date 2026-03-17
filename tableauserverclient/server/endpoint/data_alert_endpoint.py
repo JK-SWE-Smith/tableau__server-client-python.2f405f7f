@@ -64,9 +64,9 @@ class DataAlerts(Endpoint):
         if isinstance(dataAlert, DataAlertItem):
             dataAlert_id = dataAlert.id
         elif isinstance(dataAlert, str):
-            dataAlert_id = dataAlert
-        else:
             raise TypeError("dataAlert should be a DataAlertItem or a string of an id.")
+        else:
+            dataAlert_id = dataAlert
         if isinstance(user, UserItem):
             user_id = user.id
         elif isinstance(user, str):
