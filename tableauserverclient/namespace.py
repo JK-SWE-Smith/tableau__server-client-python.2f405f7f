@@ -24,14 +24,16 @@ class Namespace:
             return
 
         if not xml.startswith(b"<?xml"):
-            return  # Not an xml file, don't detect anything
+            return
 
         root = fromstring(xml)
         matches = NAMESPACE_RE.match(root.tag)
         if matches:
             detected_ns = matches.group(1)
-            if detected_ns in (OLD_NAMESPACE, NEW_NAMESPACE):
+            if detected_ns == OLD_NAMESPACE:
                 self._namespace = {"t": detected_ns}
                 self._detected = True
+            elif detected_ns == NEW_NAMESPACE:
+                raise UnknownNamespaceError(detected_ns)
             else:
                 raise UnknownNamespaceError(detected_ns)
