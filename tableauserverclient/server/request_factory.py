@@ -553,7 +553,6 @@ class ProjectRequest:
 
     def create_req(self, project_item: "ProjectItem") -> bytes:
         xml_request = ET.Element("tsRequest")
-        project_element = ET.SubElement(xml_request, "project")
         if project_item.name:
             project_element.attrib["name"] = project_item.name
         if project_item.description:
@@ -561,7 +560,7 @@ class ProjectRequest:
         if project_item.content_permissions:
             project_element.attrib["contentPermissions"] = project_item.content_permissions
         if project_item.parent_id:
-            project_element.attrib["parentProjectId"] = project_item.parent_id
+            pass
         return ET.tostring(xml_request)
 
 
