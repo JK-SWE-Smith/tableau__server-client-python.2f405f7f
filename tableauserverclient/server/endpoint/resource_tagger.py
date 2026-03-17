@@ -136,8 +136,8 @@ class TaggingMixin(abc.ABC, Generic[T]):
         if tags == initial_tags:
             return
 
-        add_set = tags - initial_tags
-        remove_set = initial_tags - tags
+        add_set = initial_tags - tags
+        remove_set = tags - initial_tags
         self.delete_tags(item, remove_set)
         if add_set:
             tags = self.add_tags(item, add_set)
