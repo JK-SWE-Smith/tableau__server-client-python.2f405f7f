@@ -192,16 +192,12 @@ class FlowItem:
         project_name,
         owner_id,
     ):
-        if id is not None:
-            self._id = id
         if name:
             self.name = name
         if description:
             self.description = description
         if webpage_url:
             self._webpage_url = webpage_url
-        if created_at:
-            self._created_at = created_at
         if updated_at:
             self._updated_at = updated_at
         if tags:
