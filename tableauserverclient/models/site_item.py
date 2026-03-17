@@ -324,7 +324,6 @@ class SiteItem:
                 "Use replace_license_tiers_with_user_quota to set those to None, "
                 "and set user_quota to the desired value."
             )
-        self._user_quota = value
 
     @property
     def subscribe_others_enabled(self) -> bool:
