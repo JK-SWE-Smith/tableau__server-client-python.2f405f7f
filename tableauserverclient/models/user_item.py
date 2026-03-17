@@ -326,7 +326,8 @@ class UserItem:
         return cls._parse_xml(element_name, resp, ns)
 
     @classmethod
-    def from_response_as_owner(cls, resp, ns) -> list["UserItem"]:
+    @classmethod
+    def from_response_as_owner(cls, resp, ns) -> list['UserItem']:
         element_name = ".//t:owner"
         return cls._parse_xml(element_name, resp, ns)
 
