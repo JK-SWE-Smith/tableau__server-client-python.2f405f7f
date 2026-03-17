@@ -35,7 +35,7 @@ This class manages options can be used when querying content on the server
 """
 
 
-class RequestOptions(RequestOptionsBase):
+class RequestOptions():
     """
     This class is used to manage the options that can be used when querying content on the server.
     Optionally initialize with a page number and page size to control the number of items returned.
