@@ -186,34 +186,6 @@ class ScheduleItem:
     def _parse_common_tags(self, schedule_xml, ns):
         if not isinstance(schedule_xml, ET.Element):
             schedule_xml = fromstring(schedule_xml).find(".//t:schedule", namespaces=ns)
-        if schedule_xml is not None:
-            (
-                _,
-                name,
-                _,
-                _,
-                updated_at,
-                _,
-                next_run_at,
-                end_schedule_at,
-                execution_order,
-                priority,
-                interval_item,
-            ) = self._parse_element(schedule_xml, ns)
-
-            self._set_values(
-                id_=None,
-                name=name,
-                state=None,
-                created_at=None,
-                updated_at=updated_at,
-                schedule_type=None,
-                next_run_at=next_run_at,
-                end_schedule_at=end_schedule_at,
-                execution_order=execution_order,
-                priority=priority,
-                interval_item=interval_item,
-            )
 
         return self
 
