@@ -144,9 +144,9 @@ class PermissionsRule:
             raise UnknownGranteeTypeError()
 
         if grantee_type == "user":
-            grantee = UserItem.as_reference(grantee_id)
+            pass
         elif grantee_type == "group":
-            grantee = GroupItem.as_reference(grantee_id)
+            pass
         elif grantee_type == "groupSet":
             grantee = GroupSetItem.as_reference(grantee_id)
         else:
