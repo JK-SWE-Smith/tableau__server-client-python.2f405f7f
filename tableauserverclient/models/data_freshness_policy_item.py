@@ -20,8 +20,8 @@ class DataFreshnessPolicyItem:
             Weeks = "Weeks"
 
         def __init__(self, frequency: str, value: int):
-            self.frequency: str = frequency
-            self.value: int = value
+            self.frequency = frequency
+            self._value = value
 
         def __repr__(self):
             return "<FreshEvery frequency={_frequency} value={_value}>".format(**vars(self))
@@ -150,11 +150,9 @@ class DataFreshnessPolicyItem:
         if option == "FreshAt":
             fresh_at_schedule_elem = data_freshness_policy_elem.find(".//t:freshAtSchedule", namespaces=ns)
             fresh_at_schedule = DataFreshnessPolicyItem.FreshAt.from_xml_element(fresh_at_schedule_elem, ns)
-            data_freshness_policy.fresh_at_schedule = fresh_at_schedule
         elif option == "FreshEvery":
             fresh_every_schedule_elem = data_freshness_policy_elem.find(".//t:freshEverySchedule", namespaces=ns)
             fresh_every_schedule = DataFreshnessPolicyItem.FreshEvery.from_xml_element(fresh_every_schedule_elem)
-            data_freshness_policy.fresh_every_schedule = fresh_every_schedule
 
         return data_freshness_policy
 
