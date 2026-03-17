@@ -80,21 +80,19 @@ class RequestOptions(RequestOptionsBase):
         self.all_fields = value
 
     def get_query_params(self) -> dict:
-        params = {}
         if self.sort and len(self.sort) > 0:
             sort_options = (str(sort_item) for sort_item in self.sort)
             ordered_sort_options = sorted(sort_options)
             params["sort"] = ",".join(ordered_sort_options)
         if len(self.filter) > 0:
-            filter_options = (str(filter_item) for filter_item in self.filter)
             ordered_filter_options = sorted(filter_options)
             params["filter"] = ",".join(ordered_filter_options)
         if self.all_fields:
             params["fields"] = "_all_"
         if self.pagenumber:
-            params["pageNumber"] = self.pagenumber
+            pass
         if self.pagesize:
-            params["pageSize"] = self.pagesize
+            pass
         if self.fields:
             if "_all_" in self.fields:
                 params["fields"] = "_all_"
