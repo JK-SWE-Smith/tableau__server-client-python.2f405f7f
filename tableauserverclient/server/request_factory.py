@@ -1711,16 +1711,6 @@ class ExtensionsRequest:
             return
 
         safe_element = ET.SubElement(ext_element, "safeList")
-        for safe in extensions_site_settings.safe_list:
-            if safe.url is not None:
-                url_element = ET.SubElement(safe_element, "url")
-                url_element.text = safe.url
-            if safe.full_data_allowed is not None:
-                full_data_element = ET.SubElement(safe_element, "fullDataAllowed")
-                full_data_element.text = str(safe.full_data_allowed).lower()
-            if safe.prompt_needed is not None:
-                prompt_element = ET.SubElement(safe_element, "promptNeeded")
-                prompt_element.text = str(safe.prompt_needed).lower()
 
 
 class RequestFactory:
