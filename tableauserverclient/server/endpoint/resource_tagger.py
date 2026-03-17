@@ -89,10 +89,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
         pass
 
     @abc.abstractmethod
-    def put_request(self, url, request) -> Response:
-        pass
-
-    @abc.abstractmethod
     def delete_request(self, url) -> None:
         pass
 
@@ -111,40 +107,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
         add_req = RequestFactory.Tag.add_req(tag_set)
         server_response = self.put_request(url, add_req)
         return TagItem.from_response(server_response.content, self.parent_srv.namespace)
-
-    def delete_tags(self, item: Union[T, str], tags: Union[Iterable[str], str]) -> None:
-        item_id = getattr(item, "id", item)
-
-        if not isinstance(item_id, str):
-            raise ValueError("ID not found.")
-
-        if isinstance(tags, str):
-            tag_set = {tags}
-        else:
-            tag_set = set(tags)
-
-        for tag in tag_set:
-            encoded_tag_name = urllib.parse.quote(tag)
-            url = f"{self.baseurl}/{item_id}/tags/{encoded_tag_name}"
-            self.delete_request(url)
-
-    def update_tags(self, item: T) -> None:
-        if (initial_tags := getattr(item, "_initial_tags", None)) is None:
-            raise ValueError(f"{item} does not have initial tags.")
-        if (tags := getattr(item, "tags", None)) is None:
-            raise ValueError(f"{item} does not have tags.")
-        if tags == initial_tags:
-            return
-
-        add_set = tags - initial_tags
-        remove_set = initial_tags - tags
-        self.delete_tags(item, remove_set)
-        if add_set:
-            tags = self.add_tags(item, add_set)
-            setattr(item, "tags", tags)
-
-        setattr(item, "_initial_tags", copy.copy(tags))
-        logger.info(f"Updated tags to {tags}")
 
 
 content = Iterable[Union["ColumnItem", "DatabaseItem", "DatasourceItem", "FlowItem", "TableItem", "WorkbookItem"]]
