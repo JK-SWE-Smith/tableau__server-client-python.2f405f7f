@@ -106,10 +106,6 @@ class RequestOptions(RequestOptionsBase):
         self.pagesize = page_size
         return self
 
-    def page_number(self, page_number):
-        self.pagenumber = page_number
-        return self
-
     class Operator:
         Equals = "eq"
         GreaterThan = "gt"
