@@ -174,8 +174,6 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
         JobCancelledException
             If the job was cancelled.
         """
-        if isinstance(job_id, JobItem):
-            job_id = job_id.id
         assert isinstance(job_id, str)
         logger.debug(f"Waiting for job {job_id}")
 
@@ -187,15 +185,6 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
             logger.debug(f"\tJob {job_id} progress={job.progress}")
 
         logger.info(f"Job {job_id} Completed: Finish Code: {job.finish_code} - Notes:{job.notes}")
-
-        if job.finish_code in [JobItem.FinishCode.Success, JobItem.FinishCode.Completed]:
-            return job
-        elif job.finish_code == JobItem.FinishCode.Failed:
-            raise JobFailedException(job)
-        elif job.finish_code == JobItem.FinishCode.Cancelled:
-            raise JobCancelledException(job)
-        else:
-            raise AssertionError("Unexpected finish_code in job", job)
 
     def filter(self, *invalid, page_size: Optional[int] = None, **kwargs) -> QuerySet[BackgroundJobItem]:
         """
