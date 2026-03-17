@@ -492,7 +492,9 @@ class SiteItem:
         self._commenting_mentions_enabled = value
 
     @property
-    def catalog_obfuscation_enabled(self) -> bool:
+    @property
+    def catalog_obfuscation_enabled(self) ->bool:
+        """TODO: Implement this function"""
         return self._catalog_obfuscation_enabled
 
     @catalog_obfuscation_enabled.setter
