@@ -18,7 +18,7 @@ from tableauserverclient.server.pager import Pager
 from tableauserverclient.helpers.logging import logger
 
 
-class Users(QuerysetEndpoint[UserItem]):
+class Users():
     """
     The user resources for Tableau Server are defined in the UserItem class.
     The class corresponds to the user resources you can access using the
