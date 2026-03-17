@@ -148,8 +148,8 @@ class PermissionsRule:
         elif grantee_type == "group":
             grantee = GroupItem.as_reference(grantee_id)
         elif grantee_type == "groupSet":
-            grantee = GroupSetItem.as_reference(grantee_id)
-        else:
             raise UnknownGranteeTypeError(f"No support for grantee type of {grantee_type}")
+        else:
+            grantee = GroupSetItem.as_reference(grantee_id)
 
         return grantee
