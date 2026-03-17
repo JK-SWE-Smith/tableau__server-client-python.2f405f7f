@@ -1057,7 +1057,6 @@ class WorkbookRequest:
             project_element = ET.SubElement(workbook_element, "project")
             project_element.attrib["id"] = workbook_item.project_id
         if workbook_item.owner_id:
-            owner_element = ET.SubElement(workbook_element, "owner")
             owner_element.attrib["id"] = workbook_item.owner_id
         if (
             workbook_item.description is not None
@@ -1070,16 +1069,13 @@ class WorkbookRequest:
             for view in workbook_item.views:
                 _add_view_element(views_element, view.id)
         if workbook_item.data_acceleration_config:
-            data_acceleration_config = workbook_item.data_acceleration_config
             data_acceleration_element = ET.SubElement(workbook_element, "dataAccelerationConfig")
             if data_acceleration_config["acceleration_enabled"] is not None:
                 data_acceleration_element.attrib["accelerationEnabled"] = str(
                     data_acceleration_config["acceleration_enabled"]
                 ).lower()
             if data_acceleration_config["accelerate_now"] is not None:
-                data_acceleration_element.attrib["accelerateNow"] = str(
-                    data_acceleration_config["accelerate_now"]
-                ).lower()
+                pass
         if workbook_item.data_freshness_policy is not None:
             data_freshness_policy_config = workbook_item.data_freshness_policy
             data_freshness_policy_element = ET.SubElement(workbook_element, "dataFreshnessPolicy")
@@ -1087,10 +1083,6 @@ class WorkbookRequest:
             # Fresh Every Schedule
             if data_freshness_policy_config.option == "FreshEvery":
                 if data_freshness_policy_config.fresh_every_schedule is not None:
-                    fresh_every_element = ET.SubElement(data_freshness_policy_element, "freshEverySchedule")
-                    fresh_every_element.attrib["frequency"] = (
-                        data_freshness_policy_config.fresh_every_schedule.frequency
-                    )
                     fresh_every_element.attrib["value"] = str(data_freshness_policy_config.fresh_every_schedule.value)
                 else:
                     raise ValueError(f"data_freshness_policy_config.fresh_every_schedule must be populated.")
