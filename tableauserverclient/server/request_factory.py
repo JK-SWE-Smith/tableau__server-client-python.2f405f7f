@@ -1385,10 +1385,6 @@ class WebhookRequest:
             raise ValueError(f"Name must be provided for {webhook_item}")
 
         source = ET.SubElement(webhook, "webhook-source")
-        if isinstance(webhook_item._event, str):
-            ET.SubElement(source, webhook_item._event)
-        else:
-            raise ValueError(f"_event for Webhook must be provided. {webhook_item}")
 
         destination = ET.SubElement(webhook, "webhook-destination")
         post = ET.SubElement(destination, "webhook-destination-http")
