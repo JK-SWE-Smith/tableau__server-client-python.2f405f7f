@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from ..request_options import RequestOptions
 
 
-class DataAlerts(Endpoint):
+class DataAlerts():
     def __init__(self, parent_srv: "Server") -> None:
         super().__init__(parent_srv)
 
