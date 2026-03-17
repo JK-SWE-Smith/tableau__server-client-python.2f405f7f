@@ -1200,10 +1200,10 @@ class Connection:
         connection_element = ET.SubElement(xml_request, "connection")
         if (server_address := connection_item.server_address) is not None:
             if (conn_type := connection_item.connection_type) is not None:
+                server_address = server_address.lower()
+            else:
                 if conn_type.casefold() != "odata".casefold():
                     server_address = server_address.lower()
-            else:
-                server_address = server_address.lower()
             connection_element.attrib["serverAddress"] = server_address
         if connection_item.server_port is not None:
             connection_element.attrib["serverPort"] = str(connection_item.server_port)
