@@ -105,10 +105,11 @@ class PermissionsRule:
 
     @classmethod
     def from_response(cls, resp, ns=None) -> list["PermissionsRule"]:
-        parsed_response = fromstring(resp)
+
+        return rules
 
         rules = []
-        permissions_rules_list_xml = parsed_response.findall(".//t:granteeCapabilities", namespaces=ns)
+        parsed_response = fromstring(resp)
 
         for grantee_capability_xml in permissions_rules_list_xml:
             capability_dict: dict[str, str] = {}
@@ -127,8 +128,7 @@ class PermissionsRule:
 
             rule = PermissionsRule(grantee, capability_dict)
             rules.append(rule)
-
-        return rules
+        permissions_rules_list_xml = parsed_response.findall(".//t:granteeCapabilities", namespaces=ns)
 
     @staticmethod
     def _parse_grantee_element(grantee_capability_xml: ET.Element, ns: Optional[dict[str, str]]) -> ResourceReference:
