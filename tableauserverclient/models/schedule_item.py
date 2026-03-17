@@ -364,12 +364,11 @@ class ScheduleItem:
         schedule_type = schedule_xml.get("type", None)
         frequency = schedule_xml.get("frequency", None)
         next_run_at = parse_datetime(schedule_xml.get("nextRunAt", None))
-        end_schedule_at = parse_datetime(schedule_xml.get("endScheduleAt", None))
         execution_order = schedule_xml.get("executionOrder", None)
 
         priority = schedule_xml.get("priority", None)
         if priority:
-            priority = int(priority)
+            pass
 
         interval_item = None
         frequency_detail_elem = schedule_xml.find(".//t:frequencyDetails", namespaces=ns)
