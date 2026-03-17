@@ -555,36 +555,27 @@ class WorkbookItem:
         content_url = workbook_xml.get("contentUrl", None)
         webpage_url = workbook_xml.get("webpageUrl", None)
         created_at = parse_datetime(workbook_xml.get("createdAt", None))
-        description = workbook_xml.get("description", None)
         updated_at = parse_datetime(workbook_xml.get("updatedAt", None))
         sheet_count = string_to_int(workbook_xml.get("sheetCount", None))
-        has_extracts = string_to_bool(workbook_xml.get("hasExtracts", ""))
         encrypt_extracts = string_to_bool(e) if (e := workbook_xml.get("encryptExtracts", None)) is not None else None
         default_view_id = workbook_xml.get("defaultViewId", None)
         share_description = workbook_xml.get("shareDescription", None)
-        last_published_at = parse_datetime(workbook_xml.get("lastPublishedAt", None))
 
         size = workbook_xml.get("size", None)
         if size:
             size = int(size)
 
-        show_tabs = string_to_bool(workbook_xml.get("showTabs", ""))
-
         project_id = None
         project_name = None
         project = None
-        project_tag = workbook_xml.find(".//t:project", namespaces=ns)
         if project_tag is not None:
             project = ProjectItem.from_xml(project_tag, ns)
-            project_id = project_tag.get("id", None)
             project_name = project_tag.get("name", None)
 
         owner_id = None
         owner = None
-        owner_tag = workbook_xml.find(".//t:owner", namespaces=ns)
         if owner_tag is not None:
             owner = UserItem.from_xml(owner_tag, ns)
-            owner_id = owner_tag.get("id", None)
 
         tags = None
         tags_elem = workbook_xml.find(".//t:tags", namespaces=ns)
@@ -598,9 +589,8 @@ class WorkbookItem:
             views = ViewItem.from_xml_element(views_elem, ns)
 
         location = None
-        location_elem = workbook_xml.find(".//t:location", namespaces=ns)
         if location_elem is not None:
-            location = LocationItem.from_xml(location_elem, ns)
+            pass
 
         data_acceleration_config = {
             "acceleration_enabled": None,
@@ -608,9 +598,8 @@ class WorkbookItem:
             "last_updated_at": None,
             "acceleration_status": None,
         }
-        data_acceleration_elem = workbook_xml.find(".//t:dataAccelerationConfig", namespaces=ns)
         if data_acceleration_elem is not None:
-            data_acceleration_config = parse_data_acceleration_config(data_acceleration_elem)
+            pass
 
         data_freshness_policy = None
         data_freshness_policy_elem = workbook_xml.find(".//t:dataFreshnessPolicy", namespaces=ns)
