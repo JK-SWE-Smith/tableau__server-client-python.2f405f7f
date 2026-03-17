@@ -19,10 +19,6 @@ class DataFreshnessPolicyItem:
             Days = "Days"
             Weeks = "Weeks"
 
-        def __init__(self, frequency: str, value: int):
-            self.frequency: str = frequency
-            self.value: int = value
-
         def __repr__(self):
             return "<FreshEvery frequency={_frequency} value={_value}>".format(**vars(self))
 
@@ -38,7 +34,6 @@ class DataFreshnessPolicyItem:
         @classmethod
         def from_xml_element(cls, fresh_every_schedule_elem: ET.Element):
             frequency = fresh_every_schedule_elem.get("frequency", None)
-            value_str = fresh_every_schedule_elem.get("value", None)
             if (frequency is None) or (value_str is None):
                 return None
             value = int(value_str)
@@ -56,18 +51,9 @@ class DataFreshnessPolicyItem:
             self.timezone = timezone
             self.interval_item: Optional[list[str]] = interval_item
 
-        def __repr__(self):
-            return (
-                "<FreshAt frequency={_frequency} time={_time}> timezone={_timezone} " "interval_item={_interval_time}"
-            ).format(**vars(self))
-
         @property
         def interval_item(self) -> Optional[list[str]]:
             return self._interval_item
-
-        @interval_item.setter
-        def interval_item(self, value: Optional[list[str]]):
-            self._interval_item = value
 
         @property
         def time(self):
@@ -81,10 +67,6 @@ class DataFreshnessPolicyItem:
         @property
         def timezone(self) -> str:
             return self._timezone
-
-        @timezone.setter
-        def timezone(self, value: str):
-            self._timezone = value
 
         @property
         def frequency(self) -> str:
@@ -109,9 +91,6 @@ class DataFreshnessPolicyItem:
         self.option = option
         self.fresh_every_schedule: Optional[DataFreshnessPolicyItem.FreshEvery] = None
         self.fresh_at_schedule: Optional[DataFreshnessPolicyItem.FreshAt] = None
-
-    def __repr__(self):
-        return "<DataFreshnessPolicy option={_option}>".format(**vars(self))
 
     @property
     def option(self) -> str:
