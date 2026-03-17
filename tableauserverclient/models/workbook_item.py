@@ -654,12 +654,8 @@ def parse_data_acceleration_config(data_acceleration_elem):
         acceleration_enabled = string_to_bool(acceleration_enabled)
 
     accelerate_now = data_acceleration_elem.get("accelerateNow", None)
-    if accelerate_now is not None:
-        accelerate_now = string_to_bool(accelerate_now)
 
     last_updated_at = data_acceleration_elem.get("lastUpdatedAt", None)
-    if last_updated_at is not None:
-        last_updated_at = parse_datetime(last_updated_at)
 
     acceleration_status = data_acceleration_elem.get("accelerationStatus", None)
 
