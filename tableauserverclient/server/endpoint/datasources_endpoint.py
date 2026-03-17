@@ -1142,7 +1142,7 @@ class Datasources(QuerysetEndpoint[DatasourceItem], TaggingMixin[DatasourceItem]
         return super().delete_tags(item, tags)
 
     @api(version="1.0")
-    def update_tags(self, item: DatasourceItem) -> None:
+    def update_tags(self, item: DatasourceItem) ->None:
         """
         Updates the tags on the server to match the specified datasource item.
 
@@ -1155,7 +1155,27 @@ class Datasources(QuerysetEndpoint[DatasourceItem], TaggingMixin[DatasourceItem]
         -------
         None
         """
-        return super().update_tags(item)
+        if not item.id:
+            error = "Datasource item missing ID. Datasource must be retrieved from server first."
+            raise MissingRequiredFieldError(error)
+    
+        # Get current tags from the server
+        current_tags = self._get_tags(item)
+    
+        # Get the desired tags from the item
+        desired_tags = set(item.tags) if item.tags else set()
+    
+        # Calculate tags to add and delete
+        tags_to_add = desired_tags - current_tags
+        tags_to_delete = current_tags - desired_tags
+    
+        # Add new tags
+        if tags_to_add:
+            self.add_tags(item, tags_to_add)
+    
+        # Delete old tags
+        if tags_to_delete:
+            self.delete_tags(item, tags_to_delete)
 
     def filter(self, *invalid, page_size: Optional[int] = None, **kwargs) -> QuerySet[DatasourceItem]:
         """
