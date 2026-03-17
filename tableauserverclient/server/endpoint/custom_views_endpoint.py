@@ -109,39 +109,6 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
         server_response = self.get_request(url)
         return CustomViewItem.from_response(server_response.content, self.parent_srv.namespace)
 
-    @api(version="3.18")
-    def populate_image(self, view_item: CustomViewItem, req_options: Optional["ImageRequestOptions"] = None) -> None:
-        """
-        Populate the image of a custom view.
-
-        Rest API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_workbooks_and_views.htm#get_custom_view_image
-
-        Parameters
-        ----------
-        view_item : CustomViewItem
-
-        req_options : ImageRequestOptions, optional
-            Options to customize the image returned, by default None
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        MissingRequiredFieldError
-            If the view_item is missing an ID
-        """
-        if not view_item.id:
-            error = "Custom View item missing ID."
-            raise MissingRequiredFieldError(error)
-
-        def image_fetcher():
-            return self._get_view_image(view_item, req_options)
-
-        view_item._set_image(image_fetcher)
-        logger.info(f"Populated image for custom view (ID: {view_item.id})")
-
     def _get_view_image(self, view_item: CustomViewItem, req_options: Optional["ImageRequestOptions"]) -> bytes:
         url = f"{self.baseurl}/{view_item.id}/image"
         server_response = self.get_request(url, req_options)
@@ -179,14 +146,6 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
 
         custom_view_item._set_pdf(pdf_fetcher)
         logger.info(f"Populated pdf for custom view (ID: {custom_view_item.id})")
-
-    def _get_custom_view_pdf(
-        self, custom_view_item: CustomViewItem, req_options: Optional["PDFRequestOptions"]
-    ) -> bytes:
-        url = f"{self.baseurl}/{custom_view_item.id}/pdf"
-        server_response = self.get_request(url, req_options)
-        pdf = server_response.content
-        return pdf
 
     @api(version="3.23")
     def populate_csv(self, custom_view_item: CustomViewItem, req_options: Optional["CSVRequestOptions"] = None) -> None:
