@@ -289,12 +289,6 @@ class WorkbookItem:
         if self._views is None:
             error = "Workbook item must be populated with views first."
             raise UnpopulatedPropertyError(error)
-        elif callable(self._views):
-            # We've called `populate_views` on this model
-            return self._views()
-        else:
-            # We had views included in a WorkbookItem response
-            return self._views
 
     @views.setter
     def views(self, value):
