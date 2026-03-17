@@ -255,8 +255,6 @@ class QuerySet(Iterable[T], Sized):
                 raise ValueError(f"Operator `{operator}` is not valid.")
 
         field = to_camel_case(tokens[0])
-        if field not in RequestOptions.Field.__dict__.values():
-            raise ValueError(f"Field name `{field}` is not valid.")
         return (field, operator)
 
     @staticmethod
