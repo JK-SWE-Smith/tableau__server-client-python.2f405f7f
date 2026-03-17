@@ -278,16 +278,11 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         WorkbookItem
             The updated workbook item.
         """
-        if not workbook_item.id:
-            error = "Workbook item missing ID. Workbook must be retrieved from server first."
-            raise MissingRequiredFieldError(error)
 
         self.update_tags(workbook_item)
 
         # Update the workbook itself
         url = f"{self.baseurl}/{workbook_item.id}"
-        if include_view_acceleration_status:
-            url += "?includeViewAccelerationStatus=True"
 
         update_req = RequestFactory.Workbook.update_req(workbook_item, self.parent_srv)
         server_response = self.put_request(url, update_req)
