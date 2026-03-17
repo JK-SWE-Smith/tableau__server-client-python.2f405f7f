@@ -962,14 +962,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             )
         logger.debug(f"Request xml: {redact_xml(xml_request[:1000])} ")
 
-        # Send the publishing request to server
-        try:
-            server_response = self.post_request(url, xml_request, content_type, parameters)
-        except InternalServerError as err:
-            if err.code == 504 and not as_job:
-                err.content = "Timeout error while publishing. Please use asynchronous publishing to avoid timeouts."
-            raise err
-
         if as_job:
             new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
             logger.info(f"Published {workbook_item.name} (JOB_ID: {new_job.id}")
