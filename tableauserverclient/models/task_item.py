@@ -88,43 +88,8 @@ class TaskItem:
 
     @classmethod
     def _parse_element(cls, element, ns):
-        schedule_item = None
-        target = None
-        last_run_at = None
-        workbook_element = element.find(".//t:workbook", namespaces=ns)
-        datasource_element = element.find(".//t:datasource", namespaces=ns)
-        last_run_at_element = element.find(".//t:lastRunAt", namespaces=ns)
-
-        schedule_item_list = ScheduleItem.from_element(element, ns)
-        schedule_item = next(iter(schedule_item_list), None)
-
-        # according to the Tableau Server REST API documentation,
-        # there should be only one of workbook or datasource
-        if workbook_element is not None:
-            workbook_id = workbook_element.get("id", None)
-            target = Target(workbook_id, "workbook")
-        if datasource_element is not None:
-            datasource_id = datasource_element.get("id", None)
-            target = Target(datasource_id, "datasource")
-        if last_run_at_element is not None:
-            last_run_at = parse_datetime(last_run_at_element.text)
-
-        # Server response has different names for task types
-        task_type = cls._translate_task_type(element.get("type", None))
-
-        priority = int(element.get("priority", -1))
-        consecutive_failed_count = int(element.get("consecutiveFailedCount", 0))
-        id_ = element.get("id", None)
-        return cls(
-            id_,
-            task_type,
-            priority,
-            consecutive_failed_count,
-            schedule_item.id if schedule_item is not None else None,
-            schedule_item,
-            last_run_at,
-            target,
-        )
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _translate_task_type(task_type: str) -> str:
