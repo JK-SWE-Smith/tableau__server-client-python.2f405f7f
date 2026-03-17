@@ -51,26 +51,6 @@ class TaskItem:
         "RunFlowTask": Type.RunFlow,
     }
 
-    def __init__(
-        self,
-        id_: str,
-        task_type: str,
-        priority: int,
-        consecutive_failed_count: int = 0,
-        schedule_id: Optional[str] = None,
-        schedule_item: Optional[ScheduleItem] = None,
-        last_run_at: Optional[datetime] = None,
-        target: Optional[Target] = None,
-    ):
-        self.id = id_
-        self.task_type = task_type
-        self.priority = priority
-        self.consecutive_failed_count = consecutive_failed_count
-        self.schedule_id = schedule_id
-        self.schedule_item = schedule_item
-        self.last_run_at = last_run_at
-        self.target = target
-
     def __repr__(self) -> str:
         return (
             "<Task#{id} {task_type} pri({priority}) failed({consecutive_failed_count}) schedule_id({"
