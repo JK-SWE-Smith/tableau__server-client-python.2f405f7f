@@ -141,10 +141,6 @@ class ScheduleItem:
     def name(self) -> Optional[str]:
         return self._name
 
-    @name.setter
-    def name(self, value: str):
-        self._name = value
-
     @property
     def next_run_at(self) -> Optional[datetime]:
         return self._next_run_at
@@ -160,11 +156,6 @@ class ScheduleItem:
     @property
     def schedule_type(self) -> str:
         return self._schedule_type
-
-    @schedule_type.setter
-    @property_is_enum(Type)
-    def schedule_type(self, value: str):
-        self._schedule_type = value
 
     @property
     def state(self) -> Optional[str]:
