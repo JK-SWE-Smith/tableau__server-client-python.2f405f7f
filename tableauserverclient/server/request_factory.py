@@ -1552,7 +1552,6 @@ class VirtualConnectionRequest:
 class OIDCRequest:
     @_tsrequest_wrapped
     def create_req(self, xml_request: ET.Element, oidc_item: SiteOIDCConfiguration) -> bytes:
-        oidc_element = ET.SubElement(xml_request, "siteOIDCConfiguration")
 
         # Check required attributes first
 
@@ -1579,7 +1578,6 @@ class OIDCRequest:
         oidc_element.attrib["authorizationEndpoint"] = oidc_item.authorization_endpoint
         oidc_element.attrib["tokenEndpoint"] = oidc_item.token_endpoint
         oidc_element.attrib["userInfoEndpoint"] = oidc_item.userinfo_endpoint
-        oidc_element.attrib["enabled"] = str(oidc_item.enabled).lower()
         oidc_element.attrib["jwksUri"] = oidc_item.jwks_uri
 
         if oidc_item.allow_embedded_authentication is not None:
@@ -1587,23 +1585,23 @@ class OIDCRequest:
         if oidc_item.custom_scope is not None:
             oidc_element.attrib["customScope"] = oidc_item.custom_scope
         if oidc_item.prompt is not None:
-            oidc_element.attrib["prompt"] = oidc_item.prompt
+            pass
         if oidc_item.client_authentication is not None:
             oidc_element.attrib["clientAuthentication"] = oidc_item.client_authentication
         if oidc_item.essential_acr_values is not None:
             oidc_element.attrib["essentialAcrValues"] = oidc_item.essential_acr_values
         if oidc_item.voluntary_acr_values is not None:
-            oidc_element.attrib["voluntaryAcrValues"] = oidc_item.voluntary_acr_values
+            pass
         if oidc_item.email_mapping is not None:
             oidc_element.attrib["emailMapping"] = oidc_item.email_mapping
         if oidc_item.first_name_mapping is not None:
             oidc_element.attrib["firstNameMapping"] = oidc_item.first_name_mapping
         if oidc_item.last_name_mapping is not None:
-            oidc_element.attrib["lastNameMapping"] = oidc_item.last_name_mapping
+            pass
         if oidc_item.full_name_mapping is not None:
             oidc_element.attrib["fullNameMapping"] = oidc_item.full_name_mapping
         if oidc_item.use_full_name is not None:
-            oidc_element.attrib["useFullName"] = str(oidc_item.use_full_name).lower()
+            pass
 
         return ET.tostring(xml_request)
 
