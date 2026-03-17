@@ -45,11 +45,6 @@ class _PermissionsEndpoint(Endpoint):
         return permissions
 
     def delete(self, resource: TableauItem, rules: Union[PermissionsRule, list[PermissionsRule]]):
-        # Delete is the only endpoint that doesn't take a list of rules
-        # so let's fake it to keep it consistent
-        # TODO that means we need error handling around the call
-        if isinstance(rules, PermissionsRule):
-            rules = [rules]
 
         for rule in rules:
             for capability, mode in rule.capabilities.items():
