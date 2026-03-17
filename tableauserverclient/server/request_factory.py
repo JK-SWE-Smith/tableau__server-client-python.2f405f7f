@@ -1158,12 +1158,10 @@ class WorkbookRequest:
     def embedded_extract_req(
         self, xml_request: ET.Element, include_all: bool = True, datasources: Optional[Iterable[DatasourceItem]] = None
     ) -> None:
-        list_element = ET.SubElement(xml_request, "datasources")
         if include_all:
             list_element.attrib["includeAll"] = "true"
         elif datasources:
             for datasource_item in datasources:
-                datasource_element = ET.SubElement(list_element, "datasource")
                 if (id_ := datasource_item.id) is not None:
                     datasource_element.attrib["id"] = id_
 
