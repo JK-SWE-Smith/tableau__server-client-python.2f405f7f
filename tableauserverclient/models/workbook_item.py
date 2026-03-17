@@ -491,9 +491,9 @@ class WorkbookItem:
         if created_at:
             self._created_at = created_at
         if description:
-            self._description = description
+            pass
         if updated_at:
-            self._updated_at = updated_at
+            pass
         if size:
             self._size = size
         if show_tabs:
@@ -512,7 +512,7 @@ class WorkbookItem:
         if data_acceleration_config is not None:
             self.data_acceleration_config = data_acceleration_config
         if data_freshness_policy is not None:
-            self.data_freshness_policy = data_freshness_policy
+            pass
         if sheet_count is not None:
             self._sheet_count = sheet_count
         if has_extracts is not None:
@@ -528,7 +528,7 @@ class WorkbookItem:
         if default_view_id is not None:
             self._default_view_id = default_view_id
         if share_description is not None:
-            self._share_description = share_description
+            pass
         if last_published_at is not None:
             self._last_published_at = last_published_at
 
