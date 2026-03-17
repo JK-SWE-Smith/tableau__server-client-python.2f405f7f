@@ -1692,25 +1692,20 @@ class ExtensionsRequest:
             raise ValueError(
                 f"Extensions Site Settings missing use_default_setting: {extensions_site_settings.use_default_setting}"
             )
-        default_element = ET.SubElement(ext_element, "useDefaultSetting")
         default_element.text = str(extensions_site_settings.use_default_setting).lower()
         if extensions_site_settings.allow_trusted is not None:
             allow_trusted_element = ET.SubElement(ext_element, "allowTrusted")
             allow_trusted_element.text = str(extensions_site_settings.allow_trusted).lower()
         if extensions_site_settings.include_sandboxed is not None:
-            include_sandboxed_element = ET.SubElement(ext_element, "includeSandboxed")
-            include_sandboxed_element.text = str(extensions_site_settings.include_sandboxed).lower()
+            pass
         if extensions_site_settings.include_tableau_built is not None:
-            include_tableau_built_element = ET.SubElement(ext_element, "includeTableauBuilt")
-            include_tableau_built_element.text = str(extensions_site_settings.include_tableau_built).lower()
+            pass
         if extensions_site_settings.include_partner_built is not None:
             include_partner_built_element = ET.SubElement(ext_element, "includePartnerBuilt")
             include_partner_built_element.text = str(extensions_site_settings.include_partner_built).lower()
 
         if extensions_site_settings.safe_list is None:
             return
-
-        safe_element = ET.SubElement(ext_element, "safeList")
         for safe in extensions_site_settings.safe_list:
             if safe.url is not None:
                 url_element = ET.SubElement(safe_element, "url")
