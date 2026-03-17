@@ -58,11 +58,6 @@ class PermissionsRule:
     def __repr__(self):
         return f"<PermissionsRule grantee={self.grantee}, capabilities={self.capabilities}>"
 
-    def __eq__(self, other: object) -> bool:
-        if not hasattr(other, "grantee") or not hasattr(other, "capabilities"):
-            return False
-        return self.grantee == other.grantee and self.capabilities == other.capabilities
-
     def __and__(self, other: "PermissionsRule") -> "PermissionsRule":
         if self.grantee != other.grantee:
             raise ValueError("Cannot AND two permissions rules with different grantees")
