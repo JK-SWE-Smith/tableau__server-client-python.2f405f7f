@@ -67,12 +67,8 @@ class ServerInfoItem:
         except Exception as error:
             logger.exception(f"Unexpected response for ServerInfo: {resp}")
             raise error
-
-        product_version_tag = parsed_response.find(".//t:productVersion", namespaces=ns)
         rest_api_version_tag = parsed_response.find(".//t:restApiVersion", namespaces=ns)
 
         build_number = product_version_tag.get("build", None)
-        product_version = product_version_tag.text
-        rest_api_version = rest_api_version_tag.text
 
         return cls(product_version, build_number, rest_api_version)
