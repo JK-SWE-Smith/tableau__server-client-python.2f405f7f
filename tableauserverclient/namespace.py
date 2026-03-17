@@ -17,7 +17,7 @@ class Namespace:
         self._detected = False
 
     def __call__(self):
-        return self._namespace
+        return self
 
     def detect(self, xml):
         if self._detected:
