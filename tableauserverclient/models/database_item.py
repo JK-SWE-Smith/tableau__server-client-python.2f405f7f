@@ -275,12 +275,108 @@ class DatabaseItem:
         return all_database_items
 
     @staticmethod
+    @staticmethod
     def _parse_element(database_xml, ns):
-        database_values = database_xml.attrib.copy()
-        contact = database_xml.find(".//t:contact", namespaces=ns)
-        if contact is not None:
-            database_values["contact"] = contact.attrib.copy()
-        return database_values
+        parsed_database = {}
+    
+        # ID
+        id_elem = database_xml.find("t:id", namespaces=ns)
+        if id_elem is not None:
+            parsed_database["id"] = id_elem.text
+    
+        # Contact (with nested id)
+        contact_elem = database_xml.find("t:contact", namespaces=ns)
+        if contact_elem is not None:
+            contact_id_elem = contact_elem.find("t:id", namespaces=ns)
+            if contact_id_elem is not None:
+                parsed_database["contact"] = {"id": contact_id_elem.text}
+    
+        # Name
+        name_elem = database_xml.find("t:name", namespaces=ns)
+        if name_elem is not None:
+            parsed_database["name"] = name_elem.text
+    
+        # Description
+        desc_elem = database_xml.find("t:description", namespaces=ns)
+        if desc_elem is not None:
+            parsed_database["description"] = desc_elem.text
+    
+        # Is Certified
+        certified_elem = database_xml.find("t:isCertified", namespaces=ns)
+        if certified_elem is not None:
+            parsed_database["isCertified"] = certified_elem.text
+    
+        # Certification Note
+        cert_note_elem = database_xml.find("t:certificationNote", namespaces=ns)
+        if cert_note_elem is not None:
+            parsed_database["certificationNote"] = cert_note_elem.text
+    
+        # Connection Type
+        conn_type_elem = database_xml.find("t:connectionType", namespaces=ns)
+        if conn_type_elem is not None:
+            parsed_database["connectionType"] = conn_type_elem.text
+    
+        # Connector URL
+        connector_url_elem = database_xml.find("t:connectorUrl", namespaces=ns)
+        if connector_url_elem is not None:
+            parsed_database["connectorUrl"] = connector_url_elem.text
+    
+        # Content Permissions
+        content_perms_elem = database_xml.find("t:contentPermissions", namespaces=ns)
+        if content_perms_elem is not None:
+            parsed_database["contentPermissions"] = content_perms_elem.text
+    
+        # Is Embedded
+        embedded_elem = database_xml.find("t:isEmbedded", namespaces=ns)
+        if embedded_elem is not None:
+            parsed_database["isEmbedded"] = embedded_elem.text
+    
+        # File Extension
+        file_ext_elem = database_xml.find("t:fileExtension", namespaces=ns)
+        if file_ext_elem is not None:
+            parsed_database["fileExtension"] = file_ext_elem.text
+    
+        # File ID
+        file_id_elem = database_xml.find("t:fileId", namespaces=ns)
+        if file_id_elem is not None:
+            parsed_database["fileId"] = file_id_elem.text
+    
+        # File Path
+        file_path_elem = database_xml.find("t:filePath", namespaces=ns)
+        if file_path_elem is not None:
+            parsed_database["filePath"] = file_path_elem.text
+    
+        # Host Name
+        host_name_elem = database_xml.find("t:hostName", namespaces=ns)
+        if host_name_elem is not None:
+            parsed_database["hostName"] = host_name_elem.text
+    
+        # Mime Type
+        mime_type_elem = database_xml.find("t:mimeType", namespaces=ns)
+        if mime_type_elem is not None:
+            parsed_database["mimeType"] = mime_type_elem.text
+    
+        # Port
+        port_elem = database_xml.find("t:port", namespaces=ns)
+        if port_elem is not None:
+            parsed_database["port"] = port_elem.text
+    
+        # Provider
+        provider_elem = database_xml.find("t:provider", namespaces=ns)
+        if provider_elem is not None:
+            parsed_database["provider"] = provider_elem.text
+    
+        # Request URL
+        request_url_elem = database_xml.find("t:requestUrl", namespaces=ns)
+        if request_url_elem is not None:
+            parsed_database["requestUrl"] = request_url_elem.text
+    
+        # Type (metadata type)
+        type_elem = database_xml.find("t:type", namespaces=ns)
+        if type_elem is not None:
+            parsed_database["type"] = type_elem.text
+    
+        return parsed_database
 
 
 # Used to convert string represented boolean to a boolean type
