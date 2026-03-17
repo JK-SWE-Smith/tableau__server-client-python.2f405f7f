@@ -97,12 +97,6 @@ class TaskItem:
 
         schedule_item_list = ScheduleItem.from_element(element, ns)
         schedule_item = next(iter(schedule_item_list), None)
-
-        # according to the Tableau Server REST API documentation,
-        # there should be only one of workbook or datasource
-        if workbook_element is not None:
-            workbook_id = workbook_element.get("id", None)
-            target = Target(workbook_id, "workbook")
         if datasource_element is not None:
             datasource_id = datasource_element.get("id", None)
             target = Target(datasource_id, "datasource")
