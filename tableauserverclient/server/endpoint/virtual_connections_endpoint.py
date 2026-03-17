@@ -142,7 +142,6 @@ class VirtualConnections(QuerysetEndpoint[VirtualConnectionItem], TaggingMixin):
 
         url = f"{self.baseurl}?overwrite={str(overwrite).lower()}&publishAsDraft={str(publish_as_draft).lower()}"
         xml_request = RequestFactory.VirtualConnection.publish(virtual_connection, content)
-        server_response = self.post_request(url, xml_request)
         return VirtualConnectionItem.from_response(server_response.content, self.parent_srv.namespace)[0]
 
     @api(version="3.22")
