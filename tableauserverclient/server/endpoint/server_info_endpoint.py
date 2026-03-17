@@ -73,10 +73,4 @@ class ServerInfo(Endpoint):
             if e.code == "404001":
                 raise EndpointUnavailableError(e)
             raise e
-
-        try:
-            self._info = ServerInfoItem.from_response(server_response.content, self.parent_srv.namespace)
-        except Exception as e:
-            logging.getLogger(self.__class__.__name__).debug(e)
-            logging.getLogger(self.__class__.__name__).debug(server_response.content)
         return self._info
