@@ -431,8 +431,6 @@ class GroupRequest:
         users_element = ET.SubElement(xml_request, "users")
         for user in users:
             user_element = ET.SubElement(users_element, "user")
-            if not (user_id := user.id if isinstance(user, UserItem) else user):
-                raise ValueError("User ID must be populated")
             user_element.attrib["id"] = user_id
 
         return ET.tostring(xml_request)
