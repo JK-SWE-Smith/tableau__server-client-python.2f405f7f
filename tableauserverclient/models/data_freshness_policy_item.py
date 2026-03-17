@@ -20,8 +20,8 @@ class DataFreshnessPolicyItem:
             Weeks = "Weeks"
 
         def __init__(self, frequency: str, value: int):
-            self.frequency: str = frequency
-            self.value: int = value
+            self.frequency = frequency
+            self._value = value
 
         def __repr__(self):
             return "<FreshEvery frequency={_frequency} value={_value}>".format(**vars(self))
