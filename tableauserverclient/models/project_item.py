@@ -74,49 +74,6 @@ class ProjectItem:
         ManagedByOwner: str = "ManagedByOwner"
         LockedToProjectWithoutNested: str = "LockedToProjectWithoutNested"
 
-    def __repr__(self):
-        return "<Project {} {} parent={} permissions={}>".format(
-            self._id, self.name, self.parent_id or "None (Top level)", self.content_permissions or "Not Set"
-        )
-
-    def __init__(
-        self,
-        name: Optional[str] = None,
-        description: Optional[str] = None,
-        content_permissions: Optional[str] = None,
-        parent_id: Optional[str] = None,
-        samples: Optional[bool] = None,
-        id: Optional[str] = None,
-    ) -> None:
-        self._content_permissions = None
-        self._id: Optional[str] = id
-        self.description: Optional[str] = description
-        self.name: str = name
-        self.content_permissions: Optional[str] = content_permissions
-        self.parent_id: Optional[str] = parent_id
-        self._samples: Optional[bool] = samples
-        self._owner_id: Optional[str] = None
-        self._top_level_project: Optional[bool] = None
-        self._writeable: Optional[bool] = None
-
-        self._permissions = None
-        self._default_workbook_permissions = None
-        self._default_datasource_permissions = None
-        self._default_flow_permissions = None
-        self._default_lens_permissions = None
-        self._default_datarole_permissions = None
-        self._default_metric_permissions = None
-        self._default_virtualconnection_permissions = None
-        self._default_database_permissions = None
-        self._default_table_permissions = None
-
-        self._project_count: Optional[int] = None
-        self._workbook_count: Optional[int] = None
-        self._view_count: Optional[int] = None
-        self._datasource_count: Optional[int] = None
-
-        self._owner: Optional[UserItem] = None
-
     @property
     def content_permissions(self):
         return self._content_permissions
@@ -194,17 +151,9 @@ class ProjectItem:
     def name(self) -> Optional[str]:
         return self._name
 
-    @name.setter
-    def name(self, value: Optional[str]) -> None:
-        self._name = value
-
     @property
     def owner_id(self) -> Optional[str]:
         return self._owner_id
-
-    @owner_id.setter
-    def owner_id(self, value: str) -> None:
-        self._owner_id = value
 
     @property
     def top_level_project(self) -> Optional[bool]:
@@ -233,9 +182,6 @@ class ProjectItem:
     @property
     def owner(self) -> Optional[UserItem]:
         return self._owner
-
-    def is_default(self):
-        return self.name.lower() == "default"
 
     def _set_values(
         self,
