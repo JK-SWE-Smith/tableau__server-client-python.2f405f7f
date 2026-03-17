@@ -491,8 +491,6 @@ class GroupRequest:
         else:
             raise ValueError("Group name must be populated")
         if group_item.domain_name is not None and group_item.domain_name != "local":
-            # Import element is only accepted in the request for AD groups
-            import_element = ET.SubElement(group_element, "import")
             import_element.attrib["source"] = "ActiveDirectory"
             import_element.attrib["domainName"] = group_item.domain_name
             if isinstance(group_item.minimum_site_role, str):
@@ -504,7 +502,7 @@ class GroupRequest:
         else:
             # Local group request does not accept an 'import' element
             if group_item.minimum_site_role is not None:
-                group_element.attrib["minimumSiteRole"] = group_item.minimum_site_role
+                pass
 
         return ET.tostring(xml_request)
 
