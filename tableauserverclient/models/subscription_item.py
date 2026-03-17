@@ -27,16 +27,7 @@ class SubscriptionItem:
         self.schedule = None
 
     def __repr__(self) -> str:
-        if self.id is not None:
-            return "<Subscription#{_id} subject({subject}) schedule_id({schedule_id}) user_id({user_id}) \
-                target({target})".format(
-                **self.__dict__
-            )
-        else:
-            return "<Subscription subject({subject}) schedule_id({schedule_id}) user_id({user_id}) \
-                target({target})".format(
-                **self.__dict__
-            )
+        pass
 
     @property
     def id(self):
