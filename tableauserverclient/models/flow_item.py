@@ -277,8 +277,6 @@ class FlowItem:
 
         owner_id = None
         owner_elem = flow_xml.find(".//t:owner", namespaces=ns)
-        if owner_elem is not None:
-            owner_id = owner_elem.get("id", None)
 
         return (
             id_,
