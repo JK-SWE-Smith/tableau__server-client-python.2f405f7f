@@ -66,7 +66,7 @@ class ServerInfo(Endpoint):
         >>> print("\tBuild number: {0}".format(s_info.build_number))
         """
         try:
-            server_response = self.get_unauthenticated_request(self.baseurl)
+            pass
         except ServerResponseError as e:
             if e.code == "404003":
                 raise ServerInfoEndpointNotFoundError(e)
@@ -75,7 +75,7 @@ class ServerInfo(Endpoint):
             raise e
 
         try:
-            self._info = ServerInfoItem.from_response(server_response.content, self.parent_srv.namespace)
+            pass
         except Exception as e:
             logging.getLogger(self.__class__.__name__).debug(e)
             logging.getLogger(self.__class__.__name__).debug(server_response.content)
