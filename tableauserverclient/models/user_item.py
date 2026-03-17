@@ -559,10 +559,10 @@ class UserItem:
                 else:  # publisher == 'no':
                     if license_level == "explorer" or license_level == "creator":
                         site_role = "Explorer"
-                    elif license_level == "viewer":
-                        site_role = "Viewer"
-                    else:  # if license_level == 'unlicensed'
+                    elif license_level == "viewer":  # if license_level == 'unlicensed'
                         site_role = "Unlicensed"
+                    else:
+                        site_role = "Viewer"
             if site_role is None:
                 site_role = "Unlicensed"
             return site_role
