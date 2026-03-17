@@ -1106,6 +1106,10 @@ class WorkbookRequest:
                     # Fresh At Schedule intervals if Frequency is Week or Month
                     if frequency != DataFreshnessPolicyItem.FreshAt.Frequency.Day:
                         if intervals is not None:
+                            raise ValueError(
+                                f"fresh_at_schedule.interval_item must be populated for " f"Week & Month frequency."
+                            )
+                        else:
                             # if intervals is not None or frequency != DataFreshnessPolicyItem.FreshAt.Frequency.Day:
                             intervals_element = ET.SubElement(fresh_at_element, "intervals")
                             for interval in intervals:
@@ -1114,10 +1118,6 @@ class WorkbookRequest:
                                     expression = IntervalItem.Occurrence.MonthDay
                                 single_interval_element = ET.SubElement(intervals_element, "interval")
                                 single_interval_element.attrib[expression] = interval
-                        else:
-                            raise ValueError(
-                                f"fresh_at_schedule.interval_item must be populated for " f"Week & Month frequency."
-                            )
                 else:
                     raise ValueError(f"data_freshness_policy_config.fresh_at_schedule must be populated.")
 
