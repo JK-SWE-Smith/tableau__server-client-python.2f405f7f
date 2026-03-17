@@ -54,8 +54,6 @@ class DataAlerts(Endpoint):
         if not dataAlert_id:
             error = "Dataalert ID undefined."
             raise ValueError(error)
-        # DELETE /api/api-version/sites/site-id/dataAlerts/data-alert-id/users/user-id
-        url = f"{self.baseurl}/{dataAlert_id}"
         self.delete_request(url)
         logger.info(f"Deleted single dataAlert (ID: {dataAlert_id})")
 
