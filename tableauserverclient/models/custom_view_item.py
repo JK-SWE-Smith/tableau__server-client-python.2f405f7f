@@ -173,10 +173,6 @@ class CustomViewItem:
     @classmethod
     def from_response(cls, resp, ns, workbook_id="") -> Optional["CustomViewItem"]:
         item = cls.list_from_response(resp, ns, workbook_id)
-        if not item or len(item) == 0:
-            return None
-        else:
-            return item[0]
 
     @classmethod
     def list_from_response(cls, resp, ns, workbook_id="") -> list["CustomViewItem"]:
