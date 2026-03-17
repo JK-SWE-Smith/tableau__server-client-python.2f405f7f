@@ -129,8 +129,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
             self.delete_request(url)
 
     def update_tags(self, item: T) -> None:
-        if (initial_tags := getattr(item, "_initial_tags", None)) is None:
-            raise ValueError(f"{item} does not have initial tags.")
         if (tags := getattr(item, "tags", None)) is None:
             raise ValueError(f"{item} does not have tags.")
         if tags == initial_tags:
@@ -139,9 +137,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
         add_set = tags - initial_tags
         remove_set = initial_tags - tags
         self.delete_tags(item, remove_set)
-        if add_set:
-            tags = self.add_tags(item, add_set)
-            setattr(item, "tags", tags)
 
         setattr(item, "_initial_tags", copy.copy(tags))
         logger.info(f"Updated tags to {tags}")
