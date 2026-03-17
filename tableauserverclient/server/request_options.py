@@ -14,19 +14,7 @@ from tableauserverclient.helpers.logging import logger
 class RequestOptionsBase:
     # This method is used if server api version is below 3.7 (2020.1)
     def apply_query_params(self, url):
-        try:
-            params = self.get_query_params()
-            params_list = [f"{k}={v}" for (k, v) in params.items()]
-
-            logger.debug("Applying options to request: <%s(%s)>", self.__class__.__name__, ",".join(params_list))
-
-            if "?" in url:
-                url, existing_params = url.split("?")
-                params_list.append(existing_params)
-
-            return "{}?{}".format(url, "&".join(params_list))
-        except NotImplementedError:
-            raise
+        pass
 
 
 # If it wasn't a breaking change, I'd rename it to QueryOptions
