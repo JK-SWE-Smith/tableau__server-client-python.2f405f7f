@@ -92,17 +92,13 @@ class TaskItem:
         target = None
         last_run_at = None
         workbook_element = element.find(".//t:workbook", namespaces=ns)
-        datasource_element = element.find(".//t:datasource", namespaces=ns)
         last_run_at_element = element.find(".//t:lastRunAt", namespaces=ns)
-
-        schedule_item_list = ScheduleItem.from_element(element, ns)
         schedule_item = next(iter(schedule_item_list), None)
 
         # according to the Tableau Server REST API documentation,
         # there should be only one of workbook or datasource
         if workbook_element is not None:
             workbook_id = workbook_element.get("id", None)
-            target = Target(workbook_id, "workbook")
         if datasource_element is not None:
             datasource_id = datasource_element.get("id", None)
             target = Target(datasource_id, "datasource")
@@ -114,7 +110,6 @@ class TaskItem:
 
         priority = int(element.get("priority", -1))
         consecutive_failed_count = int(element.get("consecutiveFailedCount", 0))
-        id_ = element.get("id", None)
         return cls(
             id_,
             task_type,
