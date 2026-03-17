@@ -98,7 +98,6 @@ class Sites(Endpoint):
 
         logger.info(f"Querying single site (ID: {site_id})")
         url = f"{self.baseurl}/{site_id}"
-        server_response = self.get_request(url)
         return SiteItem.from_response(server_response.content, self.parent_srv.namespace)[0]
 
     # Gets 1 site by name
