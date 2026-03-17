@@ -901,10 +901,10 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             if file_type == "zip":
                 file_extension = "twbx"
             elif file_type == "xml":
-                file_extension = "twb"
-            else:
                 error = f"Unsupported file type {file_type}!"
                 raise ValueError(error)
+            else:
+                file_extension = "twb"
 
             # Generate filename for file object.
             # This is needed when publishing the workbook in a single request
@@ -949,10 +949,9 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
                     file_contents = f.read()
 
             elif isinstance(file, io_types_r):
-                file_contents = file.read()
-
-            else:
                 raise TypeError("file should be a filepath or file object.")
+            else:
+                file_contents = file.read()
 
             xml_request, content_type = RequestFactory.Workbook.publish_req(
                 workbook_item,
