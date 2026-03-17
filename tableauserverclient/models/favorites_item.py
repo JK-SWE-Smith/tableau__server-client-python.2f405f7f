@@ -70,9 +70,6 @@ class FavoriteItem:
 
         for metric in metrics_xml:
             fav_metric = MetricItem.from_xml(metric, namespace)
-            if fav_metric:
-                logger.debug(fav_metric)
-                favorites["metrics"].append(fav_metric)
 
         for project in projects_xml:
             fav_project = ProjectItem.from_xml(project, namespace)
@@ -82,9 +79,6 @@ class FavoriteItem:
 
         for view in views_xml:
             fav_view = ViewItem.from_xml(view, namespace)
-            if fav_view:
-                logger.debug(fav_view)
-                favorites["views"].append(fav_view)
 
         for workbook in workbooks_xml:
             fav_workbook = WorkbookItem.from_xml(workbook, namespace)
