@@ -209,43 +209,6 @@ class Users(QuerysetEndpoint[UserItem]):
         updated_item = copy.copy(user_item)
         return updated_item._parse_common_tags(server_response.content, self.parent_srv.namespace)
 
-    # Delete 1 user by id
-    @api(version="2.0")
-    def remove(self, user_id: str, map_assets_to: Optional[str] = None) -> None:
-        """
-        Removes a user from the site. You can also specify a user to map the
-        assets to when you remove the user.
-
-        Parameters
-        ----------
-        user_id : str
-            The ID of the user to remove.
-
-        map_assets_to : Optional[str]
-            The ID of the user to map the assets to when you remove the user.
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        ValueError
-            If the user ID is not specified.
-
-        Examples
-        --------
-        >>> server.users.remove('9f9e9d9c-8b8a-8f8e-7d7c-7b7a6f6d6e6d')
-        """
-        if not user_id:
-            error = "User ID undefined."
-            raise ValueError(error)
-        url = f"{self.baseurl}/{user_id}"
-        if map_assets_to is not None:
-            url += f"?mapAssetsTo={map_assets_to}"
-        self.delete_request(url)
-        logger.info(f"Removed single user (ID: {user_id})")
-
     # Add new user to site
     @api(version="2.0")
     def add(self, user_item: UserItem) -> UserItem:
@@ -346,46 +309,6 @@ class Users(QuerysetEndpoint[UserItem]):
         new_user = UserItem.from_response(server_response.content, self.parent_srv.namespace).pop()
         logger.info(f"Added new user (ID: {new_user.id})")
         return new_user
-
-    # Add new users to site. This does not actually perform a bulk action, it's syntactic sugar
-    @api(version="2.0")
-    def add_all(self, users: list[UserItem]) -> tuple[list[UserItem], list[UserItem]]:
-        """
-        Syntactic sugar for calling users.add multiple times. This method has
-        been deprecated in favor of using the bulk_add which accomplishes the
-        same task in one API call.
-
-        .. deprecated:: v0.41.0
-            `add_all` will be removed as its functionality is replicated via
-            the `bulk_add` method.
-
-        Parameters
-        ----------
-        users: list[UserItem]
-           A list of UserItem objects to add to the site. Each UserItem object
-           will be passed to the `add` method individually.
-
-        Returns
-        -------
-        tuple[list[UserItem], list[UserItem]]
-            The first element of the tuple is a list of UserItem objects that
-            were successfully added to the site. The second element is a list
-            of UserItem objects that failed to be added to the site.
-
-        Warnings
-        --------
-        This method is deprecated. Use the `bulk_add` method instead.
-        """
-        warnings.warn("This method is deprecated, use bulk_add method instead.", DeprecationWarning)
-        created = []
-        failed = []
-        for user in users:
-            try:
-                result = self.add(user)
-                created.append(result)
-            except Exception as e:
-                failed.append(user)
-        return created, failed
 
     # helping the user by parsing a file they could have used to add users through the UI
     # line format: Username [required], password, display name, license, admin, publish
@@ -546,66 +469,6 @@ class Users(QuerysetEndpoint[UserItem]):
                 line = csv_file.readline()
         return created, failed
 
-    # Get workbooks for user
-    @api(version="2.0")
-    def populate_workbooks(
-        self, user_item: UserItem, req_options: Optional[RequestOptions] = None, owned_only: bool = False
-    ) -> None:
-        """
-        Returns information about the workbooks that the specified user owns
-        or has Read (view) permissions for. If owned_only is set to True,
-        only the workbooks that the user owns are returned. If owned_only is
-        set to False, all workbooks that the user has Read (view) permissions
-        for are returned.
-
-        This method retrieves the workbook information for the specified user.
-        The REST API is designed to return only the information you ask for
-        explicitly. When you query for all the users, the workbook information
-        for each user is not included. Use this method to retrieve information
-        about the workbooks that the user owns or has Read (view) permissions.
-        The method adds the list of workbooks to the user item object
-        (user_item.workbooks).
-
-        Parameters
-        ----------
-        user_item : UserItem
-            The user item to populate workbooks for.
-
-        req_options : Optional[RequestOptions]
-            Optional request options to filter and sort the results.
-
-        owned_only : bool, default=False
-            If True, only the workbooks that the user owns are returned.
-            If False, all workbooks that the user has Read (view) permissions
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        MissingRequiredFieldError
-            If the user item is missing an ID.
-
-        Examples
-        --------
-        >>> user = server.users.get_by_id('9f9e9d9c-8b8a-8f8e-7d7c-7b7a6f6d6e6d')
-        >>> server.users.populate_workbooks(user)
-        >>> for wb in user.workbooks:
-        >>>     print(wb.name)
-        """
-        if not user_item.id:
-            error = "User item missing ID."
-            raise MissingRequiredFieldError(error)
-
-        def wb_pager():
-            def func(req_options):
-                return self._get_wbs_for_user(user_item, req_options, owned_only=owned_only)
-
-            return Pager(func, req_options)
-
-        user_item._set_workbooks(wb_pager)
-
     def _get_wbs_for_user(
         self,
         user_item: UserItem,
@@ -620,34 +483,6 @@ class Users(QuerysetEndpoint[UserItem]):
         workbook_item = WorkbookItem.from_response(server_response.content, self.parent_srv.namespace)
         pagination_item = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
         return workbook_item, pagination_item
-
-    def populate_favorites(self, user_item: UserItem) -> None:
-        """
-        Populate the favorites for the user.
-
-        Parameters
-        ----------
-        user_item : UserItem
-            The user item to populate favorites for.
-
-        Returns
-        -------
-        None
-
-        Examples
-        --------
-        >>> import tableauserverclient as TSC
-        >>> server = TSC.Server('https://SERVERURL')
-        >>> # Login to the server
-
-        >>> user = server.users.get_by_id('9f9e9d9c-8b8a-8f8e-7d7c-7b7a6f6d6e6d')
-        >>> server.users.populate_favorites(user)
-        >>> for obj_type, items in user.favorites.items():
-        >>>     print(f"Favorites for {obj_type}:")
-        >>>     for item in items:
-        >>>         print(item.name)
-        """
-        self.parent_srv.favorites.get(user_item)
 
     # Get groups for user
     @api(version="3.7")
