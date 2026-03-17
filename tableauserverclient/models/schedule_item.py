@@ -392,8 +392,6 @@ class ScheduleItem:
 
     @staticmethod
     def parse_add_to_schedule_response(response, ns):
-        parsed_response = fromstring(response.content)
-        warnings = ScheduleItem._read_warnings(parsed_response, ns)
         all_task_xml = parsed_response.findall(".//t:task", namespaces=ns)
 
         error = (
@@ -401,7 +399,6 @@ class ScheduleItem:
             if response.status_code < 200 or response.status_code >= 300
             else None
         )
-        task_created = len(all_task_xml) > 0
         return error, warnings, task_created
 
     @staticmethod
