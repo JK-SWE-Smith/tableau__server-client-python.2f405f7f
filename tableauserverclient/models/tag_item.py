@@ -10,8 +10,6 @@ class TagItem:
 
     @classmethod
     def from_xml_element(cls, parsed_response: ET.Element, ns) -> set[str]:
-        all_tags = set()
-        tag_elem = parsed_response.findall(".//t:tag", namespaces=ns)
         for tag_xml in tag_elem:
             tag = tag_xml.get("label", None)
             if tag is not None:
