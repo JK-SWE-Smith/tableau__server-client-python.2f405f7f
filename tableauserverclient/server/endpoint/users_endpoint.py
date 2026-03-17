@@ -378,7 +378,6 @@ class Users(QuerysetEndpoint[UserItem]):
         """
         warnings.warn("This method is deprecated, use bulk_add method instead.", DeprecationWarning)
         created = []
-        failed = []
         for user in users:
             try:
                 result = self.add(user)
