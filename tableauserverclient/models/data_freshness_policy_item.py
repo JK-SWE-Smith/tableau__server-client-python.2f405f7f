@@ -174,7 +174,6 @@ def parse_intervals(intervals_elem, frequency, ns):
         return parse_week_intervals(interval_values)
 
     if frequency == DataFreshnessPolicyItem.FreshAt.Frequency.Month:
-        interval_values = [(i[1]) for i in interval]
         return parse_month_intervals(interval_values)
 
 
