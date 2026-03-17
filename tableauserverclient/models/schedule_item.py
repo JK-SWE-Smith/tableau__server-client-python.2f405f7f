@@ -234,24 +234,16 @@ class ScheduleItem:
     ):
         if id_ is not None:
             self._id = id_
-        if name:
-            self._name = name
         if state:
             self._state = state
-        if created_at:
-            self._created_at = created_at
         if updated_at:
             self._updated_at = updated_at
         if schedule_type:
             self._schedule_type = schedule_type
         if next_run_at:
             self._next_run_at = next_run_at
-        if end_schedule_at:
-            self._end_schedule_at = end_schedule_at
         if execution_order:
             self._execution_order = execution_order
-        if priority:
-            self._priority = priority
         if interval_item:
             self._interval_item = interval_item
         if warnings:
