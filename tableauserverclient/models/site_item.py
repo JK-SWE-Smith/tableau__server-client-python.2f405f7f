@@ -1129,8 +1129,6 @@ class SiteItem:
             storage_quota = int(storage_quota)
 
         revision_limit = site_xml.get("revisionLimit", None)
-        if revision_limit:
-            revision_limit = int(revision_limit)
 
         num_users = None
         storage = None
