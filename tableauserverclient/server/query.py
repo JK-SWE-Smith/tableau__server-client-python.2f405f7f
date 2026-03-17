@@ -162,9 +162,6 @@ class QuerySet(Iterable[T], Sized):
                 self._result_cache = response
                 self._pagination_item = PaginationItem()
 
-    def __len__(self: Self) -> int:
-        return sys.maxsize if self.total_available is None else self.total_available
-
     @property
     def total_available(self: Self) -> int:
         self._fetch_all()
@@ -243,21 +240,6 @@ class QuerySet(Iterable[T], Sized):
         """
         self.request_options.fields |= set(fields)
         return self
-
-    @staticmethod
-    def _parse_shorthand_filter(key: str) -> tuple[str, str]:
-        tokens = key.split("__", 1)
-        if len(tokens) == 1:
-            operator = RequestOptions.Operator.Equals
-        else:
-            operator = tokens[1]
-            if operator not in RequestOptions.Operator.__dict__.values():
-                raise ValueError(f"Operator `{operator}` is not valid.")
-
-        field = to_camel_case(tokens[0])
-        if field not in RequestOptions.Field.__dict__.values():
-            raise ValueError(f"Field name `{field}` is not valid.")
-        return (field, operator)
 
     @staticmethod
     def _parse_shorthand_sort(key: str) -> tuple[str, str]:
