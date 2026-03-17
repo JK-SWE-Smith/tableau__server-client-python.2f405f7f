@@ -49,5 +49,4 @@ class LocationItem:
         location = cls()
         location._id = xml.get("id", None)
         location._type = xml.get("type", None)
-        location._name = xml.get("name", None)
         return location
