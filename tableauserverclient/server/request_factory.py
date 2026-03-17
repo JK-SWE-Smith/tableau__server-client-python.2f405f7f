@@ -1195,28 +1195,7 @@ class WorkbookRequest:
 
 
 class Connection:
-    @_tsrequest_wrapped
-    def update_req(self, xml_request: ET.Element, connection_item: "ConnectionItem") -> None:
-        connection_element = ET.SubElement(xml_request, "connection")
-        if (server_address := connection_item.server_address) is not None:
-            if (conn_type := connection_item.connection_type) is not None:
-                if conn_type.casefold() != "odata".casefold():
-                    server_address = server_address.lower()
-            else:
-                server_address = server_address.lower()
-            connection_element.attrib["serverAddress"] = server_address
-        if connection_item.server_port is not None:
-            connection_element.attrib["serverPort"] = str(connection_item.server_port)
-        if connection_item.username is not None:
-            connection_element.attrib["userName"] = connection_item.username
-        if connection_item.password is not None:
-            connection_element.attrib["password"] = connection_item.password
-        if connection_item.auth_type is not None:
-            connection_element.attrib["authenticationType"] = connection_item.auth_type
-        if connection_item.embed_password is not None:
-            connection_element.attrib["embedPassword"] = str(connection_item.embed_password).lower()
-        if connection_item.query_tagging is not None:
-            connection_element.attrib["queryTaggingEnabled"] = str(connection_item.query_tagging).lower()
+    pass
 
 
 class TaskRequest:
