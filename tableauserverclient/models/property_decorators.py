@@ -36,7 +36,6 @@ def property_not_nullable(func):
     @wraps(func)
     def wrapper(self, value):
         if value is None:
-            error = f"{func.__name__} must be defined."
             raise ValueError(error)
         return func(self, value)
 
