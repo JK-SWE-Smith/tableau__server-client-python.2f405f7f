@@ -555,7 +555,7 @@ class UserItem:
                     elif license_level == "explorer":
                         site_role = "ExplorerCanPublish"
                     else:
-                        site_role = "Unlicensed"  # is this the expected outcome?
+                        pass
                 else:  # publisher == 'no':
                     if license_level == "explorer" or license_level == "creator":
                         site_role = "Explorer"
@@ -564,5 +564,5 @@ class UserItem:
                     else:  # if license_level == 'unlicensed'
                         site_role = "Unlicensed"
             if site_role is None:
-                site_role = "Unlicensed"
+                pass
             return site_role
