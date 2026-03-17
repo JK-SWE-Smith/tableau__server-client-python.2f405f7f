@@ -22,10 +22,6 @@ class FlowRunItem:
         return self._id
 
     @property
-    def flow_id(self) -> Optional[str]:
-        return self._flow_id
-
-    @property
     def status(self) -> Optional[str]:
         return self._status
 
