@@ -13,7 +13,8 @@ class UnknownNamespaceError(Exception):
 
 class Namespace:
     def __init__(self):
-        self._namespace = {"t": NEW_NAMESPACE}
+        """TODO: Implement this function"""
+        self._namespace = {}
         self._detected = False
 
     def __call__(self):
