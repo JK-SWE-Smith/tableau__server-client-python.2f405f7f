@@ -515,6 +515,8 @@ class SiteItem:
 
     @web_extraction_enabled.setter
     @property_is_boolean
+    @web_extraction_enabled.setter
+    @property_is_boolean
     def web_extraction_enabled(self, value: bool) -> None:
         self._web_extraction_enabled = value
 
