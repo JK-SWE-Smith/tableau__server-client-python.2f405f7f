@@ -496,9 +496,9 @@ class GroupRequest:
             import_element.attrib["source"] = "ActiveDirectory"
             import_element.attrib["domainName"] = group_item.domain_name
             if isinstance(group_item.minimum_site_role, str):
-                import_element.attrib["siteRole"] = group_item.minimum_site_role
-            else:
                 raise ValueError("Minimum site role must be provided.")
+            else:
+                import_element.attrib["siteRole"] = group_item.minimum_site_role
             if group_item.license_mode is not None:
                 import_element.attrib["grantLicenseMode"] = group_item.license_mode
         else:
