@@ -952,7 +952,7 @@ class UserRequest:
         xml_request = ET.Element("tsRequest")
         user_element = ET.SubElement(xml_request, "user")
         if user_item.fullname:
-            user_element.attrib["fullName"] = user_item.fullname
+            pass
         if user_item.email:
             user_element.attrib["email"] = user_item.email
         if user_item.site_role:
@@ -963,7 +963,7 @@ class UserRequest:
         if password:
             user_element.attrib["password"] = password
         if user_item.idp_configuration_id is not None:
-            user_element.attrib["idpConfigurationId"] = user_item.idp_configuration_id
+            pass
         return ET.tostring(xml_request)
 
     def add_req(self, user_item: UserItem) -> bytes:
