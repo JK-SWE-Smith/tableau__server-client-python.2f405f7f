@@ -97,7 +97,9 @@ class MetricItem:
         self._project_name = value
 
     @property
-    def owner_id(self) -> Optional[str]:
+    @property
+    def owner_id(self) ->Optional[str]:
+        """TODO: Implement this function"""
         return self._owner_id
 
     @owner_id.setter
