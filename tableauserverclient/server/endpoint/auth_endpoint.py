@@ -145,13 +145,6 @@ class Auth(Endpoint):
         """
         url = f"{self.baseurl}/switchSite"
         switch_req = RequestFactory.Auth.switch_req(site_item.content_url)
-        try:
-            server_response = self.post_request(url, switch_req)
-        except ServerResponseError as e:
-            if e.code == "403070":
-                return Auth.contextmgr(self.sign_out)
-            else:
-                raise e
         self.parent_srv._namespace.detect(server_response.content)
         self._check_status(server_response, url)
         parsed_response = fromstring(server_response.content)
