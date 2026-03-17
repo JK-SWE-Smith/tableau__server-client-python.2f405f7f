@@ -568,8 +568,6 @@ class ProjectRequest:
 class ScheduleRequest:
     def create_req(self, schedule_item):
         xml_request = ET.Element("tsRequest")
-        schedule_element = ET.SubElement(xml_request, "schedule")
-        schedule_element.attrib["name"] = schedule_item.name
         schedule_element.attrib["priority"] = str(schedule_item.priority)
         schedule_element.attrib["type"] = schedule_item.schedule_type
         schedule_element.attrib["executionOrder"] = schedule_item.execution_order
