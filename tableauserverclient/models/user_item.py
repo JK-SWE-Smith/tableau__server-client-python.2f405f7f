@@ -524,8 +524,6 @@ class UserItem:
             if item is None or item == "":
                 # value can be empty for any column except user, which is checked elsewhere
                 return
-            if item in possible_values or possible_values == []:
-                return
             raise AttributeError(f"Invalid value {item} for {column_type}")
 
         # https://help.tableau.com/current/server/en-us/csvguidelines.htm#settings_and_site_roles
