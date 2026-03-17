@@ -101,44 +101,6 @@ class Sites(Endpoint):
         server_response = self.get_request(url)
         return SiteItem.from_response(server_response.content, self.parent_srv.namespace)[0]
 
-    # Gets 1 site by name
-    @api(version="2.0")
-    def get_by_name(self, site_name: str) -> SiteItem:
-        """
-        Query a single site on the server. You can only retrieve the site that
-        you are currently authenticated for.
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm#query_site
-
-        Parameters
-        ----------
-        site_name : str
-            The site name.
-
-        Returns
-        -------
-        SiteItem
-
-        Raises
-        ------
-        ValueError
-            If the site name is not defined.
-
-        Examples
-        --------
-        >>> site = server.sites.get_by_name('Tableau')
-
-        """
-        if not site_name:
-            error = "Site Name undefined."
-            raise ValueError(error)
-        print("Note: You can only work with the site for which you are currently authenticated")
-        logger.info(f"Querying single site (Name: {site_name})")
-        url = f"{self.baseurl}/{site_name}?key=name"
-        print(self.baseurl, url)
-        server_response = self.get_request(url)
-        return SiteItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-
     # Gets 1 site by content url
     @api(version="2.0")
     def get_by_content_url(self, content_url: str) -> SiteItem:
@@ -179,65 +141,6 @@ class Sites(Endpoint):
         url = f"{self.baseurl}/{content_url}?key=contentUrl"
         server_response = self.get_request(url)
         return SiteItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-
-    # Update site
-    @api(version="2.0")
-    def update(self, site_item: SiteItem) -> SiteItem:
-        """
-        Modifies the settings for site.
-
-        The site item object must include the site ID and overrides all other settings.
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm#update_site
-
-        Parameters
-        ----------
-        site_item : SiteItem
-            The site item that you want to update. The settings specified in the
-            site item override the current site settings.
-
-        Returns
-        -------
-        SiteItem
-            The site item object that was updated.
-
-        Raises
-        ------
-        MissingRequiredFieldError
-            If the site item is missing an ID.
-
-        ValueError
-            If the site ID does not match the site for which you are currently authenticated.
-
-        ValueError
-            If the site admin mode is set to ContentOnly and a user quota is also set.
-
-        Examples
-        --------
-        >>> ...
-        >>> site_item.name = 'New Name'
-        >>> updated_site = server.sites.update(site_item)
-
-        """
-        if not site_item.id:
-            error = "Site item missing ID."
-            raise MissingRequiredFieldError(error)
-        print(self.parent_srv.site_id, site_item.id)
-        if not site_item.id == self.parent_srv.site_id:
-            error = "You can only update the site you are currently authenticated for"
-            raise ValueError(error)
-
-        if site_item.admin_mode:
-            if site_item.admin_mode == SiteItem.AdminMode.ContentOnly and site_item.user_quota:
-                error = "You cannot set admin_mode to ContentOnly and also set a user quota"
-                raise ValueError(error)
-
-        url = f"{self.baseurl}/{site_item.id}"
-        update_req = RequestFactory.Site.update_req(site_item, self.parent_srv)
-        server_response = self.put_request(url, update_req)
-        logger.info(f"Updated site item (ID: {site_item.id})")
-        update_site = copy.copy(site_item)
-        return update_site._parse_common_tags(server_response.content, self.parent_srv.namespace)
 
     # Delete 1 site object
     @api(version="2.0")
