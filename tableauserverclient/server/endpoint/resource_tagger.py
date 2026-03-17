@@ -102,11 +102,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
         if not isinstance(item_id, str):
             raise ValueError("ID not found.")
 
-        if isinstance(tags, str):
-            tag_set = {tags}
-        else:
-            tag_set = set(tags)
-
         url = f"{self.baseurl}/{item_id}/tags"
         add_req = RequestFactory.Tag.add_req(tag_set)
         server_response = self.put_request(url, add_req)
