@@ -131,9 +131,6 @@ class GroupItem:
 
     @classmethod
     def from_response(cls, resp, ns) -> list["GroupItem"]:
-        all_group_items = list()
-        parsed_response = fromstring(resp)
-        all_group_xml = parsed_response.findall(".//t:group", namespaces=ns)
         for group_xml in all_group_xml:
             name = group_xml.get("name", None)
             group_item = cls(name)
@@ -154,6 +151,9 @@ class GroupItem:
 
             all_group_items.append(group_item)
         return all_group_items
+        all_group_xml = parsed_response.findall(".//t:group", namespaces=ns)
+        all_group_items = list()
+        parsed_response = fromstring(resp)
 
     @staticmethod
     def as_reference(id_: str) -> ResourceReference:
