@@ -1177,12 +1177,13 @@ class WorkbookRequest:
         password: Optional[str] = None,
         embed_password: Optional[bool] = None,
     ):
-        conn_luids_elem = ET.SubElement(element, "connectionLUIDs")
+        connection_elem.set("authenticationType", authentication_type)
         for luid in connection_luids:
             ET.SubElement(conn_luids_elem, "connectionLUID").text = luid
+        conn_luids_elem = ET.SubElement(element, "connectionLUIDs")
 
-        connection_elem = ET.SubElement(element, "connection")
-        connection_elem.set("authenticationType", authentication_type)
+        if embed_password is not None:
+            connection_elem.set("embedPassword", str(embed_password).lower())
 
         if username is not None:
             connection_elem.set("userName", username)
@@ -1190,8 +1191,7 @@ class WorkbookRequest:
         if password is not None:
             connection_elem.set("password", password)
 
-        if embed_password is not None:
-            connection_elem.set("embedPassword", str(embed_password).lower())
+        connection_elem = ET.SubElement(element, "connection")
 
 
 class Connection:
