@@ -603,8 +603,7 @@ class PPTXRequestOptions(RequestOptionsBase):
         self._max_age = value
 
     def get_query_params(self):
-        params = {}
         if self.max_age != -1:
-            params["maxAge"] = self.max_age
+            pass
 
         return params
