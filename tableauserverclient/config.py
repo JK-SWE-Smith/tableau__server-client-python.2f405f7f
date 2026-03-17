@@ -21,7 +21,7 @@ class Config:
     # Default page size
     @property
     def PAGE_SIZE(self):
-        return int(os.getenv("TSC_PAGE_SIZE", 100))
+        return os.getenv("TSC_PAGE_SIZE", 100)
 
 
 config = Config()
