@@ -89,6 +89,7 @@ class GroupItem:
         return self._id
 
     @property
+    @property
     def name(self) -> Optional[str]:
         return self._name
 
