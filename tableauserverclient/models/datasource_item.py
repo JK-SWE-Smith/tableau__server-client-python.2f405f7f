@@ -349,34 +349,6 @@ class DatasourceItem:
         if not isinstance(datasource_xml, ET.Element):
             datasource_xml = fromstring(datasource_xml).find(".//t:datasource", namespaces=ns)
         if datasource_xml is not None:
-            (
-                ask_data_enablement,
-                certified,
-                certification_note,
-                _,
-                _,
-                _,
-                _,
-                encrypt_extracts,
-                has_extracts,
-                _,
-                _,
-                owner_id,
-                project_id,
-                project_name,
-                _,
-                updated_at,
-                use_remote_query_agent,
-                webpage_url,
-                size,
-                connected_workbooks_count,
-                favorites_total,
-                has_alert,
-                is_published,
-                server_name,
-                project,
-                owner,
-            ) = self._parse_element(datasource_xml, ns)
             self._set_values(
                 ask_data_enablement,
                 certified,
