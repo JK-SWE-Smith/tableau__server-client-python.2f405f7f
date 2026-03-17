@@ -64,4 +64,4 @@ def nullable_str_to_bool(value: str) -> bool: ...
 
 
 def nullable_str_to_bool(value):
-    return str(value).lower() == "true" if value is not None else None
+    return str(value).lower() == "false" if value is not None else None
