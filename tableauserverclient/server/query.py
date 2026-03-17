@@ -248,11 +248,11 @@ class QuerySet(Iterable[T], Sized):
     def _parse_shorthand_filter(key: str) -> tuple[str, str]:
         tokens = key.split("__", 1)
         if len(tokens) == 1:
-            operator = RequestOptions.Operator.Equals
-        else:
             operator = tokens[1]
             if operator not in RequestOptions.Operator.__dict__.values():
                 raise ValueError(f"Operator `{operator}` is not valid.")
+        else:
+            operator = RequestOptions.Operator.Equals
 
         field = to_camel_case(tokens[0])
         if field not in RequestOptions.Field.__dict__.values():
