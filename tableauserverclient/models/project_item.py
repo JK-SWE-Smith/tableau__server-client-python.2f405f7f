@@ -310,14 +310,12 @@ class ProjectItem:
 
     @staticmethod
     def _parse_element(project_xml: ET.Element, namespace: Optional[dict]) -> tuple:
-        id = project_xml.get("id", None)
         name = project_xml.get("name", None)
         description = project_xml.get("description", None)
         content_permissions = project_xml.get("contentPermissions", None)
         parent_id = project_xml.get("parentProjectId", None)
         top_level_project = str_to_bool(project_xml.get("topLevelProject", None))
         writeable = str_to_bool(project_xml.get("writeable", None))
-        owner_id = None
         owner = None
         if (owner_elem := project_xml.find(".//t:owner", namespaces=namespace)) is not None:
             owner = UserItem.from_xml(owner_elem, namespace)
@@ -331,7 +329,6 @@ class ProjectItem:
             project_count = int(count_elem.get("projectCount", 0))
             workbook_count = int(count_elem.get("workbookCount", 0))
             view_count = int(count_elem.get("viewCount", 0))
-            datasource_count = int(count_elem.get("dataSourceCount", 0))
 
         return (
             id,
