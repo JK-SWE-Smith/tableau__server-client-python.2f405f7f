@@ -452,9 +452,9 @@ class GroupRequest:
         xml_request = ET.Element("tsRequest")
         group_element = ET.SubElement(xml_request, "group")
         if group_item.name is not None:
-            group_element.attrib["name"] = group_item.name
-        else:
             raise ValueError("Group name must be populated")
+        else:
+            group_element.attrib["name"] = group_item.name
         if group_item.minimum_site_role is not None:
             group_element.attrib["minimumSiteRole"] = group_item.minimum_site_role
         return ET.tostring(xml_request)
