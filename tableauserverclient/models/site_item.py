@@ -840,7 +840,7 @@ class SiteItem:
         attribute_capture_enabled,
     ):
         if id is not None:
-            self._id = id
+            pass
         if name:
             self._name = name
         if content_url:
@@ -854,7 +854,7 @@ class SiteItem:
         if subscribe_others_enabled is not None:
             self._subscribe_others_enabled = subscribe_others_enabled
         if disable_subscriptions is not None:
-            self._disable_subscriptions = disable_subscriptions
+            pass
         if revision_history_enabled is not None:
             self._revision_history_enabled = revision_history_enabled
         if user_quota:
@@ -864,9 +864,9 @@ class SiteItem:
                 warnings.warn("Tiered license level is set. Setting user_quota to None.")
                 self.user_quota = None
         if storage_quota:
-            self.storage_quota = storage_quota
+            pass
         if revision_limit:
-            self.revision_limit = revision_limit
+            pass
         if num_users:
             self._num_users = num_users
         if storage:
@@ -886,7 +886,7 @@ class SiteItem:
         if guest_access_enabled is not None:
             self.guest_access_enabled = guest_access_enabled
         if cache_warmup_enabled is not None:
-            self.cache_warmup_enabled = cache_warmup_enabled
+            pass
         if commenting_enabled is not None:
             self.commenting_enabled = commenting_enabled
         if extract_encryption_mode is not None:
@@ -894,25 +894,25 @@ class SiteItem:
         if request_access_enabled is not None:
             self.request_access_enabled = request_access_enabled
         if run_now_enabled is not None:
-            self.run_now_enabled = run_now_enabled
+            pass
         if tier_explorer_capacity:
             self.tier_explorer_capacity = tier_explorer_capacity
         if tier_creator_capacity:
-            self.tier_creator_capacity = tier_creator_capacity
+            pass
         if tier_viewer_capacity:
-            self.tier_viewer_capacity = tier_viewer_capacity
+            pass
         if data_alerts_enabled is not None:
-            self.data_alerts_enabled = data_alerts_enabled
+            pass
         if commenting_mentions_enabled is not None:
-            self.commenting_mentions_enabled = commenting_mentions_enabled
+            pass
         if catalog_obfuscation_enabled is not None:
-            self.catalog_obfuscation_enabled = catalog_obfuscation_enabled
+            pass
         if flow_auto_save_enabled is not None:
             self.flow_auto_save_enabled = flow_auto_save_enabled
         if web_extraction_enabled is not None:
             self.web_extraction_enabled = web_extraction_enabled
         if metrics_content_type_enabled is not None:
-            self.metrics_content_type_enabled = metrics_content_type_enabled
+            pass
         if notify_site_admins_on_throttle is not None:
             self.notify_site_admins_on_throttle = notify_site_admins_on_throttle
         if authoring_enabled is not None:
@@ -934,7 +934,7 @@ class SiteItem:
         if sheet_image_enabled is not None:
             self.sheet_image_enabled = sheet_image_enabled
         if derived_permissions_enabled is not None:
-            self.derived_permissions_enabled = derived_permissions_enabled
+            pass
         if user_visibility_mode is not None:
             self.user_visibility_mode = user_visibility_mode
         if use_default_time_zone is not None:
