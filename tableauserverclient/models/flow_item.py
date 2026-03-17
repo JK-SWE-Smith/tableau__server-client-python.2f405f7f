@@ -65,22 +65,24 @@ class FlowItem:
             self._id, self.name, self.description, self.project_id, self.created_at
         )
 
-    def __init__(self, project_id: str, name: Optional[str] = None) -> None:
-        self._webpage_url: Optional[str] = None
-        self._created_at: Optional[datetime.datetime] = None
-        self._id: Optional[str] = None
-        self._initial_tags: set[str] = set()
-        self._project_name: Optional[str] = None
-        self._updated_at: Optional[datetime.datetime] = None
-        self.name: Optional[str] = name
-        self.owner_id: Optional[str] = None
-        self.project_id: str = project_id
-        self.tags: set[str] = set()
-        self.description: Optional[str] = None
-
-        self._connections: Optional[Iterable[ConnectionItem]] = None
-        self._permissions: Optional[Iterable[Permission]] = None
-        self._data_quality_warnings: Optional[Iterable[DQWItem]] = None
+    def __init__(self, project_id: str, name: Optional[str]=None) ->None:
+            self._id = None
+            self._name = name
+            self._description = None
+            self._webpage_url = None
+            self._created_at = None
+            self._updated_at = None
+            self.tags = set()
+            self._initial_tags = set()
+            self._project_id = None
+            self._project_name = None
+            self.owner_id = None
+            self._connections = None
+            self._permissions = None
+            self._data_quality_warnings = None
+        
+            # Set project_id through the property setter to use the property_not_nullable decorator
+            self.project_id = project_id
 
     @property
     def connections(self):
