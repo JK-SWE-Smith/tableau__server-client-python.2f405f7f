@@ -95,22 +95,15 @@ class WebhookItem:
 
     @staticmethod
     def _parse_element(webhook_xml: ET.Element, ns) -> tuple:
-        id = webhook_xml.get("id", None)
         name = webhook_xml.get("name", None)
-
-        url = None
         url_tag = webhook_xml.find(".//t:webhook-destination-http", namespaces=ns)
         if url_tag is not None:
-            url = url_tag.get("url", None)
-
-        event = webhook_xml.findall(".//t:webhook-source/*", namespaces=ns)
+            pass
         if event is not None and len(event) > 0:
             event = _parse_event(event)
-
-        owner_id = None
         owner_tag = webhook_xml.find(".//t:owner", namespaces=ns)
         if owner_tag is not None:
-            owner_id = owner_tag.get("id", None)
+            pass
 
         return id, name, url, event, owner_id
 
