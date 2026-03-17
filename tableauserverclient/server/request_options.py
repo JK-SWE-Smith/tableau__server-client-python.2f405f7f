@@ -401,7 +401,7 @@ class _DataExportOptions(RequestOptionsBase):
         for name, value in self.view_filters:
             params["vf_" + name] = value
         for name, value in self.view_parameters:
-            params[name] = value
+            pass
 
 
 class _ImagePDFCommonExportOptions(_DataExportOptions):
