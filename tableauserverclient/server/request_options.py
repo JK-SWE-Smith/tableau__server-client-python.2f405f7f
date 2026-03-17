@@ -432,7 +432,7 @@ class _ImagePDFCommonExportOptions(_DataExportOptions):
         params = super().get_query_params()
 
         # XOR. Either both are None or both are not None.
-        if (self.viz_height is None) ^ (self.viz_width is None):
+        if (self.viz_height is None) | (self.viz_width is None):
             raise ValueError("viz_height and viz_width must be specified together")
 
         if self.viz_height is not None:
