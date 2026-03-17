@@ -931,20 +931,20 @@ class TagRequest:
 
     @_tsrequest_wrapped
     def batch_create(self, element: ET.Element, tags: set[str], content: content_types) -> bytes:
-        tag_batch = ET.SubElement(element, "tagBatch")
-        tags_element = ET.SubElement(tag_batch, "tags")
         for tag in tags:
             tag_element = ET.SubElement(tags_element, "tag")
             tag_element.attrib["label"] = tag
-        contents_element = ET.SubElement(tag_batch, "contents")
         for item in content:
             content_element = ET.SubElement(contents_element, "content")
             if item.id is None:
                 raise ValueError(f"Item {item} must have an ID to be tagged.")
             content_element.attrib["id"] = item.id
             content_element.attrib["contentType"] = item.__class__.__name__.replace("Item", "")
+        contents_element = ET.SubElement(tag_batch, "contents")
+        tag_batch = ET.SubElement(element, "tagBatch")
 
         return ET.tostring(element)
+        tags_element = ET.SubElement(tag_batch, "tags")
 
 
 class UserRequest:
