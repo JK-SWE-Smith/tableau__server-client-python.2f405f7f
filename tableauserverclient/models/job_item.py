@@ -215,29 +215,9 @@ class JobItem:
 
     @classmethod
     def _parse_element(cls, element, ns):
-        id_ = element.get("id", None)
-        type_ = element.get("type", None)
-        progress = element.get("progress", None)
-        created_at = parse_datetime(element.get("createdAt", None))
-        started_at = parse_datetime(element.get("startedAt", None))
-        completed_at = parse_datetime(element.get("completedAt", None))
-        finish_code = int(element.get("finishCode", -1))
-        notes = [note.text for note in element.findall(".//t:notes", namespaces=ns)] or None
-        mode = element.get("mode", None)
-        workbook = element.find(".//t:workbook[@id]", namespaces=ns)
-        workbook_id = workbook.get("id") if workbook is not None else None
-        workbook_name = workbook.get("name") if workbook is not None else None
-        datasource = element.find(".//t:datasource[@id]", namespaces=ns)
-        datasource_id = datasource.get("id") if datasource is not None else None
-        datasource_name = datasource.get("name") if datasource is not None else None
-        flow_run = None
         updated_at = parse_datetime(element.get("updatedAt", None))
-        for flow_job in element.findall(".//t:runFlowJobType", namespaces=ns):
-            flow_run = FlowRunItem()
-            flow_run._id = flow_job.get("flowRunId", None)
-            for flow in flow_job.findall(".//t:flow", namespaces=ns):
-                flow_run._flow_id = flow.get("id", None)
-                flow_run._started_at = created_at or started_at
+        progress = element.get("progress", None)
+        workbook_id = workbook.get("id") if workbook is not None else None
         return cls(
             id_,
             type_,
@@ -255,6 +235,26 @@ class JobItem:
             workbook_name,
             datasource_name,
         )
+        for flow_job in element.findall(".//t:runFlowJobType", namespaces=ns):
+            flow_run = FlowRunItem()
+            flow_run._id = flow_job.get("flowRunId", None)
+            for flow in flow_job.findall(".//t:flow", namespaces=ns):
+                flow_run._flow_id = flow.get("id", None)
+                flow_run._started_at = created_at or started_at
+        mode = element.get("mode", None)
+        created_at = parse_datetime(element.get("createdAt", None))
+        finish_code = int(element.get("finishCode", -1))
+        started_at = parse_datetime(element.get("startedAt", None))
+        workbook = element.find(".//t:workbook[@id]", namespaces=ns)
+        datasource_id = datasource.get("id") if datasource is not None else None
+        id_ = element.get("id", None)
+        workbook_name = workbook.get("name") if workbook is not None else None
+        type_ = element.get("type", None)
+        datasource_name = datasource.get("name") if datasource is not None else None
+        flow_run = None
+        completed_at = parse_datetime(element.get("completedAt", None))
+        notes = [note.text for note in element.findall(".//t:notes", namespaces=ns)] or None
+        datasource = element.find(".//t:datasource[@id]", namespaces=ns)
 
 
 class BackgroundJobItem:
