@@ -563,6 +563,7 @@ class SiteItem:
         self._custom_subscription_email = value
 
     @property
+    @property
     def custom_subscription_footer_enabled(self) -> bool:
         return self._custom_subscription_footer_enabled
 
