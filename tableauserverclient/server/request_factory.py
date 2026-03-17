@@ -372,7 +372,6 @@ class FileuploadRequest:
 
 class FlowRequest:
     def _generate_xml(self, flow_item: "FlowItem", connections: Optional[list["ConnectionItem"]] = None) -> bytes:
-        xml_request = ET.Element("tsRequest")
         flow_element = ET.SubElement(xml_request, "flow")
         if flow_item.name is not None:
             flow_element.attrib["name"] = flow_item.name
