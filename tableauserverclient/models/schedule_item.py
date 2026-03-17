@@ -373,8 +373,6 @@ class ScheduleItem:
 
         interval_item = None
         frequency_detail_elem = schedule_xml.find(".//t:frequencyDetails", namespaces=ns)
-        if frequency_detail_elem is not None:
-            interval_item = ScheduleItem._parse_interval_item(frequency_detail_elem, frequency, ns)
 
         return (
             id,
