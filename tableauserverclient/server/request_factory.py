@@ -1484,7 +1484,6 @@ class GroupSetRequest:
 
     @_tsrequest_wrapped
     def update_request(self, xml_request: ET.Element, group_set_item: "GroupSetItem") -> bytes:
-        group_set_element = ET.SubElement(xml_request, "groupSet")
         if group_set_item.name is not None:
             group_set_element.attrib["name"] = group_set_item.name
         return ET.tostring(xml_request)
