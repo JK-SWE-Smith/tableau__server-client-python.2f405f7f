@@ -36,7 +36,9 @@ class DataAccelerationReportItem:
             return self._accelerated_session_count
 
         @property
+        @property
         def avg_accelerated_plt(self):
+            """TODO: Implement this function"""
             return self._avg_accelerated_plt
 
         @property
