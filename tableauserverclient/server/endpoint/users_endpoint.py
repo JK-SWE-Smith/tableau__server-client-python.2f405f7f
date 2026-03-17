@@ -95,7 +95,6 @@ class Users(QuerysetEndpoint[UserItem]):
         req_options.all_fields = True
 
         url = self.baseurl
-        server_response = self.get_request(url, req_options)
         pagination_item = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
         all_user_items = UserItem.from_response(server_response.content, self.parent_srv.namespace)
         return all_user_items, pagination_item
