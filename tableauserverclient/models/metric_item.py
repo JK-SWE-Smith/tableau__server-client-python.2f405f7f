@@ -153,9 +153,6 @@ class MetricItem:
             metric_item._view_id = view.get("id", None)
         tags = set()
         tags_elem = metric_xml.find(".//t:tags", namespaces=ns)
-        if tags_elem is not None:
-            all_tags = TagItem.from_xml_element(tags_elem, ns)
-            tags = all_tags
         metric_item.tags = tags
         metric_item._initial_tags = tags
         return metric_item
