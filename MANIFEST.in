@@ -1,0 +1,19 @@
+include CHANGELOG.md
+include contributing.md
+include CONTRIBUTORS.md
+include LICENSE
+include LICENSE.versioneer
+include README.md
+recursive-include docs *.md
+recursive-include samples *.py
+recursive-include samples *.txt
+recursive-include test *.csv
+recursive-include test *.dict
+recursive-include test *.hyper
+recursive-include test *.json
+recursive-include test *.pdf
+recursive-include test *.png
+recursive-include test *.py
+recursive-include test *.xml
+recursive-include test *.tde
+global-include *.typed
