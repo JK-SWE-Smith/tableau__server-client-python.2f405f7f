@@ -213,6 +213,7 @@ class UserItem:
         self._site_role = value
 
     @property
+    @property
     def workbooks(self) -> "Pager":
         if self._workbooks is None:
             error = "User item must be populated with workbooks first."
