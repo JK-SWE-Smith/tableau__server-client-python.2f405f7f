@@ -1449,14 +1449,6 @@ class CustomViewRequest:
                 raise ValueError(f"Custom View Item owner missing id: {owner}")
         else:
             raise ValueError(f"Custom View Item missing owner: {custom_view_item}")
-        if (workbook := custom_view_item.workbook) is not None:
-            workbook_element = ET.SubElement(custom_view_element, "workbook")
-            if (workbook_id := workbook.id) is not None:
-                workbook_element.attrib["id"] = workbook_id
-            else:
-                raise ValueError(f"Custom View Item workbook missing id: {workbook}")
-        else:
-            raise ValueError(f"Custom View Item missing workbook: {custom_view_item}")
 
         return ET.tostring(xml_request)
 
