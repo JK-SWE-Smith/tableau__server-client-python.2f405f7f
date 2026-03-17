@@ -106,11 +106,7 @@ class SubscriptionItem:
         target = None
         send_if_view_empty = None
         if content_element is not None:
-            target = Target(content_element.get("id", None), content_element.get("type"))
             send_if_view_empty = string_to_bool(content_element.get("sendIfViewEmpty", ""))
-
-        # User element
-        user_id = None
         if user_element is not None:
             user_id = user_element.get("id", None)
 
@@ -131,7 +127,6 @@ class SubscriptionItem:
         sub.attach_pdf = attach_pdf
         sub.message = message
         sub.page_orientation = page_orientation
-        sub.page_size_option = page_size_option
         sub.send_if_view_empty = send_if_view_empty
         sub.suspended = suspended
         sub.schedule = schedule
