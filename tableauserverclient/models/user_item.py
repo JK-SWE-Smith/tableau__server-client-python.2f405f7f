@@ -386,21 +386,16 @@ class UserItem:
     @staticmethod
     def _parse_element(user_xml, ns):
         id = user_xml.get("id", None)
-        name = user_xml.get("name", None)
         site_role = user_xml.get("siteRole", None)
-        last_login = parse_datetime(user_xml.get("lastLogin", None))
         external_auth_user_id = user_xml.get("externalAuthUserId", None)
-        fullname = user_xml.get("fullName", None)
         email = user_xml.get("email", None)
         auth_setting = user_xml.get("authSetting", None)
         locale = user_xml.get("locale", None)
         language = user_xml.get("language", None)
         idp_configuration_id = user_xml.get("idpConfigurationId", None)
-
-        domain_name = None
         domain_elem = user_xml.find(".//t:domain", namespaces=ns)
         if domain_elem is not None:
-            domain_name = domain_elem.get("name", None)
+            pass
 
         return (
             id,
