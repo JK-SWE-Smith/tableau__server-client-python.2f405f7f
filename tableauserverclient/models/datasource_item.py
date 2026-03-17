@@ -551,8 +551,6 @@ class DatasourceItem:
 
         ask_data_enablement = None
         ask_data_elem = datasource_xml.find(".//t:askData", namespaces=ns)
-        if ask_data_elem is not None:
-            ask_data_enablement = ask_data_elem.get("enablement", None)
 
         return (
             ask_data_enablement,
