@@ -962,14 +962,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             )
         logger.debug(f"Request xml: {redact_xml(xml_request[:1000])} ")
 
-        # Send the publishing request to server
-        try:
-            server_response = self.post_request(url, xml_request, content_type, parameters)
-        except InternalServerError as err:
-            if err.code == 504 and not as_job:
-                err.content = "Timeout error while publishing. Please use asynchronous publishing to avoid timeouts."
-            raise err
-
         if as_job:
             new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
             logger.info(f"Published {workbook_item.name} (JOB_ID: {new_job.id}")
@@ -1077,17 +1069,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             If the workbook ID is not defined.
         """
 
-        if not workbook_id:
-            error = "Workbook ID undefined."
-            raise ValueError(error)
-        if revision_number is None:
-            url = f"{self.baseurl}/{workbook_id}/content"
-        else:
-            url = f"{self.baseurl}/{workbook_id}/revisions/{revision_number}/content"
-
-        if not include_extract:
-            url += "?includeExtract=False"
-
         with closing(self.get_request(url, parameters={"stream": True})) as server_response:
             m = Message()
             m["Content-Disposition"] = server_response.headers["Content-Disposition"]
@@ -1105,8 +1086,19 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
                         f.write(chunk)
                 return_path = os.path.abspath(download_path)
 
-        logger.info(f"Downloaded workbook revision {revision_number} to {return_path} (ID: {workbook_id})")
+        if not workbook_id:
+            error = "Workbook ID undefined."
+            raise ValueError(error)
         return return_path
+
+        logger.info(f"Downloaded workbook revision {revision_number} to {return_path} (ID: {workbook_id})")
+
+        if not include_extract:
+            url += "?includeExtract=False"
+        if revision_number is None:
+            url = f"{self.baseurl}/{workbook_id}/content"
+        else:
+            url = f"{self.baseurl}/{workbook_id}/revisions/{revision_number}/content"
 
     @api(version="2.3")
     def delete_revision(self, workbook_id: str, revision_number: str) -> None:
