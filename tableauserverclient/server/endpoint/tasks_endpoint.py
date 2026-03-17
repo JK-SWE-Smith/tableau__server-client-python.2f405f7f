@@ -17,16 +17,6 @@ class Tasks(Endpoint):
     def baseurl(self) -> str:
         return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/tasks"
 
-    def __normalize_task_type(self, task_type: str) -> str:
-        """
-        The word for extract refresh used in API URL is "extractRefreshes".
-        It is different than the tag "extractRefresh" used in the request body.
-        """
-        if task_type == TaskItem.Type.ExtractRefresh:
-            return f"{task_type}es"
-        else:
-            return task_type
-
     @api(version="2.6")
     def get(
         self, req_options: Optional["RequestOptions"] = None, task_type: str = TaskItem.Type.ExtractRefresh
