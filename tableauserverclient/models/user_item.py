@@ -495,6 +495,18 @@ class UserItem:
         # Iterate through each field and validate the given value against hardcoded constraints
         @staticmethod
         def _validate_import_line_or_throw(incoming, logger) -> None:
+            for i in range(1, len(line)):
+                logger.debug(f"column {UserItem.CSVImport.ColumnType(i).name}: {line[i]}")
+                UserItem.CSVImport._validate_attribute_value(
+                    line[i], _valid_attributes[i], UserItem.CSVImport.ColumnType(i)
+                )
+            UserItem.validate_username_or_throw(username)
+            logger.debug(f"> details - {username}")
+
+            line = list(map(str.strip, incoming.split(",")))
+            if len(line) > UserItem.CSVImport.ColumnType.MAX:
+                raise AttributeError("Too many attributes in line")
+            username = line[UserItem.CSVImport.ColumnType.USERNAME.value]
             _valid_attributes: list[list[str]] = [
                 [],
                 [],
@@ -505,18 +517,6 @@ class UserItem:
                 [],
                 [UserItem.Auth.SAML, UserItem.Auth.OpenID, UserItem.Auth.ServerDefault],  # auth
             ]
-
-            line = list(map(str.strip, incoming.split(",")))
-            if len(line) > UserItem.CSVImport.ColumnType.MAX:
-                raise AttributeError("Too many attributes in line")
-            username = line[UserItem.CSVImport.ColumnType.USERNAME.value]
-            logger.debug(f"> details - {username}")
-            UserItem.validate_username_or_throw(username)
-            for i in range(1, len(line)):
-                logger.debug(f"column {UserItem.CSVImport.ColumnType(i).name}: {line[i]}")
-                UserItem.CSVImport._validate_attribute_value(
-                    line[i], _valid_attributes[i], UserItem.CSVImport.ColumnType(i)
-                )
 
         # Given a restricted set of possible values, confirm the item is in that set
         @staticmethod
