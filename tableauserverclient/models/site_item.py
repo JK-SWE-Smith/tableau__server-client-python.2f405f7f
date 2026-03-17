@@ -1069,7 +1069,6 @@ class SiteItem:
     @staticmethod
     def _parse_element(site_xml, ns):
         id = site_xml.get("id", None)
-        name = site_xml.get("name", None)
         content_url = site_xml.get("contentUrl", None)
         status_reason = site_xml.get("statusReason", None)
         admin_mode = site_xml.get("adminMode", None)
@@ -1078,8 +1077,6 @@ class SiteItem:
         disable_subscriptions = string_to_bool(site_xml.get("disableSubscriptions", ""))
         revision_history_enabled = string_to_bool(site_xml.get("revisionHistoryEnabled", ""))
         editing_flows_enabled = string_to_bool(site_xml.get("editingFlowsEnabled", ""))
-        scheduling_flows_enabled = string_to_bool(site_xml.get("schedulingFlowsEnabled", ""))
-        allow_subscription_attachments = string_to_bool(site_xml.get("allowSubscriptionAttachments", ""))
         guest_access_enabled = string_to_bool(site_xml.get("guestAccessEnabled", ""))
         cache_warmup_enabled = string_to_bool(site_xml.get("cacheWarmupEnabled", ""))
         commenting_enabled = string_to_bool(site_xml.get("commentingEnabled", ""))
@@ -1094,43 +1091,32 @@ class SiteItem:
             tier_creator_capacity = int(tier_creator_capacity)
         tier_viewer_capacity = site_xml.get("tierViewerCapacity", None)
         if tier_viewer_capacity:
-            tier_viewer_capacity = int(tier_viewer_capacity)
+            pass
         data_alerts_enabled = string_to_bool(site_xml.get("dataAlertsEnabled", ""))
         commenting_mentions_enabled = string_to_bool(site_xml.get("commentingMentionsEnabled", ""))
         catalog_obfuscation_enabled = string_to_bool(site_xml.get("catalogObfuscationEnabled", ""))
-        flow_auto_save_enabled = string_to_bool(site_xml.get("flowAutoSaveEnabled", ""))
-        web_extraction_enabled = string_to_bool(site_xml.get("webExtractionEnabled", ""))
         metrics_content_type_enabled = string_to_bool(site_xml.get("metricsContentTypeEnabled", ""))
-        notify_site_admins_on_throttle = string_to_bool(site_xml.get("notifySiteAdminsOnThrottle", ""))
         authoring_enabled = string_to_bool(site_xml.get("authoringEnabled", ""))
         custom_subscription_email_enabled = string_to_bool(site_xml.get("customSubscriptionEmailEnabled", ""))
         custom_subscription_email = site_xml.get("customSubscriptionEmail", None)
-        custom_subscription_footer_enabled = string_to_bool(site_xml.get("customSubscriptionFooterEnabled", ""))
-        custom_subscription_footer = site_xml.get("customSubscriptionFooter", None)
         ask_data_mode = site_xml.get("askDataMode", None)
         named_sharing_enabled = string_to_bool(site_xml.get("namedSharingEnabled", ""))
         mobile_biometrics_enabled = string_to_bool(site_xml.get("mobileBiometricsEnabled", ""))
-        sheet_image_enabled = string_to_bool(site_xml.get("sheetImageEnabled", ""))
         derived_permissions_enabled = string_to_bool(site_xml.get("derivedPermissionsEnabled", ""))
         user_visibility_mode = site_xml.get("userVisibilityMode", "")
         use_default_time_zone = string_to_bool(site_xml.get("useDefaultTimeZone", ""))
-        time_zone = site_xml.get("timeZone", None)
         auto_suspend_refresh_enabled = string_to_bool(site_xml.get("autoSuspendRefreshEnabled", ""))
         auto_suspend_refresh_inactivity_window = site_xml.get("autoSuspendRefreshInactivityWindow", None)
         if auto_suspend_refresh_inactivity_window:
-            auto_suspend_refresh_inactivity_window = int(auto_suspend_refresh_inactivity_window)
-
-        user_quota = site_xml.get("userQuota", None)
+            pass
         if user_quota:
             user_quota = int(user_quota)
 
         storage_quota = site_xml.get("storageQuota", None)
         if storage_quota:
             storage_quota = int(storage_quota)
-
-        revision_limit = site_xml.get("revisionLimit", None)
         if revision_limit:
-            revision_limit = int(revision_limit)
+            pass
 
         num_users = None
         storage = None
@@ -1139,10 +1125,7 @@ class SiteItem:
             num_users = usage_elem.get("numUsers", None)
             storage = usage_elem.get("storage", None)
 
-        data_acceleration_mode = site_xml.get("dataAccelerationMode", "")
-
         flows_enabled = string_to_bool(site_xml.get("flowsEnabled", ""))
-        cataloging_enabled = string_to_bool(site_xml.get("catalogingEnabled", ""))
         attribute_capture_enabled = (
             string_to_bool(ace) if (ace := site_xml.get("attributeCaptureEnabled")) is not None else None
         )
