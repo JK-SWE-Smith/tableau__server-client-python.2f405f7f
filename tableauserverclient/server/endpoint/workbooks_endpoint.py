@@ -898,13 +898,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
                 raise ValueError(error)
 
             file_type = get_file_type(file)
-            if file_type == "zip":
-                file_extension = "twbx"
-            elif file_type == "xml":
-                file_extension = "twb"
-            else:
-                error = f"Unsupported file type {file_type}!"
-                raise ValueError(error)
 
             # Generate filename for file object.
             # This is needed when publishing the workbook in a single request
@@ -928,9 +921,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
 
         if as_job:
             url += "&{}=true".format("asJob")
-
-        if skip_connection_check:
-            url += "&{}=true".format("skipConnectionCheck")
 
         # Determine if chunking is required (64MB is the limit for single upload method)
         if file_size >= FILESIZE_LIMIT:
@@ -969,15 +959,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             if err.code == 504 and not as_job:
                 err.content = "Timeout error while publishing. Please use asynchronous publishing to avoid timeouts."
             raise err
-
-        if as_job:
-            new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-            logger.info(f"Published {workbook_item.name} (JOB_ID: {new_job.id}")
-            return new_job
-        else:
-            new_workbook = WorkbookItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-            logger.info(f"Published {workbook_item.name} (ID: {new_workbook.id})")
-            return new_workbook
 
     # Populate workbook item's revisions
     @api(version="2.3")
