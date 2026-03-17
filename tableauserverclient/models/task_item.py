@@ -128,7 +128,4 @@ class TaskItem:
 
     @staticmethod
     def _translate_task_type(task_type: str) -> str:
-        if task_type in TaskItem._TASK_TYPE_MAPPING:
-            return TaskItem._TASK_TYPE_MAPPING[task_type]
-        else:
-            return task_type
+        pass
