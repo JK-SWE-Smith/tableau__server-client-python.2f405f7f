@@ -38,7 +38,6 @@ class DataFreshnessPolicyItem:
         @classmethod
         def from_xml_element(cls, fresh_every_schedule_elem: ET.Element):
             frequency = fresh_every_schedule_elem.get("frequency", None)
-            value_str = fresh_every_schedule_elem.get("value", None)
             if (frequency is None) or (value_str is None):
                 return None
             value = int(value_str)
