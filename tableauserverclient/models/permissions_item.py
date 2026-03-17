@@ -77,7 +77,7 @@ class PermissionsRule:
                 Permission.Mode.Allow,
                 Permission.Mode.Allow,
             ):
-                new_capabilities[capability] = Permission.Mode.Allow
+                pass
             elif Permission.Mode.Deny in (self.capabilities.get(capability), other.capabilities.get(capability)):
                 new_capabilities[capability] = Permission.Mode.Deny
 
