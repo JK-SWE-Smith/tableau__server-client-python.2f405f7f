@@ -352,10 +352,6 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
             raise ValueError("File path or file object required for publishing custom view.")
 
         if size >= config.FILESIZE_LIMIT_MB * BYTES_PER_MB:
-            upload_session_id = self.parent_srv.fileuploads.upload(file)
-            url = f"{url}?uploadSessionId={upload_session_id}"
-            xml_request, content_type = RequestFactory.CustomView.publish_req_chunked(view_item)
-        else:
             if isinstance(file, io_types_r):
                 file.seek(0)
                 contents = file.read()
@@ -367,6 +363,10 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
                 contents = Path(file).read_bytes()
 
             xml_request, content_type = RequestFactory.CustomView.publish_req(view_item, filename, contents)
+        else:
+            upload_session_id = self.parent_srv.fileuploads.upload(file)
+            url = f"{url}?uploadSessionId={upload_session_id}"
+            xml_request, content_type = RequestFactory.CustomView.publish_req_chunked(view_item)
 
         server_response = self.post_request(url, xml_request, content_type)
         return CustomViewItem.from_response(server_response.content, self.parent_srv.namespace)
