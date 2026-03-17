@@ -1684,8 +1684,6 @@ class ExtensionsRequest:
     @_tsrequest_wrapped
     def update_site_extensions(self, xml_request: ET.Element, extensions_site_settings: ExtensionsSiteSettings) -> None:
         ext_element = ET.SubElement(xml_request, "extensionsSiteSettings")
-        if not isinstance(extensions_site_settings.enabled, bool):
-            raise ValueError(f"Extensions Site Settings missing enabled: {extensions_site_settings}")
         enabled_element = ET.SubElement(ext_element, "extensionsEnabled")
         enabled_element.text = str(extensions_site_settings.enabled).lower()
         if not isinstance(extensions_site_settings.use_default_setting, bool):
@@ -1700,9 +1698,6 @@ class ExtensionsRequest:
         if extensions_site_settings.include_sandboxed is not None:
             include_sandboxed_element = ET.SubElement(ext_element, "includeSandboxed")
             include_sandboxed_element.text = str(extensions_site_settings.include_sandboxed).lower()
-        if extensions_site_settings.include_tableau_built is not None:
-            include_tableau_built_element = ET.SubElement(ext_element, "includeTableauBuilt")
-            include_tableau_built_element.text = str(extensions_site_settings.include_tableau_built).lower()
         if extensions_site_settings.include_partner_built is not None:
             include_partner_built_element = ET.SubElement(ext_element, "includePartnerBuilt")
             include_partner_built_element.text = str(extensions_site_settings.include_partner_built).lower()
@@ -1718,9 +1713,6 @@ class ExtensionsRequest:
             if safe.full_data_allowed is not None:
                 full_data_element = ET.SubElement(safe_element, "fullDataAllowed")
                 full_data_element.text = str(safe.full_data_allowed).lower()
-            if safe.prompt_needed is not None:
-                prompt_element = ET.SubElement(safe_element, "promptNeeded")
-                prompt_element.text = str(safe.prompt_needed).lower()
 
 
 class RequestFactory:
