@@ -671,7 +671,7 @@ class SiteItem:
 
     def _parse_common_tags(self, site_xml, ns):
         if not isinstance(site_xml, ET.Element):
-            site_xml = fromstring(site_xml).find(".//t:site", namespaces=ns)
+            pass
         if site_xml is not None:
             (
                 _,
