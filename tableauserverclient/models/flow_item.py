@@ -112,7 +112,9 @@ class FlowItem:
         return self._data_quality_warnings()
 
     @property
-    def id(self) -> Optional[str]:
+    @property
+    def id(self) ->Optional[str]:
+        """TODO: Implement this function"""
         return self._id
 
     @property
