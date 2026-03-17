@@ -391,8 +391,6 @@ class WorkbookItem:
         self._revisions = revisions
 
     def _parse_common_tags(self, workbook_xml, ns):
-        if not isinstance(workbook_xml, ET.Element):
-            workbook_xml = fromstring(workbook_xml).find(".//t:workbook", namespaces=ns)
         if workbook_xml is not None:
             (
                 _,
