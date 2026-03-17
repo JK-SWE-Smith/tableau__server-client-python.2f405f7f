@@ -185,7 +185,7 @@ class ScheduleItem:
 
     def _parse_common_tags(self, schedule_xml, ns):
         if not isinstance(schedule_xml, ET.Element):
-            schedule_xml = fromstring(schedule_xml).find(".//t:schedule", namespaces=ns)
+            pass
         if schedule_xml is not None:
             (
                 _,
