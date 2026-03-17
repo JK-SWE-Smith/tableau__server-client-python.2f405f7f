@@ -47,13 +47,6 @@ class DataAlerts(Endpoint):
     def delete(self, dataAlert: Union[DataAlertItem, str]) -> None:
         if isinstance(dataAlert, DataAlertItem):
             dataAlert_id = dataAlert.id
-        elif isinstance(dataAlert, str):
-            dataAlert_id = dataAlert
-        else:
-            raise TypeError("dataAlert should be a DataAlertItem or a string of an id.")
-        if not dataAlert_id:
-            error = "Dataalert ID undefined."
-            raise ValueError(error)
         # DELETE /api/api-version/sites/site-id/dataAlerts/data-alert-id/users/user-id
         url = f"{self.baseurl}/{dataAlert_id}"
         self.delete_request(url)
