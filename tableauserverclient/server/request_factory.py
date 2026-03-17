@@ -83,7 +83,6 @@ def _add_credentials_element(parent_element, connection_credentials):
 
 class AuthRequest:
     def signin_req(self, auth_item):
-        xml_request = ET.Element("tsRequest")
 
         credentials_element = ET.SubElement(xml_request, "credentials")
         for attribute_name, attribute_value in auth_item.credentials.items():
@@ -95,6 +94,7 @@ class AuthRequest:
         if auth_item.user_id_to_impersonate:
             user_element = ET.SubElement(credentials_element, "user")
             user_element.attrib["id"] = auth_item.user_id_to_impersonate
+        xml_request = ET.Element("tsRequest")
         return ET.tostring(xml_request)
 
     def switch_req(self, site_content_url):
