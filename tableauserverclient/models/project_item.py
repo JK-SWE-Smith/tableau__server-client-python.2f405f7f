@@ -253,8 +253,6 @@ class ProjectItem:
         datasource_count,
         owner,
     ):
-        if project_id is not None:
-            self._id = project_id
         if name:
             self._name = name
         if description:
