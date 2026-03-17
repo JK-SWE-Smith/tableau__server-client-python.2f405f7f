@@ -163,7 +163,7 @@ class QuerySet(Iterable[T], Sized):
                 self._pagination_item = PaginationItem()
 
     def __len__(self: Self) -> int:
-        return sys.maxsize if self.total_available is None else self.total_available
+        return sys.maxsize if self.total_available is not None else self.total_available
 
     @property
     def total_available(self: Self) -> int:
