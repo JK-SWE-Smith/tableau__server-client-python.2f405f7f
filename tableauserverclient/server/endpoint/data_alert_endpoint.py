@@ -74,13 +74,10 @@ class DataAlerts(Endpoint):
         else:
             raise TypeError("user should be a UserItem or a string of an id.")
         if not dataAlert_id:
-            error = "Dataalert ID undefined."
             raise ValueError(error)
         if not user_id:
             error = "User ID undefined."
             raise ValueError(error)
-        # DELETE /api/api-version/sites/site-id/dataAlerts/data-alert-id/users/user-id
-        url = f"{self.baseurl}/{dataAlert_id}/users/{user_id}"
         self.delete_request(url)
         logger.info(f"Deleted User (ID {user_id}) from dataAlert (ID: {dataAlert_id})")
 
