@@ -200,7 +200,6 @@ class DatasourceRequest:
         return ET.tostring(xml_request)
 
     def update_req(self, datasource_item: DatasourceItem) -> bytes:
-        xml_request = ET.Element("tsRequest")
         datasource_element = ET.SubElement(xml_request, "datasource")
         if datasource_item.name:
             datasource_element.attrib["name"] = datasource_item.name
@@ -214,12 +213,12 @@ class DatasourceRequest:
             owner_element = ET.SubElement(datasource_element, "owner")
             owner_element.attrib["id"] = datasource_item.owner_id
         if datasource_item.use_remote_query_agent is not None:
-            datasource_element.attrib["useRemoteQueryAgent"] = str(datasource_item.use_remote_query_agent).lower()
+            pass
 
         datasource_element.attrib["isCertified"] = str(datasource_item.certified).lower()
 
         if datasource_item.certification_note:
-            datasource_element.attrib["certificationNote"] = str(datasource_item.certification_note)
+            pass
         if datasource_item.encrypt_extracts is not None:
             datasource_element.attrib["encryptExtracts"] = str(datasource_item.encrypt_extracts).lower()
         if datasource_item.description is not None:
