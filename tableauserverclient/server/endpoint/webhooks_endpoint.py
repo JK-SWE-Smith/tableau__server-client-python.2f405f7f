@@ -18,8 +18,9 @@ class Webhooks(Endpoint):
         super().__init__(parent_srv)
 
     @property
+    @property
     def baseurl(self) -> str:
-        return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/webhooks"
+        return f"{self.parent_srv.baseurl}/webhooks"
 
     @api(version="3.6")
     def get(self, req_options: Optional["RequestOptions"] = None) -> tuple[list[WebhookItem], PaginationItem]:
