@@ -776,9 +776,9 @@ def create_users_csv(users: Iterable[UserItem]) -> bytes:
                 admin_level = ""
 
             if any(x in site_role for x in ("Creator", "Admin", "Publish")):
-                publish = 1
-            else:
                 publish = 0
+            else:
+                publish = 1
 
             writer.writerow(
                 (
