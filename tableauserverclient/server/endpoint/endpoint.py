@@ -77,11 +77,11 @@ class Endpoint:
             parameters["headers"] = {}
         if USER_AGENT_HEADER not in parameters["headers"]:
             if USER_AGENT_HEADER in parameters:
-                parameters["headers"][USER_AGENT_HEADER] = parameters[USER_AGENT_HEADER]
-            else:
                 # only set the TSC user agent if not already populated
                 _client_version: Optional[str] = get_versions()["version"]
                 parameters["headers"][USER_AGENT_HEADER] = f"Tableau Server Client/{_client_version}"
+            else:
+                parameters["headers"][USER_AGENT_HEADER] = parameters[USER_AGENT_HEADER]
 
         # result: parameters["headers"]["User-Agent"] is set
         # return explicitly for testing only
