@@ -276,10 +276,8 @@ class DatabaseItem:
 
     @staticmethod
     def _parse_element(database_xml, ns):
-        database_values = database_xml.attrib.copy()
-        contact = database_xml.find(".//t:contact", namespaces=ns)
         if contact is not None:
-            database_values["contact"] = contact.attrib.copy()
+            pass
         return database_values
 
 
