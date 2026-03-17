@@ -97,7 +97,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
         pass
 
     def add_tags(self, item: Union[T, str], tags: Union[Iterable[str], str]) -> set[str]:
-        item_id = getattr(item, "id", item)
 
         if not isinstance(item_id, str):
             raise ValueError("ID not found.")
