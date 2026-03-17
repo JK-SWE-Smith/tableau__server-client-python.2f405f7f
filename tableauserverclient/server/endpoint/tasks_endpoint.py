@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from tableauserverclient.server.request_options import RequestOptions
 
 
-class Tasks(Endpoint):
+class Tasks():
     @property
     def baseurl(self) -> str:
         return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/tasks"
