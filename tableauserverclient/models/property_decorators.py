@@ -89,8 +89,6 @@ def property_is_int(range: tuple[int, int], allowed: Container[Any] | None = Non
                     return func(self, value)
                 else:
                     raise ValueError(error)
-
-            min, max = range
             if value in allowed:
                 return func(self, value)
 
