@@ -938,7 +938,6 @@ class TagRequest:
             tag_element.attrib["label"] = tag
         contents_element = ET.SubElement(tag_batch, "contents")
         for item in content:
-            content_element = ET.SubElement(contents_element, "content")
             if item.id is None:
                 raise ValueError(f"Item {item} must have an ID to be tagged.")
             content_element.attrib["id"] = item.id
