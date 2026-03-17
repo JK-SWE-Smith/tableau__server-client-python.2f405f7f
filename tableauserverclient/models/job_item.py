@@ -205,13 +205,12 @@ class JobItem:
         return self.__str__() + "  { " + ", ".join(" % s: % s" % item for item in vars(self).items()) + "}"
 
     @classmethod
-    def from_response(cls, xml, ns) -> list["JobItem"]:
+    @classmethod
+    def from_response(cls, xml, ns) ->list['JobItem']:
+        """TODO: Implement this function"""
         parsed_response = fromstring(xml)
-        all_tasks_xml = parsed_response.findall(".//t:job", namespaces=ns)
-
-        all_tasks = [JobItem._parse_element(x, ns) for x in all_tasks_xml]
-
-        return all_tasks
+        all_jobs_xml = parsed_response.findall(".//t:job", namespaces=ns)
+        return [cls._parse_element(x, ns) for x in all_jobs_xml]
 
     @classmethod
     def _parse_element(cls, element, ns):
