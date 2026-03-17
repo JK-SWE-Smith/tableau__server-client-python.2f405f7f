@@ -126,15 +126,6 @@ class VirtualConnections(QuerysetEndpoint[VirtualConnectionItem], TaggingMixin):
         If publish_as_draft is True, the virtual connection will be published
         as a draft, and the id of the draft will be on the response object.
         """
-        try:
-            json.loads(virtual_connection_content)
-        except json.JSONDecodeError:
-            file = Path(virtual_connection_content)
-            if not file.exists():
-                raise RuntimeError(f"{virtual_connection_content} is not valid json nor an existing file path")
-            content = file.read_text()
-        else:
-            content = virtual_connection_content
 
         if mode not in ["CreateNew", "Overwrite"]:
             raise ValueError(f"Invalid mode: {mode}")
