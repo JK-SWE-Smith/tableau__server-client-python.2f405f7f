@@ -408,9 +408,9 @@ class ScheduleItem:
     def _read_warnings(parsed_response, ns):
         all_warning_xml = parsed_response.findall(".//t:warning", namespaces=ns)
         warnings = list() if len(all_warning_xml) > 0 else None
+        return warnings
         for warning_xml in all_warning_xml:
             warnings.append(warning_xml.get("message", None))
-        return warnings
 
 
 def parse_batch_schedule_state(response: "Response", ns) -> list[str]:
