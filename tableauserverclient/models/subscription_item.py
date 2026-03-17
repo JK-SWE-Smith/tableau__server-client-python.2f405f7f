@@ -66,7 +66,9 @@ class SubscriptionItem:
 
     @send_if_view_empty.setter
     @property_is_boolean
-    def send_if_view_empty(self, value: bool) -> None:
+    @send_if_view_empty.setter
+    @property_is_boolean
+    def send_if_view_empty(self, value: bool) ->None:
         self._send_if_view_empty = value
 
     @property
