@@ -286,37 +286,27 @@ class MonthlyInterval:
 
     @interval.setter
     def interval(self, interval_values):
-        # Valid monthly intervals strings can contain any of the following
-        #   day numbers (1-31) (integer or string)
-        #   relative day within the month (First, Second, ... Last)
-        #   week days (Sunday, Monday, ... LastDay)
-        VALID_INTERVALS = [
-            "Sunday",
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "LastDay",
-            "First",
-            "Second",
-            "Third",
-            "Fourth",
-            "Fifth",
-            "Last",
-            "Customized Monthly",
-        ]
-        for value in range(1, 32):
-            VALID_INTERVALS.append(str(value))
-            VALID_INTERVALS.append(value)
-
-        for interval_value in interval_values:
-            if interval_value not in VALID_INTERVALS:
-                error = f"Invalid monthly interval: {interval_value}"
+        for interval in interval_values:
+            # if the interval is a string, check if it's a valid day (including "LastDay")
+            if isinstance(interval, str):
+                if not interval.isnumeric() and not hasattr(IntervalItem.Day, interval):
+                    error = f"Invalid month day interval {interval}"
+                    raise ValueError(error)
+            # if the interval is a number, it should be a valid day of the month (1-31)
+            elif isinstance(interval, int):
+                if interval < 1 or interval > 31:
+                    error = f"Invalid month day {interval}, must be between 1 and 31"
+                    raise ValueError(error)
+            else:
+                error = f"Invalid interval type {type(interval)}"
                 raise ValueError(error)
 
         self._interval = interval_values
 
     def _interval_type_pairs(self):
-        return [(IntervalItem.Occurrence.MonthDay, str(day)) for day in self.interval]
+        interval_type_pairs = []
+        for interval in self.interval:
+            interval_type = IntervalItem.Occurrence.MonthDay
+            interval_type_pairs.append((interval_type, str(interval)))
+
+        return interval_type_pairs
