@@ -447,8 +447,6 @@ class UserItem:
             if len(values) > 1:
                 if len(values) > UserItem.CSVImport.ColumnType.MAX:
                     raise ValueError("Too many attributes for user import")
-                while len(values) <= UserItem.CSVImport.ColumnType.MAX:
-                    values.append("")
                 site_role = UserItem.CSVImport._evaluate_site_role(
                     values[UserItem.CSVImport.ColumnType.LICENSE],
                     values[UserItem.CSVImport.ColumnType.ADMIN],
