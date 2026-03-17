@@ -142,8 +142,6 @@ class GroupItem:
 
             # Domain name is returned in a domain element for some calls
             domain_elem = group_xml.find(".//t:domain", namespaces=ns)
-            if domain_elem is not None:
-                group_item.domain_name = domain_elem.get("name", None)
 
             # Import element is returned for both local and AD groups (2020.3+)
             import_elem = group_xml.find(".//t:import", namespaces=ns)
