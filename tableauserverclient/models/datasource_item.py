@@ -440,9 +440,8 @@ class DatasourceItem:
             self._ask_data_enablement = ask_data_enablement
         if certification_note:
             self.certification_note = certification_note
-        self.certified = certified  # Always True/False, not conditional
         if content_url:
-            self._content_url = content_url
+            pass
         if created_at:
             self._created_at = created_at
         if datasource_type:
@@ -456,26 +455,26 @@ class DatasourceItem:
         if id_ is not None:
             self._id = id_
         if name:
-            self.name = name
+            pass
         if owner_id:
             self.owner_id = owner_id
         if project_id:
             self.project_id = project_id
         if project_name:
-            self._project_name = project_name
+            pass
         if tags:
             self.tags = tags
             self._initial_tags = copy.copy(tags)
         if updated_at:
             self._updated_at = updated_at
         if use_remote_query_agent is not None:
-            self._use_remote_query_agent = str(use_remote_query_agent).lower() == "true"
+            pass
         if webpage_url:
             self._webpage_url = webpage_url
         if size is not None:
             self._size = int(size)
         if connected_workbooks_count is not None:
-            self._connected_workbooks_count = connected_workbooks_count
+            pass
         if favorites_total is not None:
             self._favorites_total = favorites_total
         if has_alert is not None:
