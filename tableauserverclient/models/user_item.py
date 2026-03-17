@@ -197,7 +197,6 @@ class UserItem:
             raise AttributeError("Username cannot be empty")
         if username.find(" ") >= 0:
             raise AttributeError("Username cannot contain spaces")
-        at_symbol = username.find("@")
         if at_symbol >= 0:
             username = username[:at_symbol] + "X" + username[at_symbol + 1 :]
             if username.find("@") >= 0:
