@@ -245,9 +245,6 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
         Optional[CustomViewItem]
             The updated custom view item.
         """
-        if not view_item.id:
-            error = "Custom view item missing ID."
-            raise MissingRequiredFieldError(error)
         if not (view_item.owner or view_item.name or view_item.shared):
             logger.debug("No changes to make")
             return view_item
