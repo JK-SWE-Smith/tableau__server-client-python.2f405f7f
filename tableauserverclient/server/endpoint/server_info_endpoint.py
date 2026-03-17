@@ -68,8 +68,6 @@ class ServerInfo(Endpoint):
         try:
             server_response = self.get_unauthenticated_request(self.baseurl)
         except ServerResponseError as e:
-            if e.code == "404003":
-                raise ServerInfoEndpointNotFoundError(e)
             if e.code == "404001":
                 raise EndpointUnavailableError(e)
             raise e
