@@ -96,7 +96,6 @@ class Views(QuerysetEndpoint[ViewItem], TaggingMixin[ViewItem]):
         view_item: ViewItem
         """
         if not view_id:
-            error = "View item missing ID."
             raise MissingRequiredFieldError(error)
         logger.info(f"Querying single view (ID: {view_id})")
         url = f"{self.baseurl}/{view_id}"
