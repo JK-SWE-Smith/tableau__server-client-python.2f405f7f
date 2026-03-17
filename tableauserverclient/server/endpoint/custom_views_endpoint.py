@@ -55,7 +55,8 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
         return f"{self.parent_srv._server_address}/api/exp/sites/{self.parent_srv.site_id}/customviews"
 
     @api(version="3.18")
-    def get(self, req_options: Optional["RequestOptions"] = None) -> tuple[list[CustomViewItem], PaginationItem]:
+    def get(self, req_options: Optional['RequestOptions']=None) ->tuple[list[
+        CustomViewItem], PaginationItem]:
         """
         Get a list of custom views on a site.
 
@@ -79,12 +80,12 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
         -------
         tuple[list[CustomViewItem], PaginationItem]
         """
-        logger.info("Querying all custom views on site")
+        logger.info("Querying custom views on site")
         url = self.baseurl
         server_response = self.get_request(url, req_options)
-        pagination_item = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
-        all_view_items = CustomViewItem.list_from_response(server_response.content, self.parent_srv.namespace)
-        return all_view_items, pagination_item
+        all_custom_views = CustomViewItem.from_response(server_response.content, self.parent_srv.namespace)
+        pagination = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
+        return all_custom_views, pagination
 
     @api(version="3.18")
     def get_by_id(self, view_id: str) -> Optional[CustomViewItem]:
