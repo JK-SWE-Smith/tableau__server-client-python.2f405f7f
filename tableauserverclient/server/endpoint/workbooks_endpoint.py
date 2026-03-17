@@ -64,15 +64,6 @@ PathOrFileW = Union[FilePath, FileObjectW]
 
 
 class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
-    def __init__(self, parent_srv: "Server") -> None:
-        super().__init__(parent_srv)
-        self._permissions = _PermissionsEndpoint(parent_srv, lambda: self.baseurl)
-
-        return None
-
-    @property
-    def baseurl(self) -> str:
-        return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/workbooks"
 
     # Get all workbooks on site
     @api(version="2.0")
@@ -404,51 +395,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         include_extract: bool = True,
     ) -> str: ...
 
-    # Download workbook contents with option of passing in filepath
-    @api(version="2.0")
-    @parameter_added_in(no_extract="2.5")
-    @parameter_added_in(include_extract="2.5")
-    def download(
-        self,
-        workbook_id,
-        filepath=None,
-        include_extract=True,
-    ):
-        """
-        Downloads a workbook to the specified directory (optional).
-
-        Parameters
-        ----------
-        workbook_id : str
-            The workbook ID.
-
-        filepath : Path or File object, optional
-            Downloads the file to the location you specify. If no location is
-            specified, the file is downloaded to the current working directory.
-            The default is Filepath=None.
-
-        include_extract : bool, default True
-            Set to False to exclude the extract from the download. The default
-            is True.
-
-        Returns
-        -------
-        Path or File object
-            The path to the downloaded workbook or the file object.
-
-        Raises
-        ------
-        ValueError
-            If the workbook ID is not defined.
-        """
-
-        return self.download_revision(
-            workbook_id,
-            None,
-            filepath,
-            include_extract,
-        )
-
     # Get all views of workbook
     @api(version="2.0")
     def populate_views(self, workbook_item: WorkbookItem, usage: bool = False) -> None:
@@ -504,49 +450,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         )
         return views
 
-    # Get all connections of workbook
-    @api(version="2.0")
-    def populate_connections(self, workbook_item: WorkbookItem) -> None:
-        """
-        Populates a list of data source connections for the specified workbook.
-
-        You must populate connections before you can iterate through the
-        connections.
-
-        This method retrieves the data source connection information for the
-        specified workbook. The REST API is designed to return only the
-        information you ask for explicitly. When you query all the workbooks,
-        the data source connection information is not included. Use this method
-        to retrieve the connection information for any data sources used by the
-        workbook. The method adds the list of data connections to the workbook
-        item (workbook_item.connections). This is a list of ConnectionItem.
-
-        REST API docs: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm#query_workbook_connections
-
-        Parameters
-        ----------
-        workbook_item : WorkbookItem
-            The workbook item to populate connections for.
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        MissingRequiredFieldError
-            If the workbook item is missing an ID.
-        """
-        if not workbook_item.id:
-            error = "Workbook item missing ID. Workbook must be retrieved from server first."
-            raise MissingRequiredFieldError(error)
-
-        def connection_fetcher():
-            return self._get_workbook_connections(workbook_item)
-
-        workbook_item._set_connections(connection_fetcher)
-        logger.info(f"Populated connections for workbook (ID: {workbook_item.id})")
-
     def _get_workbook_connections(
         self, workbook_item: WorkbookItem, req_options: Optional["RequestOptions"] = None
     ) -> list[ConnectionItem]:
@@ -554,55 +457,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         server_response = self.get_request(url, req_options)
         connections = ConnectionItem.from_response(server_response.content, self.parent_srv.namespace)
         return connections
-
-    @api(version="3.4")
-    def populate_pdf(self, workbook_item: WorkbookItem, req_options: Optional["PDFRequestOptions"] = None) -> None:
-        """
-        Populates the PDF for the specified workbook item. Get the pdf of the
-        entire workbook if its tabs are enabled, pdf of the default view if its
-        tabs are disabled.
-
-        This method populates a PDF with image(s) of the workbook view(s) you
-        specify.
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref.htm#download_workbook_pdf
-
-        Parameters
-        ----------
-        workbook_item : WorkbookItem
-            The workbook item to populate the PDF for.
-
-        req_options : PDFRequestOptions, optional
-            (Optional) You can pass in request options to specify the page type
-            and orientation of the PDF content, as well as the maximum age of
-            the PDF rendered on the server. See PDFRequestOptions class for more
-            details.
-
-        Returns
-        -------
-        None
-
-        Raises
-        ------
-        MissingRequiredFieldError
-            If the workbook item is missing an ID.
-        """
-        if not workbook_item.id:
-            error = "Workbook item missing ID."
-            raise MissingRequiredFieldError(error)
-
-        def pdf_fetcher() -> bytes:
-            return self._get_wb_pdf(workbook_item, req_options)
-
-        if not self.parent_srv.check_at_least_version("3.23") and req_options is not None:
-            if req_options.view_filters or req_options.view_parameters:
-                raise UnsupportedAttributeError("view_filters and view_parameters are only supported in 3.23+")
-
-            if req_options.viz_height or req_options.viz_width:
-                raise UnsupportedAttributeError("viz_height and viz_width are only supported in 3.23+")
-
-        workbook_item._set_pdf(pdf_fetcher)
-        logger.info(f"Populated pdf for workbook (ID: {workbook_item.id})")
 
     def _get_wb_pdf(self, workbook_item: WorkbookItem, req_options: Optional["PDFRequestOptions"]) -> bytes:
         url = f"{self.baseurl}/{workbook_item.id}/pdf"
@@ -769,215 +623,10 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         file: PathOrFileR,
         mode: str,
         connections: Optional[Sequence[ConnectionItem]],
-        as_job: Literal[False],
-        skip_connection_check: bool,
-        parameters=None,
-    ) -> WorkbookItem: ...
-
-    @overload
-    def publish(
-        self,
-        workbook_item: WorkbookItem,
-        file: PathOrFileR,
-        mode: str,
-        connections: Optional[Sequence[ConnectionItem]],
         as_job: Literal[True],
         skip_connection_check: bool,
         parameters=None,
     ) -> JobItem: ...
-
-    @api(version="2.0")
-    @parameter_added_in(as_job="3.0")
-    @parameter_added_in(connections="2.8")
-    def publish(
-        self,
-        workbook_item: WorkbookItem,
-        file: PathOrFileR,
-        mode: str,
-        connections: Optional[Sequence[ConnectionItem]] = None,
-        as_job: bool = False,
-        skip_connection_check: bool = False,
-        parameters=None,
-    ):
-        """
-        Publish a workbook to the specified site.
-
-        Note: The REST API cannot automatically include extracts or other
-        resources that the workbook uses. Therefore, a .twb file that uses data
-        from an Excel or csv file on a local computer cannot be published,
-        unless you package the data and workbook in a .twbx file, or publish the
-        data source separately.
-
-        For workbooks that are larger than 64 MB, the publish method
-        automatically takes care of chunking the file in parts for uploading.
-        Using this method is considerably more convenient than calling the
-        publish REST APIs directly.
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_workbooks_and_views.htm#publish_workbook
-
-        Parameters
-        ----------
-        workbook_item : WorkbookItem
-            The workbook_item specifies the workbook you are publishing. When
-            you are adding a workbook, you need to first create a new instance
-            of a workbook_item that includes a project_id of an existing
-            project. The name of the workbook will be the name of the file,
-            unless you also specify a name for the new workbook when you create
-            the instance.
-
-        file : Path or File object
-            The file path or file object of the workbook to publish. When
-            providing a file object, you must also specifiy the name of the
-            workbook in your instance of the workbook_itemworkbook_item , as
-            the name cannot be derived from the file name.
-
-        mode : str
-            Specifies whether you are publishing a new workbook (CreateNew) or
-            overwriting an existing workbook (Overwrite). You cannot appending
-            workbooks. You can also use the publish mode attributes, for
-            example: TSC.Server.PublishMode.Overwrite.
-
-        connections : list[ConnectionItem] | None
-            List of ConnectionItems objects for the connections created within
-            the workbook.
-
-        as_job : bool, default False
-            Set to True to run the upload as a job (asynchronous upload). If set
-            to True a job will start to perform the publishing process and a Job
-            object is returned. Defaults to False.
-
-        skip_connection_check : bool, default False
-            Set to True to skip connection check at time of upload. Publishing
-            will succeed but unchecked connection issues may result in a
-            non-functioning workbook. Defaults to False.
-
-        Raises
-        ------
-        OSError
-            If the file path does not lead to an existing file.
-
-        ServerResponseError
-            If the server response is not successful.
-
-        TypeError
-            If the file is not a file path or file object.
-
-        ValueError
-            If the file extension is not supported
-
-        ValueError
-            If the mode is invalid.
-
-        ValueError
-            Workbooks cannot be appended.
-
-        Returns
-        -------
-        WorkbookItem | JobItem
-            The workbook item or job item that was published.
-        """
-        if isinstance(file, (str, os.PathLike)):
-            if not os.path.isfile(file):
-                error = "File path does not lead to an existing file."
-                raise OSError(error)
-
-            filename = os.path.basename(file)
-            file_extension = os.path.splitext(filename)[1][1:]
-            file_size = os.path.getsize(file)
-
-            # If name is not defined, grab the name from the file to publish
-            if not workbook_item.name:
-                workbook_item.name = os.path.splitext(filename)[0]
-            if file_extension not in ALLOWED_FILE_EXTENSIONS:
-                error = "Only {} files can be published as workbooks.".format(", ".join(ALLOWED_FILE_EXTENSIONS))
-                raise ValueError(error)
-
-        elif isinstance(file, io_types_r):
-            if not workbook_item.name:
-                error = "Workbook item must have a name when passing a file object"
-                raise ValueError(error)
-
-            file_type = get_file_type(file)
-            if file_type == "zip":
-                file_extension = "twbx"
-            elif file_type == "xml":
-                file_extension = "twb"
-            else:
-                error = f"Unsupported file type {file_type}!"
-                raise ValueError(error)
-
-            # Generate filename for file object.
-            # This is needed when publishing the workbook in a single request
-            filename = f"{workbook_item.name}.{file_extension}"
-            file_size = get_file_object_size(file)
-
-        else:
-            raise TypeError("file should be a filepath or file object.")
-
-        if not hasattr(self.parent_srv.PublishMode, mode):
-            error = "Invalid mode defined."
-            raise ValueError(error)
-
-        # Construct the url with the defined mode
-        url = f"{self.baseurl}?workbookType={file_extension}"
-        if mode == self.parent_srv.PublishMode.Overwrite:
-            url += f"&{mode.lower()}=true"
-        elif mode == self.parent_srv.PublishMode.Append:
-            error = "Workbooks cannot be appended."
-            raise ValueError(error)
-
-        if as_job:
-            url += "&{}=true".format("asJob")
-
-        if skip_connection_check:
-            url += "&{}=true".format("skipConnectionCheck")
-
-        # Determine if chunking is required (64MB is the limit for single upload method)
-        if file_size >= FILESIZE_LIMIT:
-            logger.info(f"Publishing {workbook_item.name} to server with chunking method (workbook over 64MB)")
-            upload_session_id = self.parent_srv.fileuploads.upload(file)
-            url = f"{url}&uploadSessionId={upload_session_id}"
-            xml_request, content_type = RequestFactory.Workbook.publish_req_chunked(
-                workbook_item,
-                connections=connections,
-            )
-        else:
-            logger.info(f"Publishing {filename} to server")
-
-            if isinstance(file, (str, Path)):
-                with open(file, "rb") as f:
-                    file_contents = f.read()
-
-            elif isinstance(file, io_types_r):
-                file_contents = file.read()
-
-            else:
-                raise TypeError("file should be a filepath or file object.")
-
-            xml_request, content_type = RequestFactory.Workbook.publish_req(
-                workbook_item,
-                filename,
-                file_contents,
-                connections=connections,
-            )
-        logger.debug(f"Request xml: {redact_xml(xml_request[:1000])} ")
-
-        # Send the publishing request to server
-        try:
-            server_response = self.post_request(url, xml_request, content_type, parameters)
-        except InternalServerError as err:
-            if err.code == 504 and not as_job:
-                err.content = "Timeout error while publishing. Please use asynchronous publishing to avoid timeouts."
-            raise err
-
-        if as_job:
-            new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-            logger.info(f"Published {workbook_item.name} (JOB_ID: {new_job.id}")
-            return new_job
-        else:
-            new_workbook = WorkbookItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-            logger.info(f"Published {workbook_item.name} (ID: {new_workbook.id})")
-            return new_workbook
 
     # Populate workbook item's revisions
     @api(version="2.3")
