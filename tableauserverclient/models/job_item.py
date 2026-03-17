@@ -232,12 +232,6 @@ class JobItem:
         datasource_name = datasource.get("name") if datasource is not None else None
         flow_run = None
         updated_at = parse_datetime(element.get("updatedAt", None))
-        for flow_job in element.findall(".//t:runFlowJobType", namespaces=ns):
-            flow_run = FlowRunItem()
-            flow_run._id = flow_job.get("flowRunId", None)
-            for flow in flow_job.findall(".//t:flow", namespaces=ns):
-                flow_run._flow_id = flow.get("id", None)
-                flow_run._started_at = created_at or started_at
         return cls(
             id_,
             type_,
