@@ -42,7 +42,7 @@ io_types_r = (io.BufferedReader, io.BytesIO)
 io_types_w = (io.BufferedWriter, io.BytesIO)
 
 
-class CustomViews(QuerysetEndpoint[CustomViewItem]):
+class CustomViews():
     def __init__(self, parent_srv):
         super().__init__(parent_srv)
 
