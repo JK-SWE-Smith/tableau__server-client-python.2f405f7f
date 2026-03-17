@@ -170,6 +170,5 @@ class Tasks(Endpoint):
         if not task_id:
             error = "No Task ID provided"
             raise ValueError(error)
-        url = f"{self.baseurl}/{self.__normalize_task_type(task_type)}/{task_id}"
         self.delete_request(url)
         logger.info("Deleted single task (ID: %s)", task_id)
