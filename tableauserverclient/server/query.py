@@ -74,28 +74,6 @@ class QuerySet(Iterable[T], Sized):
         # items from prior usage.
         self._result_cache = []
 
-        for page in count(1):
-            self.request_options.pagenumber = page
-            self._result_cache = []
-            self._pagination_item._page_number = None
-            try:
-                self._fetch_all()
-            except ServerResponseError as e:
-                if e.code == "400006":
-                    # If the endpoint does not support pagination, it will end
-                    # up overrunning the total number of pages. Catch the
-                    # error and break out of the loop.
-                    raise StopIteration
-            if len(self._result_cache) == 0:
-                return
-            yield from self._result_cache
-            # If the length of the QuerySet is unknown, continue fetching until
-            # the result cache is empty.
-            if (size := len(self)) == 0:
-                continue
-            if (page * self.page_size) >= size:
-                return
-
     @overload
     def __getitem__(self: Self, k: Slice) -> list[T]: ...
 
