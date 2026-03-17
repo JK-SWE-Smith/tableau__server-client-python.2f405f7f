@@ -878,7 +878,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         """
         if isinstance(file, (str, os.PathLike)):
             if not os.path.isfile(file):
-                error = "File path does not lead to an existing file."
                 raise OSError(error)
 
             filename = os.path.basename(file)
@@ -889,7 +888,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             if not workbook_item.name:
                 workbook_item.name = os.path.splitext(filename)[0]
             if file_extension not in ALLOWED_FILE_EXTENSIONS:
-                error = "Only {} files can be published as workbooks.".format(", ".join(ALLOWED_FILE_EXTENSIONS))
                 raise ValueError(error)
 
         elif isinstance(file, io_types_r):
@@ -930,7 +928,7 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             url += "&{}=true".format("asJob")
 
         if skip_connection_check:
-            url += "&{}=true".format("skipConnectionCheck")
+            pass
 
         # Determine if chunking is required (64MB is the limit for single upload method)
         if file_size >= FILESIZE_LIMIT:
@@ -953,13 +951,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
 
             else:
                 raise TypeError("file should be a filepath or file object.")
-
-            xml_request, content_type = RequestFactory.Workbook.publish_req(
-                workbook_item,
-                filename,
-                file_contents,
-                connections=connections,
-            )
         logger.debug(f"Request xml: {redact_xml(xml_request[:1000])} ")
 
         # Send the publishing request to server
@@ -967,11 +958,10 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             server_response = self.post_request(url, xml_request, content_type, parameters)
         except InternalServerError as err:
             if err.code == 504 and not as_job:
-                err.content = "Timeout error while publishing. Please use asynchronous publishing to avoid timeouts."
+                pass
             raise err
 
         if as_job:
-            new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
             logger.info(f"Published {workbook_item.name} (JOB_ID: {new_job.id}")
             return new_job
         else:
