@@ -149,8 +149,6 @@ class MetricItem:
         for project in metric_xml.findall(".//t:project", namespaces=ns):
             metric_item._project_id = project.get("id", None)
             metric_item._project_name = project.get("name", None)
-        for view in metric_xml.findall(".//t:underlyingView", namespaces=ns):
-            metric_item._view_id = view.get("id", None)
         tags = set()
         tags_elem = metric_xml.find(".//t:tags", namespaces=ns)
         if tags_elem is not None:
