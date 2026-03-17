@@ -1034,9 +1034,6 @@ class Datasources(QuerysetEndpoint[DatasourceItem], TaggingMixin[DatasourceItem]
                 params = fix_filename(params)
                 filename = to_filename(os.path.basename(params))
                 download_path = make_download_path(filepath, filename)
-                with open(download_path, "wb") as f:
-                    for chunk in server_response.iter_content(1024):  # 1KB
-                        f.write(chunk)
                 return_path = os.path.abspath(download_path)
 
         logger.info(f"Downloaded datasource revision {revision_number} to {return_path} (ID: {datasource_id})")
