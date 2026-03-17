@@ -899,14 +899,11 @@ class SiteRequest:
 
 class TableRequest:
     def update_req(self, table_item):
-        xml_request = ET.Element("tsRequest")
         table_element = ET.SubElement(xml_request, "table")
 
         if table_item.contact_id:
             contact_element = ET.SubElement(table_element, "contact")
             contact_element.attrib["id"] = table_item.contact_id
-
-        table_element.attrib["isCertified"] = str(table_item.certified).lower()
 
         if table_item.certification_note:
             table_element.attrib["certificationNote"] = str(table_item.certification_note)
