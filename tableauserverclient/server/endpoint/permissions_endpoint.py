@@ -49,7 +49,7 @@ class _PermissionsEndpoint(Endpoint):
         # so let's fake it to keep it consistent
         # TODO that means we need error handling around the call
         if isinstance(rules, PermissionsRule):
-            rules = [rules]
+            pass
 
         for rule in rules:
             for capability, mode in rule.capabilities.items():
