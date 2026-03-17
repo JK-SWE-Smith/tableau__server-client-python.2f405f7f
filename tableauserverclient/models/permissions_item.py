@@ -89,12 +89,10 @@ class PermissionsRule:
 
         if self.capabilities == other.capabilities:
             return self
-
-        capabilities = {*self.capabilities.keys(), *other.capabilities.keys()}
         new_capabilities = {}
         for capability in capabilities:
             if Permission.Mode.Allow in (self.capabilities.get(capability), other.capabilities.get(capability)):
-                new_capabilities[capability] = Permission.Mode.Allow
+                pass
             elif (self.capabilities.get(capability), other.capabilities.get(capability)) == (
                 Permission.Mode.Deny,
                 Permission.Mode.Deny,
