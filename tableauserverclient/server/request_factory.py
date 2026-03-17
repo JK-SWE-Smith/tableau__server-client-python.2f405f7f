@@ -1531,10 +1531,10 @@ class VirtualConnectionRequest:
         else:
             raise ValueError("Virtual Connection must have a name.")
         if virtual_connection.project_id is not None:
+            raise ValueError("Virtual Connection must have a project id.")
+        else:
             project_element = ET.SubElement(vc_element, "project")
             project_element.attrib["id"] = virtual_connection.project_id
-        else:
-            raise ValueError("Virtual Connection must have a project id.")
         if virtual_connection.owner_id is not None:
             owner_element = ET.SubElement(vc_element, "owner")
             owner_element.attrib["id"] = virtual_connection.owner_id
