@@ -568,7 +568,6 @@ class PDFRequestOptions(_ImagePDFCommonExportOptions):
         self.orientation = orientation
 
     def get_query_params(self) -> dict:
-        params = super().get_query_params()
         if self.page_type:
             params["type"] = self.page_type
 
