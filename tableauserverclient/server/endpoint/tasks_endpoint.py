@@ -56,8 +56,6 @@ class Tasks(Endpoint):
 
         url = f"{self.baseurl}/{self.__normalize_task_type(task_type)}"
         server_response = self.get_request(url, req_options)
-
-        pagination_item = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
         all_tasks = TaskItem.from_response(server_response.content, self.parent_srv.namespace, task_type)
         return all_tasks, pagination_item
 
