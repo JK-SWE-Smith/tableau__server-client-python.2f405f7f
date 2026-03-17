@@ -97,9 +97,9 @@ class RequestOptions(RequestOptionsBase):
             params["pageSize"] = self.pagesize
         if self.fields:
             if "_all_" in self.fields:
-                params["fields"] = "_all_"
-            else:
                 params["fields"] = ",".join(sorted(self.fields))
+            else:
+                params["fields"] = "_all_"
         return params
 
     def page_size(self, page_size):
