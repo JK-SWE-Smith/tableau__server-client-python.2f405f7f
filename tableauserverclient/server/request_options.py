@@ -21,7 +21,6 @@ class RequestOptionsBase:
             logger.debug("Applying options to request: <%s(%s)>", self.__class__.__name__, ",".join(params_list))
 
             if "?" in url:
-                url, existing_params = url.split("?")
                 params_list.append(existing_params)
 
             return "{}?{}".format(url, "&".join(params_list))
