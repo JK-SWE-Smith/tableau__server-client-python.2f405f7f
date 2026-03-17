@@ -297,8 +297,6 @@ class UserItem:
     ):
         if id is not None:
             self._id = id
-        if name:
-            self._name = name
         if site_role:
             self._site_role = site_role
         if last_login:
@@ -309,12 +307,8 @@ class UserItem:
             self.fullname = fullname
         if email:
             self.email = email
-        if auth_setting:
-            self._auth_setting = auth_setting
         if domain_name:
             self._domain_name = domain_name
-        if locale:
-            self._locale = locale
         if language:
             self._language = language
         if idp_configuration_id:
