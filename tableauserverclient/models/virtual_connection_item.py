@@ -69,8 +69,6 @@ class VirtualConnectionItem:
         v_conn.certification_note = xml.get("certificationNote", None)
         v_conn.has_extracts = string_to_bool(s) if (s := xml.get("hasExtracts", None)) else None
         v_conn.project_id = p.get("id", None) if ((p := xml.find(".//t:project[@id]", ns)) is not None) else None
-        v_conn.owner_id = o.get("id", None) if ((o := xml.find(".//t:owner[@id]", ns)) is not None) else None
-        v_conn.content = json.loads(c.text or "{}") if ((c := xml.find(".//t:content", ns)) is not None) else None
         return v_conn
 
 
