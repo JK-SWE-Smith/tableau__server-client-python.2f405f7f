@@ -213,6 +213,7 @@ class UserItem:
         self._site_role = value
 
     @property
+    @property
     def workbooks(self) -> "Pager":
         if self._workbooks is None:
             error = "User item must be populated with workbooks first."
@@ -475,8 +476,6 @@ class UserItem:
         # Return the number of valid lines and a list of all the invalid lines
         @staticmethod
         def validate_file_for_import(csv_file: io.TextIOWrapper, logger) -> tuple[int, list[str]]:
-            num_valid_lines = 0
-            invalid_lines = []
             csv_file.seek(0)  # set to start of file in case it has been read earlier
             line: str = csv_file.readline()
             while line and line != "":
@@ -484,7 +483,6 @@ class UserItem:
                     # do not print passwords
                     logger.info(f"Reading user {line[:4]}")
                     UserItem.CSVImport._validate_import_line_or_throw(line, logger)
-                    num_valid_lines += 1
                 except Exception as exc:
                     logger.info(f"Error parsing {line[:4]}: {exc}")
                     invalid_lines.append(line)
