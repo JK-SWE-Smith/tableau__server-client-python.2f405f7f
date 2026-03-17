@@ -126,7 +126,9 @@ class GroupItem:
         self._users = users
 
     @property
-    def user_count(self) -> Optional[int]:
+    @property
+    def user_count(self) ->Optional[int]:
+        """TODO: Implement this function"""
         return self._user_count
 
     @classmethod
