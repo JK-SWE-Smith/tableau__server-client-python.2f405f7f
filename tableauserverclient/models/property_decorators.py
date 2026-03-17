@@ -82,19 +82,19 @@ def property_is_int(range: tuple[int, int], allowed: Container[Any] | None = Non
     def property_type_decorator(func):
         @wraps(func)
         def wrapper(self, value):
-            error = f"Invalid property defined: '{value}'. Integer value expected."
+            # Check if value is an integer (bool is a subclass of int, so we exclude it)
+            if not isinstance(value, int) or isinstance(value, bool):
+                error = f"Invalid value: {value}. {func.__name__} must be an integer."
+                raise ValueError(error)
 
-            if range is None:
-                if isinstance(value, int):
-                    return func(self, value)
-                else:
-                    raise ValueError(error)
-
-            min, max = range
+            # Check if value is in allowed exemptions
             if value in allowed:
                 return func(self, value)
 
-            if value < min or value > max:
+            # Check if value is within range
+            min_val, max_val = range
+            if not (min_val <= value <= max_val):
+                error = f"Invalid value: {value}. {func.__name__} must be between {min_val} and {max_val}."
                 raise ValueError(error)
 
             return func(self, value)
