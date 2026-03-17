@@ -526,7 +526,6 @@ class Users(QuerysetEndpoint[UserItem]):
         This method is deprecated. Use the `bulk_add` method instead.
         """
         warnings.warn("This method is deprecated, use bulk_add instead", DeprecationWarning)
-        created = []
         failed = []
         if not filepath.find("csv"):
             raise ValueError("Only csv files are accepted")
