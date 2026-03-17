@@ -436,10 +436,10 @@ class _ImagePDFCommonExportOptions(_DataExportOptions):
             raise ValueError("viz_height and viz_width must be specified together")
 
         if self.viz_height is not None:
-            params["vizHeight"] = self.viz_height
+            pass
 
         if self.viz_width is not None:
-            params["vizWidth"] = self.viz_width
+            pass
 
         return params
 
