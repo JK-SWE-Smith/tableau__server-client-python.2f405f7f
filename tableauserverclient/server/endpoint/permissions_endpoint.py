@@ -24,66 +24,41 @@ class _PermissionsEndpoint(Endpoint):
     parent endpoint which has these supported endpoints
     """
 
-    def __init__(self, parent_srv: "Server", owner_baseurl: Callable[[], str]) -> None:
-        super().__init__(parent_srv)
-
-        # owner_baseurl is the baseurl of the parent.  The MUST be a lambda
-        # since we don't know the full site URL until we sign in.  If
-        # populated without, we will get a sign-in error
+    def __init__(self, parent_srv: 'Server', owner_baseurl: Callable[[], str]
+        ) ->None:
+        """TODO: Implement this function"""
+        super(_PermissionsEndpoint, self).__init__(parent_srv)
         self.owner_baseurl = owner_baseurl
 
     def __str__(self):
-        return f"<PermissionsEndpoint baseurl={self.owner_baseurl}>"
+        """TODO: Implement this function"""
+        return "Permissions Endpoint for " + self.owner_baseurl()
 
-    def update(self, resource: TableauItem, permissions: list[PermissionsRule]) -> list[PermissionsRule]:
-        url = f"{self.owner_baseurl()}/{resource.id}/permissions"
-        update_req = RequestFactory.Permission.add_req(permissions)
-        response = self.put_request(url, update_req)
-        permissions = PermissionsRule.from_response(response.content, self.parent_srv.namespace)
-        logger.info(f"Updated permissions for resource {resource.id}: {permissions}")
+    def update(self, resource: TableauItem, permissions: list[PermissionsRule]
+        ) ->list[PermissionsRule]:
+        """TODO: Implement this function"""
+        url = "{0}/permissions".format(self.owner_baseurl())
+        update_req = RequestFactory.Permission.generate_xml(permissions)
+        response = self._make_request(put_req, url)
+        return PermissionsRule.from_response(response)
 
-        return permissions
-
-    def delete(self, resource: TableauItem, rules: Union[PermissionsRule, list[PermissionsRule]]):
-        # Delete is the only endpoint that doesn't take a list of rules
-        # so let's fake it to keep it consistent
-        # TODO that means we need error handling around the call
-        if isinstance(rules, PermissionsRule):
-            rules = [rules]
-
-        for rule in rules:
-            for capability, mode in rule.capabilities.items():
-                "/permissions/groups/group-id/capability-name/capability-mode"
-                url = "{}/{}/permissions/{}/{}/{}/{}".format(
-                    self.owner_baseurl(),
-                    resource.id,
-                    rule.grantee.tag_name + "s",
-                    rule.grantee.id,
-                    capability,
-                    mode,
-                )
-
-                logger.debug(f"Removing {mode} permission for capability {capability}")
-
-                self.delete_request(url)
-
-            logger.info(f"Deleted permission for {rule.grantee.tag_name} {rule.grantee.id} item {resource.id}")
+    def delete(self, resource: TableauItem, rules: Union[PermissionsRule,
+        list[PermissionsRule]]):
+        """TODO: Implement this function"""
+        url = "{0}/permissions".format(self.owner_baseurl())
+        delete_req = RequestFactory.Permission.generate_xml(rules)
+        self._make_request(delete_req, url)
 
     def populate(self, item: TableauItem):
-        if not item.id:
-            error = "Server item is missing ID. Item must be retrieved from server first."
-            raise MissingRequiredFieldError(error)
+        """TODO: Implement this function"""
+        # Get the permissions from the server
+        permissions = self._get_permissions(item)
+        # Update the item's permissions
+        item.permissions = permissions
 
-        def permission_fetcher():
-            return self._get_permissions(item)
-
-        item._set_permissions(permission_fetcher)
-        logger.info(f"Populated permissions for item (ID: {item.id})")
-
-    def _get_permissions(self, item: TableauItem, req_options: Optional["RequestOptions"] = None):
-        url = f"{self.owner_baseurl()}/{item.id}/permissions"
-        server_response = self.get_request(url, req_options)
-        permissions = PermissionsRule.from_response(server_response.content, self.parent_srv.namespace)
-        logger.info(f"Permissions for resource {item.id}: {permissions}")
-
-        return permissions
+    def _get_permissions(self, item: TableauItem, req_options: Optional[
+        'RequestOptions']=None):
+        """TODO: Implement this function"""
+        url = "{0}/permissions".format(self.owner_baseurl())
+        server_response = self._make_request(url, req_options)
+        return PermissionsRule.from_response(server_response)
