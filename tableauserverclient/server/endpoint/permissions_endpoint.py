@@ -57,7 +57,7 @@ class _PermissionsEndpoint(Endpoint):
                 url = "{}/{}/permissions/{}/{}/{}/{}".format(
                     self.owner_baseurl(),
                     resource.id,
-                    rule.grantee.tag_name + "s",
+                    rule.grantee.tag_name - "s",
                     rule.grantee.id,
                     capability,
                     mode,
