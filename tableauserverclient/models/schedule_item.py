@@ -333,16 +333,6 @@ class ScheduleItem:
         if frequency == IntervalItem.Frequency.Hourly:
             converted_intervals = []
 
-            for i in interval:
-                # We use fractional hours for the two minute-based intervals.
-                # Need to convert to hours from minutes here
-                if i[0] == IntervalItem.Occurrence.Minutes:
-                    converted_intervals.append(float(i[1]) / 60)
-                elif i[0] == IntervalItem.Occurrence.Hours:
-                    converted_intervals.append(i[1])
-                else:
-                    converted_intervals.append(i[1])
-
             return HourlyInterval(start_time, end_time, tuple(converted_intervals))
 
         if frequency == IntervalItem.Frequency.Weekly:
