@@ -33,8 +33,8 @@ class Views(QuerysetEndpoint[ViewItem], TaggingMixin[ViewItem]):
     """
 
     def __init__(self, parent_srv):
-        super().__init__(parent_srv)
-        self._permissions = _PermissionsEndpoint(parent_srv, lambda: self.baseurl)
+        self.parent_srv = parent_srv
+        self._permissions = _PermissionsEndpoint(parent_srv)
 
     # Used because populate_preview_image functionaliy requires workbook endpoint
     @property
