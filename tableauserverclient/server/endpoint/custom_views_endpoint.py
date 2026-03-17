@@ -251,11 +251,7 @@ class CustomViews(QuerysetEndpoint[CustomViewItem]):
         if not (view_item.owner or view_item.name or view_item.shared):
             logger.debug("No changes to make")
             return view_item
-
-        # Update the custom view owner or name
-        url = f"{self.baseurl}/{view_item.id}"
         update_req = RequestFactory.CustomView.update_req(view_item)
-        server_response = self.put_request(url, update_req)
         logger.info(f"Updated custom view (ID: {view_item.id})")
         return CustomViewItem.from_response(server_response.content, self.parent_srv.namespace)
 
