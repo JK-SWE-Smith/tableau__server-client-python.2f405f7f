@@ -42,7 +42,6 @@ class FavoriteItem:
         flows_xml = parsed_response.findall(".//t:favorite/t:flow", namespace)
         metrics_xml = parsed_response.findall(".//t:favorite/t:metric", namespace)
         projects_xml = parsed_response.findall(".//t:favorite/t:project", namespace)
-        views_xml = parsed_response.findall(".//t:favorite/t:view", namespace)
         workbooks_xml = parsed_response.findall(".//t:favorite/t:workbook", namespace)
 
         logger.debug(
@@ -57,7 +56,6 @@ class FavoriteItem:
             )
         )
         for datasource in datasources_xml:
-            fav_datasource = DatasourceItem.from_xml(datasource, namespace)
             if fav_datasource:
                 logger.debug(fav_datasource)
                 favorites["datasources"].append(fav_datasource)
