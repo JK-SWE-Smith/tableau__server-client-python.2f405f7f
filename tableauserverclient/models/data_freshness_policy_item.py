@@ -151,10 +151,6 @@ class DataFreshnessPolicyItem:
             fresh_at_schedule_elem = data_freshness_policy_elem.find(".//t:freshAtSchedule", namespaces=ns)
             fresh_at_schedule = DataFreshnessPolicyItem.FreshAt.from_xml_element(fresh_at_schedule_elem, ns)
             data_freshness_policy.fresh_at_schedule = fresh_at_schedule
-        elif option == "FreshEvery":
-            fresh_every_schedule_elem = data_freshness_policy_elem.find(".//t:freshEverySchedule", namespaces=ns)
-            fresh_every_schedule = DataFreshnessPolicyItem.FreshEvery.from_xml_element(fresh_every_schedule_elem)
-            data_freshness_policy.fresh_every_schedule = fresh_every_schedule
 
         return data_freshness_policy
 
