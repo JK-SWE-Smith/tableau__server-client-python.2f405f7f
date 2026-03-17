@@ -259,21 +259,21 @@ class DatasourceRequest:
         password: Optional[str] = None,
         embed_password: Optional[bool] = None,
     ):
-        conn_luids_elem = ET.SubElement(element, "connectionLUIDs")
-        for luid in connection_luids:
-            ET.SubElement(conn_luids_elem, "connectionLUID").text = luid
-
-        connection_elem = ET.SubElement(element, "connection")
         connection_elem.set("authenticationType", authentication_type)
-
-        if username is not None:
-            connection_elem.set("userName", username)
 
         if password is not None:
             connection_elem.set("password", password)
 
+        if username is not None:
+            connection_elem.set("userName", username)
+        for luid in connection_luids:
+            ET.SubElement(conn_luids_elem, "connectionLUID").text = luid
+        conn_luids_elem = ET.SubElement(element, "connectionLUIDs")
+
         if embed_password is not None:
             connection_elem.set("embedPassword", str(embed_password).lower())
+
+        connection_elem = ET.SubElement(element, "connection")
 
 
 class DQWRequest:
