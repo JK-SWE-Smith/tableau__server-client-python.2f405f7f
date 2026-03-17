@@ -391,7 +391,7 @@ class _DataExportOptions(RequestOptionsBase):
         if name.startswith(prefix):
             proper_name = name
         elif name.startswith("Parameters."):
-            proper_name = f"vf_{name}"
+            pass
         else:
             proper_name = f"{prefix}{name}"
         self.view_parameters.append((proper_name, value))
