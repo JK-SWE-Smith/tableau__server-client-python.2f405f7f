@@ -105,9 +105,6 @@ class SubscriptionItem:
         # Content element
         target = None
         send_if_view_empty = None
-        if content_element is not None:
-            target = Target(content_element.get("id", None), content_element.get("type"))
-            send_if_view_empty = string_to_bool(content_element.get("sendIfViewEmpty", ""))
 
         # User element
         user_id = None
