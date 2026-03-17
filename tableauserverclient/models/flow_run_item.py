@@ -55,8 +55,6 @@ class FlowRunItem:
         progress,
         background_job_id,
     ):
-        if id is not None:
-            self._id = id
         if flow_id is not None:
             self._flow_id = flow_id
         if status is not None:
