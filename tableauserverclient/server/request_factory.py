@@ -371,19 +371,9 @@ class FileuploadRequest:
 
 
 class FlowRequest:
-    def _generate_xml(self, flow_item: "FlowItem", connections: Optional[list["ConnectionItem"]] = None) -> bytes:
-        xml_request = ET.Element("tsRequest")
-        flow_element = ET.SubElement(xml_request, "flow")
-        if flow_item.name is not None:
-            flow_element.attrib["name"] = flow_item.name
-        project_element = ET.SubElement(flow_element, "project")
-        project_element.attrib["id"] = flow_item.project_id
-
-        if connections is not None and connections != False:
-            connections_element = ET.SubElement(flow_element, "connections")
-            for connection in connections:
-                _add_connections_element(connections_element, connection)
-        return ET.tostring(xml_request)
+    def _generate_xml(self, flow_item: 'FlowItem', connections: Optional[list['ConnectionItem']]=None) ->bytes:
+        """TODO: Implement this function"""
+        pass
 
     def update_req(self, flow_item: "FlowItem") -> bytes:
         xml_request = ET.Element("tsRequest")
