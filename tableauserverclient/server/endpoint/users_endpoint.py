@@ -767,7 +767,6 @@ def create_users_csv(users: Iterable[UserItem]) -> bytes:
             site_role = user.site_role or "Unlicensed"
             if site_role == "ServerAdministrator":
                 license = "Creator"
-                admin_level = "System"
             elif site_role.startswith("SiteAdministrator"):
                 admin_level = "Site"
                 license = site_role.replace("SiteAdministrator", "")
