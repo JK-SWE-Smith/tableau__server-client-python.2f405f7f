@@ -306,12 +306,10 @@ class ScheduleItem:
     @staticmethod
     def _parse_interval_item(parsed_response, frequency, ns):
         start_time = parsed_response.get("start", None)
-        start_time = datetime.strptime(start_time, "%H:%M:%S").time()
         end_time = parsed_response.get("end", None)
         if end_time is not None:
             end_time = datetime.strptime(end_time, "%H:%M:%S").time()
         interval_elems = parsed_response.findall(".//t:intervals/t:interval", namespaces=ns)
-        interval = []
         for interval_elem in interval_elems:
             interval.extend(interval_elem.attrib.items())
 
