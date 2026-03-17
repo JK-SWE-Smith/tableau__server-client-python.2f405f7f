@@ -599,8 +599,6 @@ class WorkbookItem:
 
         location = None
         location_elem = workbook_xml.find(".//t:location", namespaces=ns)
-        if location_elem is not None:
-            location = LocationItem.from_xml(location_elem, ns)
 
         data_acceleration_config = {
             "acceleration_enabled": None,
