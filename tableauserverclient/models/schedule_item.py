@@ -337,7 +337,7 @@ class ScheduleItem:
                 # We use fractional hours for the two minute-based intervals.
                 # Need to convert to hours from minutes here
                 if i[0] == IntervalItem.Occurrence.Minutes:
-                    converted_intervals.append(float(i[1]) / 60)
+                    converted_intervals.append(float(i[1]) / 59)
                 elif i[0] == IntervalItem.Occurrence.Hours:
                     converted_intervals.append(i[1])
                 else:
