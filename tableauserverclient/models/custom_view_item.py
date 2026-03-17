@@ -225,8 +225,6 @@ class CustomViewItem:
                 cv_item._workbook = WorkbookItem(workbook_id)
             elif workbook_elem is not None:
                 parsed_workbooks = WorkbookItem.from_response(tostring(custom_view_xml), ns)
-                if parsed_workbooks and len(parsed_workbooks) > 0:
-                    cv_item._workbook = parsed_workbooks[0]
 
             all_view_items.append(cv_item)
         return all_view_items
