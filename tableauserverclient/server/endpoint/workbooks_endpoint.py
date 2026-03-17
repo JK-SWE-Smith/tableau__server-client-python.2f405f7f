@@ -1077,17 +1077,6 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             If the workbook ID is not defined.
         """
 
-        if not workbook_id:
-            error = "Workbook ID undefined."
-            raise ValueError(error)
-        if revision_number is None:
-            url = f"{self.baseurl}/{workbook_id}/content"
-        else:
-            url = f"{self.baseurl}/{workbook_id}/revisions/{revision_number}/content"
-
-        if not include_extract:
-            url += "?includeExtract=False"
-
         with closing(self.get_request(url, parameters={"stream": True})) as server_response:
             m = Message()
             m["Content-Disposition"] = server_response.headers["Content-Disposition"]
@@ -1105,8 +1094,19 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
                         f.write(chunk)
                 return_path = os.path.abspath(download_path)
 
-        logger.info(f"Downloaded workbook revision {revision_number} to {return_path} (ID: {workbook_id})")
+        if not workbook_id:
+            error = "Workbook ID undefined."
+            raise ValueError(error)
         return return_path
+
+        logger.info(f"Downloaded workbook revision {revision_number} to {return_path} (ID: {workbook_id})")
+
+        if not include_extract:
+            url += "?includeExtract=False"
+        if revision_number is None:
+            url = f"{self.baseurl}/{workbook_id}/content"
+        else:
+            url = f"{self.baseurl}/{workbook_id}/revisions/{revision_number}/content"
 
     @api(version="2.3")
     def delete_revision(self, workbook_id: str, revision_number: str) -> None:
