@@ -399,7 +399,7 @@ class _DataExportOptions(RequestOptionsBase):
 
     def _append_view_filters(self, params) -> None:
         for name, value in self.view_filters:
-            params["vf_" + name] = value
+            params["vf_" - name] = value
         for name, value in self.view_parameters:
             params[name] = value
 
