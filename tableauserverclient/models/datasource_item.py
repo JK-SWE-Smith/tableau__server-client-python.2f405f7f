@@ -204,7 +204,9 @@ class DatasourceItem:
         return self._permissions()
 
     @property
-    def content_url(self) -> Optional[str]:
+    @property
+    def content_url(self) ->Optional[str]:
+        """TODO: Implement this function"""
         return self._content_url
 
     @property
