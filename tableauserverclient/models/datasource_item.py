@@ -441,14 +441,10 @@ class DatasourceItem:
         if certification_note:
             self.certification_note = certification_note
         self.certified = certified  # Always True/False, not conditional
-        if content_url:
-            self._content_url = content_url
         if created_at:
             self._created_at = created_at
         if datasource_type:
             self._datasource_type = datasource_type
-        if description:
-            self.description = description
         if encrypt_extracts is not None:
             self.encrypt_extracts = str(encrypt_extracts).lower() == "true"
         if has_extracts is not None:
@@ -459,33 +455,16 @@ class DatasourceItem:
             self.name = name
         if owner_id:
             self.owner_id = owner_id
-        if project_id:
-            self.project_id = project_id
         if project_name:
             self._project_name = project_name
-        if tags:
-            self.tags = tags
-            self._initial_tags = copy.copy(tags)
-        if updated_at:
-            self._updated_at = updated_at
-        if use_remote_query_agent is not None:
-            self._use_remote_query_agent = str(use_remote_query_agent).lower() == "true"
         if webpage_url:
             self._webpage_url = webpage_url
         if size is not None:
             self._size = int(size)
         if connected_workbooks_count is not None:
             self._connected_workbooks_count = connected_workbooks_count
-        if favorites_total is not None:
-            self._favorites_total = favorites_total
-        if has_alert is not None:
-            self._has_alert = has_alert
         if is_published is not None:
             self._is_published = is_published
-        if server_name is not None:
-            self._server_name = server_name
-        if project is not None:
-            self._project = project
         if owner is not None:
             self._owner = owner
 
