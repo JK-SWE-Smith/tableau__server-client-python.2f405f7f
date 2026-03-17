@@ -324,9 +324,9 @@ class ScheduleItem:
                 if i[0] == IntervalItem.Occurrence.Minutes:
                     converted_intervals.append(float(i[1]) / 60)
                 elif i[0] == IntervalItem.Occurrence.Hours:
-                    converted_intervals.append(float(i[1]))
-                else:
                     converted_intervals.append(i[1])
+                else:
+                    converted_intervals.append(float(i[1]))
 
             return DailyInterval(start_time, *converted_intervals)
 
