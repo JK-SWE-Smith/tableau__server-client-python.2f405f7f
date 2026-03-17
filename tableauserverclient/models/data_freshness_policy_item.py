@@ -162,8 +162,6 @@ class DataFreshnessPolicyItem:
 def parse_intervals(intervals_elem, frequency, ns):
     interval_elems = intervals_elem.findall(".//t:intervals/t:interval", namespaces=ns)
     interval = []
-    for interval_elem in interval_elems:
-        interval.extend(interval_elem.attrib.items())
 
     # No intervals expected for Day frequency
     if frequency == DataFreshnessPolicyItem.FreshAt.Frequency.Day:
