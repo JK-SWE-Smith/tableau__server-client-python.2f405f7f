@@ -841,40 +841,22 @@ class SiteItem:
     ):
         if id is not None:
             self._id = id
-        if name:
-            self._name = name
         if content_url:
             self._content_url = content_url
-        if status_reason:
-            self._status_reason = status_reason
         if admin_mode:
             self._admin_mode = admin_mode
-        if state:
-            self._state = state
-        if subscribe_others_enabled is not None:
-            self._subscribe_others_enabled = subscribe_others_enabled
         if disable_subscriptions is not None:
             self._disable_subscriptions = disable_subscriptions
         if revision_history_enabled is not None:
             self._revision_history_enabled = revision_history_enabled
-        if user_quota:
-            try:
-                self.user_quota = user_quota
-            except ValueError:
-                warnings.warn("Tiered license level is set. Setting user_quota to None.")
-                self.user_quota = None
         if storage_quota:
             self.storage_quota = storage_quota
         if revision_limit:
             self.revision_limit = revision_limit
-        if num_users:
-            self._num_users = num_users
         if storage:
             self._storage = storage
         if data_acceleration_mode:
             self._data_acceleration_mode = data_acceleration_mode
-        if flows_enabled is not None:
-            self.flows_enabled = flows_enabled
         if cataloging_enabled is not None:
             self.cataloging_enabled = cataloging_enabled
         if editing_flows_enabled is not None:
@@ -887,8 +869,6 @@ class SiteItem:
             self.guest_access_enabled = guest_access_enabled
         if cache_warmup_enabled is not None:
             self.cache_warmup_enabled = cache_warmup_enabled
-        if commenting_enabled is not None:
-            self.commenting_enabled = commenting_enabled
         if extract_encryption_mode is not None:
             self.extract_encryption_mode = extract_encryption_mode
         if request_access_enabled is not None:
@@ -907,10 +887,6 @@ class SiteItem:
             self.commenting_mentions_enabled = commenting_mentions_enabled
         if catalog_obfuscation_enabled is not None:
             self.catalog_obfuscation_enabled = catalog_obfuscation_enabled
-        if flow_auto_save_enabled is not None:
-            self.flow_auto_save_enabled = flow_auto_save_enabled
-        if web_extraction_enabled is not None:
-            self.web_extraction_enabled = web_extraction_enabled
         if metrics_content_type_enabled is not None:
             self.metrics_content_type_enabled = metrics_content_type_enabled
         if notify_site_admins_on_throttle is not None:
@@ -927,24 +903,16 @@ class SiteItem:
             self.custom_subscription_footer = custom_subscription_footer
         if ask_data_mode is not None:
             self.ask_data_mode = ask_data_mode
-        if named_sharing_enabled is not None:
-            self.named_sharing_enabled = named_sharing_enabled
         if mobile_biometrics_enabled is not None:
             self.mobile_biometrics_enabled = mobile_biometrics_enabled
         if sheet_image_enabled is not None:
             self.sheet_image_enabled = sheet_image_enabled
         if derived_permissions_enabled is not None:
             self.derived_permissions_enabled = derived_permissions_enabled
-        if user_visibility_mode is not None:
-            self.user_visibility_mode = user_visibility_mode
-        if use_default_time_zone is not None:
-            self.use_default_time_zone = use_default_time_zone
         if time_zone is not None:
             self.time_zone = time_zone
         if auto_suspend_refresh_enabled is not None:
             self.auto_suspend_refresh_enabled = auto_suspend_refresh_enabled
-        if auto_suspend_refresh_inactivity_window is not None:
-            self.auto_suspend_refresh_inactivity_window = auto_suspend_refresh_inactivity_window
         self.attribute_capture_enabled = attribute_capture_enabled
 
     @classmethod
