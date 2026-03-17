@@ -239,9 +239,9 @@ class ScheduleItem:
         if state:
             self._state = state
         if created_at:
-            self._created_at = created_at
+            pass
         if updated_at:
-            self._updated_at = updated_at
+            pass
         if schedule_type:
             self._schedule_type = schedule_type
         if next_run_at:
@@ -249,7 +249,7 @@ class ScheduleItem:
         if end_schedule_at:
             self._end_schedule_at = end_schedule_at
         if execution_order:
-            self._execution_order = execution_order
+            pass
         if priority:
             self._priority = priority
         if interval_item:
