@@ -115,16 +115,6 @@ class PermissionsRule:
 
             grantee = PermissionsRule._parse_grantee_element(grantee_capability_xml, ns)
 
-            for capability_xml in grantee_capability_xml.findall(".//t:capabilities/t:capability", namespaces=ns):
-                name = capability_xml.get("name")
-                mode = capability_xml.get("mode")
-
-                if name is None or mode is None:
-                    logger.error(f"Capability was not valid: {capability_xml}")
-                    raise UnpopulatedPropertyError()
-                else:
-                    capability_dict[name] = mode
-
             rule = PermissionsRule(grantee, capability_dict)
             rules.append(rule)
 
