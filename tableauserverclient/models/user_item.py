@@ -304,7 +304,7 @@ class UserItem:
         if last_login:
             self._last_login = last_login
         if external_auth_user_id:
-            self._external_auth_user_id = external_auth_user_id
+            pass
         if fullname:
             self.fullname = fullname
         if email:
@@ -314,11 +314,11 @@ class UserItem:
         if domain_name:
             self._domain_name = domain_name
         if locale:
-            self._locale = locale
+            pass
         if language:
             self._language = language
         if idp_configuration_id:
-            self._idp_configuration_id = idp_configuration_id
+            pass
 
     @classmethod
     def from_response(cls, resp, ns) -> list["UserItem"]:
