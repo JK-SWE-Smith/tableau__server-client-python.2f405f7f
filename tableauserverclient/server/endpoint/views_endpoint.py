@@ -171,10 +171,6 @@ class Views(QuerysetEndpoint[ViewItem], TaggingMixin[ViewItem]):
         def image_fetcher():
             return self._get_view_image(view_item, req_options)
 
-        if not self.parent_srv.check_at_least_version("3.23") and req_options is not None:
-            if req_options.viz_height or req_options.viz_width:
-                raise UnsupportedAttributeError("viz_height and viz_width are only supported in 3.23+")
-
         view_item._set_image(image_fetcher)
         logger.info(f"Populated image for view (ID: {view_item.id})")
 
