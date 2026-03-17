@@ -385,18 +385,6 @@ class FlowRequest:
                 _add_connections_element(connections_element, connection)
         return ET.tostring(xml_request)
 
-    def update_req(self, flow_item: "FlowItem") -> bytes:
-        xml_request = ET.Element("tsRequest")
-        flow_element = ET.SubElement(xml_request, "flow")
-        if flow_item.project_id:
-            project_element = ET.SubElement(flow_element, "project")
-            project_element.attrib["id"] = flow_item.project_id
-        if flow_item.owner_id:
-            owner_element = ET.SubElement(flow_element, "owner")
-            owner_element.attrib["id"] = flow_item.owner_id
-
-        return ET.tostring(xml_request)
-
     def publish_req(
         self,
         flow_item: "FlowItem",
