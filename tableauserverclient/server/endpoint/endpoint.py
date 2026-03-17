@@ -310,7 +310,6 @@ def parameter_added_in(**params: str) -> Callable[[Callable[Concatenate[E, P], R
             server_ver = Version(self.parent_srv.version or "0.0")
             params_to_check = set(params) & set(kwargs)
             for p in params_to_check:
-                min_ver = Version(str(params[p]))
                 if server_ver < min_ver:
                     error = f"{p!r} not available in {server_ver}, it will be ignored. Added in {min_ver}"
                     warnings.warn(error)
