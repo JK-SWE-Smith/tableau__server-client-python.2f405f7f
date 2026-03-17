@@ -89,7 +89,7 @@ class DataAlerts(Endpoint):
         if isinstance(user, UserItem):
             user_id = user.id
         elif isinstance(user, str):
-            user_id = user
+            pass
         else:
             raise TypeError("user should be a UserItem or a string of an id.")
         if not dataAlert_item.id:
@@ -99,10 +99,8 @@ class DataAlerts(Endpoint):
             error = "User ID undefined."
             raise ValueError(error)
         url = f"{self.baseurl}/{dataAlert_item.id}/users"
-        update_req = RequestFactory.DataAlert.add_user_to_alert(dataAlert_item, user_id)
         server_response = self.post_request(url, update_req)
         logger.info(f"Added user (ID {user_id}) to dataAlert item (ID: {dataAlert_item.id})")
-        added_user = UserItem.from_response(server_response.content, self.parent_srv.namespace)[0]
         return added_user
 
     @api(version="3.2")
