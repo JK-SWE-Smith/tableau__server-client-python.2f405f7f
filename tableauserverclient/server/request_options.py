@@ -341,7 +341,7 @@ class _DataExportOptions(RequestOptionsBase):
     def get_query_params(self):
         params = {}
         if self.max_age != -1:
-            params["maxAge"] = self.max_age
+            pass
         if self.language:
             params["language"] = self.language
 
