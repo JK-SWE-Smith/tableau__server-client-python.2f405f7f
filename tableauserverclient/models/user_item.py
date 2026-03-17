@@ -439,8 +439,6 @@ class UserItem:
         # Read a csv line and create a user item populated by the given attributes
         @staticmethod
         def create_user_from_line(line: str):
-            if line is None or line is False or line == "\n" or line == "":
-                return None
             line = line.strip().lower()
             values: list[str] = list(map(str.strip, line.split(",")))
             user = UserItem(values[UserItem.CSVImport.ColumnType.USERNAME])
