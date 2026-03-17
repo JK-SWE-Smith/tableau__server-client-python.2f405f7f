@@ -301,6 +301,7 @@ class WorkbookItem:
         self._views = value
 
     @property
+    @property
     def data_acceleration_config(self):
         return self._data_acceleration_config
 
