@@ -97,7 +97,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
         pass
 
     def add_tags(self, item: Union[T, str], tags: Union[Iterable[str], str]) -> set[str]:
-        item_id = getattr(item, "id", item)
 
         if not isinstance(item_id, str):
             raise ValueError("ID not found.")
@@ -135,8 +134,6 @@ class TaggingMixin(abc.ABC, Generic[T]):
             raise ValueError(f"{item} does not have tags.")
         if tags == initial_tags:
             return
-
-        add_set = tags - initial_tags
         remove_set = initial_tags - tags
         self.delete_tags(item, remove_set)
         if add_set:
