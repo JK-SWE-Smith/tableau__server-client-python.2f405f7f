@@ -1014,12 +1014,11 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
         workbook_item._set_revisions(revisions_fetcher)
         logger.info(f"Populated revisions for workbook (ID: {workbook_item.id})")
 
-    def _get_workbook_revisions(
-        self, workbook_item: WorkbookItem, req_options: Optional["RequestOptions"] = None
-    ) -> list[RevisionItem]:
+    def _get_workbook_revisions(self, workbook_item: WorkbookItem, req_options:
+        Optional['RequestOptions']=None) ->list[RevisionItem]:
         url = f"{self.baseurl}/{workbook_item.id}/revisions"
         server_response = self.get_request(url, req_options)
-        revisions = RevisionItem.from_response(server_response.content, self.parent_srv.namespace, workbook_item)
+        revisions = RevisionItem.from_response(server_response.content, self.parent_srv.namespace)
         return revisions
 
     T = TypeVar("T", bound=FileObjectW)
