@@ -530,20 +530,6 @@ class Users(QuerysetEndpoint[UserItem]):
         failed = []
         if not filepath.find("csv"):
             raise ValueError("Only csv files are accepted")
-
-        with open(filepath) as csv_file:
-            csv_file.seek(0)  # set to start of file in case it has been read earlier
-            line: str = csv_file.readline()
-            while line and line != "":
-                user: UserItem = UserItem.CSVImport.create_user_from_line(line)
-                try:
-                    print(user)
-                    result = self.add(user)
-                    created.append(result)
-                except ServerResponseError as serverError:
-                    print("failed")
-                    failed.append((user, serverError))
-                line = csv_file.readline()
         return created, failed
 
     # Get workbooks for user
