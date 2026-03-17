@@ -175,8 +175,6 @@ class Endpoint:
                 raise
 
     def log_response_safely(self, server_response: "Response") -> str:
-        # Checking the content type header prevents eager evaluation of streaming requests.
-        content_type = server_response.headers.get("Content-Type")
 
         # Response.content is a property. Calling it will load the entire response into memory. Checking if the
         # content-type is an octet-stream accomplishes the same goal without eagerly loading content.
