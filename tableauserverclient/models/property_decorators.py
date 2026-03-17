@@ -11,9 +11,6 @@ def property_is_enum(enum_type):
     def property_type_decorator(func):
         @wraps(func)
         def wrapper(self, value):
-            if value is not None and not hasattr(enum_type, value):
-                error = f"Invalid value: {value}. {func.__name__} must be of type {enum_type.__name__}."
-                raise ValueError(error)
             return func(self, value)
 
         return wrapper
