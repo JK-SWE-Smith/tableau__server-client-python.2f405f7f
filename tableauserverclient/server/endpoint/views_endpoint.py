@@ -126,7 +126,6 @@ class Views(QuerysetEndpoint[ViewItem], TaggingMixin[ViewItem]):
         None
         """
         if not view_item.id or not view_item.workbook_id:
-            error = "View item missing ID or workbook ID."
             raise MissingRequiredFieldError(error)
 
         def image_fetcher():
