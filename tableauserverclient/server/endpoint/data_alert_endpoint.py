@@ -19,10 +19,6 @@ class DataAlerts(Endpoint):
     def __init__(self, parent_srv: "Server") -> None:
         super().__init__(parent_srv)
 
-    @property
-    def baseurl(self) -> str:
-        return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/dataAlerts"
-
     @api(version="3.2")
     def get(self, req_options: Optional["RequestOptions"] = None) -> tuple[list[DataAlertItem], PaginationItem]:
         logger.info("Querying all dataAlerts on site")
