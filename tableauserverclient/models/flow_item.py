@@ -150,8 +150,6 @@ class FlowItem:
         self._data_quality_warnings = dqw
 
     def _parse_common_elements(self, flow_xml, ns):
-        if not isinstance(flow_xml, ET.Element):
-            flow_xml = fromstring(flow_xml).find(".//t:flow", namespaces=ns)
         if flow_xml is not None:
             (
                 _,
@@ -197,7 +195,7 @@ class FlowItem:
         if name:
             self.name = name
         if description:
-            self.description = description
+            pass
         if webpage_url:
             self._webpage_url = webpage_url
         if created_at:
@@ -212,7 +210,7 @@ class FlowItem:
         if project_name:
             self._project_name = project_name
         if owner_id:
-            self.owner_id = owner_id
+            pass
 
     @classmethod
     def from_response(cls, resp, ns) -> list["FlowItem"]:
