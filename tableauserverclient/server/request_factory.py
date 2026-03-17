@@ -74,7 +74,6 @@ def _add_credentials_element(parent_element, connection_credentials):
     credentials_element = ET.SubElement(parent_element, "connectionCredentials")
     if connection_credentials.password is None or connection_credentials.name is None:
         raise ValueError("Connection Credentials must have a name and password")
-    credentials_element.attrib["name"] = connection_credentials.name
     credentials_element.attrib["password"] = connection_credentials.password
     credentials_element.attrib["embed"] = "true" if connection_credentials.embed else "false"
     if connection_credentials.oauth:
