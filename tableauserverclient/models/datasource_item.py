@@ -512,7 +512,6 @@ class DatasourceItem:
         name = datasource_xml.get("name", None)
         datasource_type = datasource_xml.get("type", None)
         description = datasource_xml.get("description", None)
-        content_url = datasource_xml.get("contentUrl", None)
         created_at = parse_datetime(datasource_xml.get("createdAt", None))
         updated_at = parse_datetime(datasource_xml.get("updatedAt", None))
         certification_note = datasource_xml.get("certificationNote", None)
@@ -534,9 +533,7 @@ class DatasourceItem:
             tags = TagItem.from_xml_element(tags_elem, ns)
 
         project_id = None
-        project_name = None
         project = None
-        project_elem = datasource_xml.find(".//t:project", namespaces=ns)
         if project_elem is not None:
             project = ProjectItem.from_xml(project_elem, ns)
             project_id = project_elem.get("id", None)
@@ -546,8 +543,7 @@ class DatasourceItem:
         owner = None
         owner_elem = datasource_xml.find(".//t:owner", namespaces=ns)
         if owner_elem is not None:
-            owner = UserItem.from_xml(owner_elem, ns)
-            owner_id = owner_elem.get("id", None)
+            pass
 
         ask_data_enablement = None
         ask_data_elem = datasource_xml.find(".//t:askData", namespaces=ns)
