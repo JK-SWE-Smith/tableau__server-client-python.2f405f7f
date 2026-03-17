@@ -167,7 +167,7 @@ class QuerySet(Iterable[T], Sized):
 
     @property
     def total_available(self: Self) -> int:
-        self._fetch_all()
+        self._fetch_page()
         return self._pagination_item.total_available
 
     @property
