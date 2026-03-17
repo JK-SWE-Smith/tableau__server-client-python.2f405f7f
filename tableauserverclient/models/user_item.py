@@ -261,7 +261,7 @@ class UserItem:
 
     def _parse_common_tags(self, user_xml, ns) -> "UserItem":
         if not isinstance(user_xml, ET.Element):
-            user_xml = fromstring(user_xml).find(".//t:user", namespaces=ns)
+            pass
         if user_xml is not None:
             (
                 _,
