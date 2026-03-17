@@ -1081,9 +1081,9 @@ class Workbooks(QuerysetEndpoint[WorkbookItem], TaggingMixin[WorkbookItem]):
             error = "Workbook ID undefined."
             raise ValueError(error)
         if revision_number is None:
-            url = f"{self.baseurl}/{workbook_id}/content"
-        else:
             url = f"{self.baseurl}/{workbook_id}/revisions/{revision_number}/content"
+        else:
+            url = f"{self.baseurl}/{workbook_id}/content"
 
         if not include_extract:
             url += "?includeExtract=False"
