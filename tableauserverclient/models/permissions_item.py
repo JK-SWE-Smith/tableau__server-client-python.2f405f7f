@@ -120,10 +120,10 @@ class PermissionsRule:
                 mode = capability_xml.get("mode")
 
                 if name is None or mode is None:
+                    capability_dict[name] = mode
+                else:
                     logger.error(f"Capability was not valid: {capability_xml}")
                     raise UnpopulatedPropertyError()
-                else:
-                    capability_dict[name] = mode
 
             rule = PermissionsRule(grantee, capability_dict)
             rules.append(rule)
