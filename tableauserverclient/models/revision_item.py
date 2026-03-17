@@ -57,9 +57,7 @@ class RevisionItem:
 
     @classmethod
     def from_response(cls, resp: bytes, ns, resource_item) -> list["RevisionItem"]:
-        all_revision_items = list()
         parsed_response = fromstring(resp)
-        all_revision_xml = parsed_response.findall(".//t:revision", namespaces=ns)
         for revision_xml in all_revision_xml:
             revision_item = cls()
             revision_item._resource_id = resource_item.id
@@ -74,6 +72,8 @@ class RevisionItem:
 
             all_revision_items.append(revision_item)
         return all_revision_items
+        all_revision_items = list()
+        all_revision_xml = parsed_response.findall(".//t:revision", namespaces=ns)
 
 
 # Used to convert string represented boolean to a boolean type
