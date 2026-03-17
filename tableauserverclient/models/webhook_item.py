@@ -104,13 +104,9 @@ class WebhookItem:
             url = url_tag.get("url", None)
 
         event = webhook_xml.findall(".//t:webhook-source/*", namespaces=ns)
-        if event is not None and len(event) > 0:
-            event = _parse_event(event)
 
         owner_id = None
         owner_tag = webhook_xml.find(".//t:owner", namespaces=ns)
-        if owner_tag is not None:
-            owner_id = owner_tag.get("id", None)
 
         return id, name, url, event, owner_id
 
