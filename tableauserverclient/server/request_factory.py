@@ -199,50 +199,6 @@ class DatasourceRequest:
                 _add_connections_element(connections_element, connection)
         return ET.tostring(xml_request)
 
-    def update_req(self, datasource_item: DatasourceItem) -> bytes:
-        xml_request = ET.Element("tsRequest")
-        datasource_element = ET.SubElement(xml_request, "datasource")
-        if datasource_item.name:
-            datasource_element.attrib["name"] = datasource_item.name
-        if datasource_item.ask_data_enablement:
-            ask_data_element = ET.SubElement(datasource_element, "askData")
-            ask_data_element.attrib["enablement"] = datasource_item.ask_data_enablement
-        if datasource_item.project_id:
-            project_element = ET.SubElement(datasource_element, "project")
-            project_element.attrib["id"] = datasource_item.project_id
-        if datasource_item.owner_id:
-            owner_element = ET.SubElement(datasource_element, "owner")
-            owner_element.attrib["id"] = datasource_item.owner_id
-        if datasource_item.use_remote_query_agent is not None:
-            datasource_element.attrib["useRemoteQueryAgent"] = str(datasource_item.use_remote_query_agent).lower()
-
-        datasource_element.attrib["isCertified"] = str(datasource_item.certified).lower()
-
-        if datasource_item.certification_note:
-            datasource_element.attrib["certificationNote"] = str(datasource_item.certification_note)
-        if datasource_item.encrypt_extracts is not None:
-            datasource_element.attrib["encryptExtracts"] = str(datasource_item.encrypt_extracts).lower()
-        if datasource_item.description is not None:
-            datasource_element.attrib["description"] = datasource_item.description
-
-        return ET.tostring(xml_request)
-
-    def publish_req(
-        self,
-        datasource_item,
-        filename,
-        file_contents,
-        connection_credentials=None,
-        connections=None,
-    ):
-        xml_request = self._generate_xml(datasource_item, connection_credentials, connections)
-
-        parts = {
-            "request_payload": ("", xml_request, "text/xml"),
-            "tableau_datasource": (filename, file_contents, "application/octet-stream"),
-        }
-        return _add_multipart(parts)
-
     def publish_req_chunked(self, datasource_item, connection_credentials=None, connections=None):
         xml_request = self._generate_xml(datasource_item, connection_credentials, connections)
 
