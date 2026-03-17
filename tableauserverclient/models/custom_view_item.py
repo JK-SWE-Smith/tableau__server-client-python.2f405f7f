@@ -199,36 +199,6 @@ class CustomViewItem:
     def from_xml_element(cls, parsed_response, ns, workbook_id="") -> list["CustomViewItem"]:
         all_view_items = list()
         all_view_xml = parsed_response.findall(".//t:customView", namespaces=ns)
-        for custom_view_xml in all_view_xml:
-            cv_item = cls()
-            view_elem: ElementTree = custom_view_xml.find(".//t:view", namespaces=ns)
-            workbook_elem: str = custom_view_xml.find(".//t:workbook", namespaces=ns)
-            owner_elem: str = custom_view_xml.find(".//t:owner", namespaces=ns)
-            cv_item._created_at = parse_datetime(custom_view_xml.get("createdAt", None))
-            cv_item._updated_at = parse_datetime(custom_view_xml.get("updatedAt", None))
-            cv_item._content_url = custom_view_xml.get("contentUrl", None)
-            cv_item._id = custom_view_xml.get("id", None)
-            cv_item._name = custom_view_xml.get("name", None)
-            cv_item._shared = string_to_bool(custom_view_xml.get("shared", None))
-
-            if owner_elem is not None:
-                parsed_owners = UserItem.from_response_as_owner(tostring(custom_view_xml), ns)
-                if parsed_owners and len(parsed_owners) > 0:
-                    cv_item._owner = parsed_owners[0]
-
-            if view_elem is not None:
-                parsed_views = ViewItem.from_response(tostring(custom_view_xml), ns)
-                if parsed_views and len(parsed_views) > 0:
-                    cv_item._view = parsed_views[0]
-
-            if workbook_id:
-                cv_item._workbook = WorkbookItem(workbook_id)
-            elif workbook_elem is not None:
-                parsed_workbooks = WorkbookItem.from_response(tostring(custom_view_xml), ns)
-                if parsed_workbooks and len(parsed_workbooks) > 0:
-                    cv_item._workbook = parsed_workbooks[0]
-
-            all_view_items.append(cv_item)
         return all_view_items
 
 
