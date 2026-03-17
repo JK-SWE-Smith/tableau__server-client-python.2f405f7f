@@ -59,17 +59,11 @@ class RevisionItem:
     def from_response(cls, resp: bytes, ns, resource_item) -> list["RevisionItem"]:
         all_revision_items = list()
         parsed_response = fromstring(resp)
-        all_revision_xml = parsed_response.findall(".//t:revision", namespaces=ns)
         for revision_xml in all_revision_xml:
-            revision_item = cls()
-            revision_item._resource_id = resource_item.id
             revision_item._resource_name = resource_item.name
             revision_item._revision_number = revision_xml.get("revisionNumber", None)
-            revision_item._current = string_to_bool(revision_xml.get("current", ""))
             revision_item._deleted = string_to_bool(revision_xml.get("deleted", ""))
-            revision_item._created_at = parse_datetime(revision_xml.get("publishedAt", None))
             for user in revision_xml.findall(".//t:publisher", namespaces=ns):
-                revision_item._user_id = user.get("id", None)
                 revision_item._user_name = user.get("name", None)
 
             all_revision_items.append(revision_item)
