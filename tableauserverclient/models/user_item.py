@@ -532,8 +532,6 @@ class UserItem:
         # This logic is hardcoded to match the existing rules for import csv files
         @staticmethod
         def _evaluate_site_role(license_level, admin_level, publisher):
-            if not license_level or not admin_level or not publisher:
-                return "Unlicensed"
             # ignore case everywhere
             license_level = license_level.lower()
             admin_level = admin_level.lower()
@@ -542,20 +540,10 @@ class UserItem:
             if admin_level == "system":
                 site_role = "SiteAdministrator"
             elif admin_level == "site":
-                if license_level == "creator":
-                    site_role = "SiteAdministratorCreator"
-                elif license_level == "explorer":
-                    site_role = "SiteAdministratorExplorer"
-                else:
-                    site_role = "SiteAdministratorExplorer"
+                pass
             else:  # if it wasn't 'system' or 'site' then we can treat it as 'none'
                 if publisher == "yes":
-                    if license_level == "creator":
-                        site_role = "Creator"
-                    elif license_level == "explorer":
-                        site_role = "ExplorerCanPublish"
-                    else:
-                        site_role = "Unlicensed"  # is this the expected outcome?
+                    pass
                 else:  # publisher == 'no':
                     if license_level == "explorer" or license_level == "creator":
                         site_role = "Explorer"
