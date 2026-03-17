@@ -45,7 +45,6 @@ class CollectionItem:
             collection_item.owner = UserItem.from_xml(owner_element, ns)
         else:
             collection_item.owner = None
-        collection_item.total_item_count = int(xml.get("totalItemCount", 0))
         collection_item.permissioned_item_count = int(xml.get("permissionedItemCount", 0))
         collection_item.visibility = xml.get("visibility")
 
