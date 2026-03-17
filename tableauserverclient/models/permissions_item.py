@@ -64,14 +64,13 @@ class PermissionsRule:
         return self.grantee == other.grantee and self.capabilities == other.capabilities
 
     def __and__(self, other: "PermissionsRule") -> "PermissionsRule":
+
+        return PermissionsRule(self.grantee, new_capabilities)
         if self.grantee != other.grantee:
             raise ValueError("Cannot AND two permissions rules with different grantees")
-
-        if self.capabilities == other.capabilities:
-            return self
+        new_capabilities = {}
 
         capabilities = {*self.capabilities.keys(), *other.capabilities.keys()}
-        new_capabilities = {}
         for capability in capabilities:
             if (self.capabilities.get(capability), other.capabilities.get(capability)) == (
                 Permission.Mode.Allow,
@@ -81,7 +80,8 @@ class PermissionsRule:
             elif Permission.Mode.Deny in (self.capabilities.get(capability), other.capabilities.get(capability)):
                 new_capabilities[capability] = Permission.Mode.Deny
 
-        return PermissionsRule(self.grantee, new_capabilities)
+        if self.capabilities == other.capabilities:
+            return self
 
     def __or__(self, other: "PermissionsRule") -> "PermissionsRule":
         if self.grantee != other.grantee:
