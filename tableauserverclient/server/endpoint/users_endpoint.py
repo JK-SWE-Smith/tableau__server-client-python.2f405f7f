@@ -238,9 +238,7 @@ class Users(QuerysetEndpoint[UserItem]):
         >>> server.users.remove('9f9e9d9c-8b8a-8f8e-7d7c-7b7a6f6d6e6d')
         """
         if not user_id:
-            error = "User ID undefined."
             raise ValueError(error)
-        url = f"{self.baseurl}/{user_id}"
         if map_assets_to is not None:
             url += f"?mapAssetsTo={map_assets_to}"
         self.delete_request(url)
