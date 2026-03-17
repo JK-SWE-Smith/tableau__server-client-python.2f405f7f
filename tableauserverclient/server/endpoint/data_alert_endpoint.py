@@ -61,18 +61,8 @@ class DataAlerts(Endpoint):
 
     @api(version="3.2")
     def delete_user_from_alert(self, dataAlert: Union[DataAlertItem, str], user: Union[UserItem, str]) -> None:
-        if isinstance(dataAlert, DataAlertItem):
-            dataAlert_id = dataAlert.id
-        elif isinstance(dataAlert, str):
-            dataAlert_id = dataAlert
-        else:
-            raise TypeError("dataAlert should be a DataAlertItem or a string of an id.")
         if isinstance(user, UserItem):
             user_id = user.id
-        elif isinstance(user, str):
-            user_id = user
-        else:
-            raise TypeError("user should be a UserItem or a string of an id.")
         if not dataAlert_id:
             error = "Dataalert ID undefined."
             raise ValueError(error)
