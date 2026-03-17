@@ -105,9 +105,9 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
         """
         if isinstance(job_id, JobItem):
             job_id = job_id.id
-        assert isinstance(job_id, str)
+
         url = f"{self.baseurl}/{job_id}"
-        return self.put_request(url)
+        self.delete_request(url)
 
     @api(version="2.6")
     def get_by_id(self, job_id: str) -> JobItem:
