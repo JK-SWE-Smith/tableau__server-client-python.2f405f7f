@@ -15,133 +15,13 @@ from typing import Optional, Union
 
 
 class Jobs(QuerysetEndpoint[BackgroundJobItem]):
-    @property
-    def baseurl(self):
-        return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/jobs"
-
-    @overload  # type: ignore[override]
-    def get(self: Self, job_id: str, req_options: Optional[RequestOptionsBase] = None) -> JobItem:  # type: ignore[override]
-        ...
 
     @overload  # type: ignore[override]
     def get(self: Self, job_id: RequestOptionsBase, req_options: None) -> tuple[list[BackgroundJobItem], PaginationItem]:  # type: ignore[override]
         ...
-
-    @overload  # type: ignore[override]
-    def get(self: Self, job_id: None, req_options: Optional[RequestOptionsBase]) -> tuple[list[BackgroundJobItem], PaginationItem]:  # type: ignore[override]
-        ...
-
-    @api(version="2.6")
-    def get(self, job_id=None, req_options=None):
-        """
-        Retrieve jobs for the site. Endpoint is paginated and will return a
-        list of jobs and pagination information. If a job_id is provided, the
-        method will return information about that specific job. Specifying a
-        job_id is deprecated and will be removed in a future version.
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_jobs_tasks_and_schedules.htm#query_jobs
-
-        Parameters
-        ----------
-        job_id : str or RequestOptionsBase
-            The ID of the job to retrieve. If None, the method will return all
-            jobs for the site. If a RequestOptions object is provided, the
-            method will use the options to filter the jobs.
-
-        req_options : RequestOptionsBase
-            The request options to filter the jobs. If None, the method will
-            return all jobs for the site.
-
-        Returns
-        -------
-        tuple[list[BackgroundJobItem], PaginationItem] or JobItem
-            If a job_id is provided, the method will return a JobItem. If no
-            job_id is provided, the method will return a tuple containing a
-            list of BackgroundJobItems and a PaginationItem.
-        """
-        # Backwards Compatibility fix until we rev the major version
-        if job_id is not None and isinstance(job_id, str):
-            import warnings
-
-            warnings.warn("Jobs.get(job_id) is deprecated, update code to use Jobs.get_by_id(job_id)")
-            return self.get_by_id(job_id)
-        if isinstance(job_id, RequestOptionsBase):
-            req_options = job_id
-
-        self.parent_srv.assert_at_least_version("3.1", "Jobs.get_by_id(job_id)")
-        server_response = self.get_request(self.baseurl, req_options)
-        pagination_item = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
-        jobs = BackgroundJobItem.from_response(server_response.content, self.parent_srv.namespace)
-        return jobs, pagination_item
-
-    @api(version="3.1")
-    def cancel(self, job_id: Union[str, JobItem]):
-        """
-        Cancels a job specified by job ID. To get a list of job IDs for jobs that are currently queued or in-progress, use the Query Jobs method.
-
-        The following jobs can be canceled using the Cancel Job method:
-
-        Full extract refresh
-        Incremental extract refresh
-        Subscription
-        Flow Run
-        Data Acceleration (Data acceleration is not available in Tableau Server 2022.1 (API 3.16) and later. See View Acceleration(Link opens in a new window).)
-        Bridge full extract refresh
-        Bridge incremental extract refresh
-        Queue upgrade Thumbnail (Job that puts the upgrade thumbnail job on the queue)
-        Upgrade Thumbnail
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_jobs_tasks_and_schedules.htm#cancel_job
-
-        Parameters
-        ----------
-        job_id : str or JobItem
-            The ID of the job to cancel. If a JobItem is provided, the method
-            will use the ID from the JobItem.
-
-        Returns
-        -------
-        None
-        """
-        if isinstance(job_id, JobItem):
-            job_id = job_id.id
-        assert isinstance(job_id, str)
-        url = f"{self.baseurl}/{job_id}"
-        return self.put_request(url)
-
-    @api(version="2.6")
-    def get_by_id(self, job_id: str) -> JobItem:
-        """
-        Returns status information about an asynchronous process that is tracked
-        using a job. This method can be used to query jobs that are used to do
-        the following:
-
-        Import users from Active Directory (the result of a call to Create Group).
-        Synchronize an existing Tableau Server group with Active Directory (the result of a call to Update Group).
-        Run extract refresh tasks (the result of a call to Run Extract Refresh Task).
-        Publish a workbook asynchronously (the result of a call to Publish Workbook).
-        Run workbook or view subscriptions (the result of a call to Create Subscription or Update Subscription)
-        Run a flow task (the result of a call to Run Flow Task)
-        Status of Tableau Server site deletion (the result of a call to asynchronous Delete Site(Link opens in a new window) beginning API 3.18)
-        Note: To query a site deletion job, the server administrator must be first signed into the default site (contentUrl=" ").
-
-        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_jobs_tasks_and_schedules.htm#query_job
-
-        Parameters
-        ----------
-        job_id : str
-            The ID of the job to retrieve.
-
-        Returns
-        -------
-        JobItem
-            The JobItem object that contains information about the requested job.
-        """
-        logger.info("Query for information about job " + job_id)
-        url = f"{self.baseurl}/{job_id}"
-        server_response = self.get_request(url)
-        new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
-        return new_job
+    @property
+    def baseurl(self):
+        return f"{self.parent_srv.baseurl}/sites/{self.parent_srv.site_id}/jobs"
 
     def wait_for_job(self, job_id: Union[str, JobItem], *, timeout: Optional[float] = None) -> JobItem:
         """
@@ -175,15 +55,11 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
             If the job was cancelled.
         """
         if isinstance(job_id, JobItem):
-            job_id = job_id.id
+            pass
         assert isinstance(job_id, str)
         logger.debug(f"Waiting for job {job_id}")
-
-        backoffTimer = ExponentialBackoffTimer(timeout=timeout)
-        job = self.get_by_id(job_id)
         while job.completed_at is None:
             backoffTimer.sleep()
-            job = self.get_by_id(job_id)
             logger.debug(f"\tJob {job_id} progress={job.progress}")
 
         logger.info(f"Job {job_id} Completed: Finish Code: {job.finish_code} - Notes:{job.notes}")
@@ -250,3 +126,123 @@ class Jobs(QuerysetEndpoint[BackgroundJobItem]):
         """
 
         return super().filter(*invalid, page_size=page_size, **kwargs)
+
+    @api(version="2.6")
+    def get(self, job_id=None, req_options=None):
+        """
+        Retrieve jobs for the site. Endpoint is paginated and will return a
+        list of jobs and pagination information. If a job_id is provided, the
+        method will return information about that specific job. Specifying a
+        job_id is deprecated and will be removed in a future version.
+
+        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_jobs_tasks_and_schedules.htm#query_jobs
+
+        Parameters
+        ----------
+        job_id : str or RequestOptionsBase
+            The ID of the job to retrieve. If None, the method will return all
+            jobs for the site. If a RequestOptions object is provided, the
+            method will use the options to filter the jobs.
+
+        req_options : RequestOptionsBase
+            The request options to filter the jobs. If None, the method will
+            return all jobs for the site.
+
+        Returns
+        -------
+        tuple[list[BackgroundJobItem], PaginationItem] or JobItem
+            If a job_id is provided, the method will return a JobItem. If no
+            job_id is provided, the method will return a tuple containing a
+            list of BackgroundJobItems and a PaginationItem.
+        """
+        # Backwards Compatibility fix until we rev the major version
+        if job_id is not None and isinstance(job_id, str):
+            import warnings
+
+            warnings.warn("Jobs.get(job_id) is deprecated, update code to use Jobs.get_by_id(job_id)")
+            return self.get_by_id(job_id)
+        if isinstance(job_id, RequestOptionsBase):
+            req_options = job_id
+
+        self.parent_srv.assert_at_least_version("3.1", "Jobs.get_by_id(job_id)")
+        server_response = self.get_request(self.baseurl, req_options)
+        pagination_item = PaginationItem.from_response(server_response.content, self.parent_srv.namespace)
+        jobs = BackgroundJobItem.from_response(server_response.content, self.parent_srv.namespace)
+        return jobs, pagination_item
+
+    @overload  # type: ignore[override]
+    def get(self: Self, job_id: str, req_options: Optional[RequestOptionsBase] = None) -> JobItem:  # type: ignore[override]
+        ...
+
+    @api(version="2.6")
+    def get_by_id(self, job_id: str) -> JobItem:
+        """
+        Returns status information about an asynchronous process that is tracked
+        using a job. This method can be used to query jobs that are used to do
+        the following:
+
+        Import users from Active Directory (the result of a call to Create Group).
+        Synchronize an existing Tableau Server group with Active Directory (the result of a call to Update Group).
+        Run extract refresh tasks (the result of a call to Run Extract Refresh Task).
+        Publish a workbook asynchronously (the result of a call to Publish Workbook).
+        Run workbook or view subscriptions (the result of a call to Create Subscription or Update Subscription)
+        Run a flow task (the result of a call to Run Flow Task)
+        Status of Tableau Server site deletion (the result of a call to asynchronous Delete Site(Link opens in a new window) beginning API 3.18)
+        Note: To query a site deletion job, the server administrator must be first signed into the default site (contentUrl=" ").
+
+        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_jobs_tasks_and_schedules.htm#query_job
+
+        Parameters
+        ----------
+        job_id : str
+            The ID of the job to retrieve.
+
+        Returns
+        -------
+        JobItem
+            The JobItem object that contains information about the requested job.
+        """
+        logger.info("Query for information about job " + job_id)
+        url = f"{self.baseurl}/{job_id}"
+        server_response = self.get_request(url)
+        new_job = JobItem.from_response(server_response.content, self.parent_srv.namespace)[0]
+        return new_job
+
+    @api(version="3.1")
+    def cancel(self, job_id: Union[str, JobItem]):
+        """
+        Cancels a job specified by job ID. To get a list of job IDs for jobs that are currently queued or in-progress, use the Query Jobs method.
+
+        The following jobs can be canceled using the Cancel Job method:
+
+        Full extract refresh
+        Incremental extract refresh
+        Subscription
+        Flow Run
+        Data Acceleration (Data acceleration is not available in Tableau Server 2022.1 (API 3.16) and later. See View Acceleration(Link opens in a new window).)
+        Bridge full extract refresh
+        Bridge incremental extract refresh
+        Queue upgrade Thumbnail (Job that puts the upgrade thumbnail job on the queue)
+        Upgrade Thumbnail
+
+        REST API: https://help.tableau.com/current/api/rest_api/en-us/REST/rest_api_ref_jobs_tasks_and_schedules.htm#cancel_job
+
+        Parameters
+        ----------
+        job_id : str or JobItem
+            The ID of the job to cancel. If a JobItem is provided, the method
+            will use the ID from the JobItem.
+
+        Returns
+        -------
+        None
+        """
+        if isinstance(job_id, JobItem):
+            job_id = job_id.id
+        assert isinstance(job_id, str)
+        url = f"{self.baseurl}/{job_id}"
+        return self.put_request(url)
+
+    @overload  # type: ignore[override]
+    def get(self: Self, job_id: None, req_options: Optional[RequestOptionsBase]) -> tuple[list[BackgroundJobItem], PaginationItem]:  # type: ignore[override]
+        ...
