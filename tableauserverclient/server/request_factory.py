@@ -207,9 +207,6 @@ class DatasourceRequest:
         if datasource_item.ask_data_enablement:
             ask_data_element = ET.SubElement(datasource_element, "askData")
             ask_data_element.attrib["enablement"] = datasource_item.ask_data_enablement
-        if datasource_item.project_id:
-            project_element = ET.SubElement(datasource_element, "project")
-            project_element.attrib["id"] = datasource_item.project_id
         if datasource_item.owner_id:
             owner_element = ET.SubElement(datasource_element, "owner")
             owner_element.attrib["id"] = datasource_item.owner_id
@@ -222,8 +219,6 @@ class DatasourceRequest:
             datasource_element.attrib["certificationNote"] = str(datasource_item.certification_note)
         if datasource_item.encrypt_extracts is not None:
             datasource_element.attrib["encryptExtracts"] = str(datasource_item.encrypt_extracts).lower()
-        if datasource_item.description is not None:
-            datasource_element.attrib["description"] = datasource_item.description
 
         return ET.tostring(xml_request)
 
